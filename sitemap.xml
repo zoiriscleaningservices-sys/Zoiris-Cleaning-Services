@@ -1,9 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.zoiriscleaningservices.com/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <!-- Flagship Homepage -->
+  <url><loc>https://www.zoiriscleaningservices.com/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+
+  <!-- Primary Mobile, AL Core Service Money Pages (6) -->
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/house-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/deep-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/vacation-rental-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/commercial-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/move-out-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/post-construction-cleanup/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+
+  <!-- Master Services Directory & 8 Additional Specialized Services (9) -->
+  <url><loc>https://www.zoiriscleaningservices.com/services/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/pressure-washing/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/window-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/carpet-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/gutter-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/luxury-estate-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/medical-dental-facility-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/floor-stripping-waxing/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/services/janitorial-cleaning-services/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+
+  <!-- 19 Confirmed City Local Hubs -->
+  <url><loc>https://www.zoiriscleaningservices.com/mobile-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/downtown-mobile-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/midtown-mobile-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/west-mobile-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/saraland-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/semmes-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/theodore-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/satsuma-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/daphne-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/fairhope-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/spanish-fort-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/foley-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/point-clear-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/montrose-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/dauphin-island-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/gulf-shores-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/orange-beach-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/fort-morgan-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/huntsville-al/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+
+  <!-- County Hubs & Directory Pages (5) -->
+  <url><loc>https://www.zoiriscleaningservices.com/locations/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/counties/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/counties/mobile-county-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/counties/baldwin-county-al/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/counties/madison-county-al/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+
+  <!-- 5 Evergreen Educational Cleaning Guides + Library Hub (6) -->
+  <url><loc>https://www.zoiriscleaningservices.com/guides/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/guides/house-cleaning-cost-guide-alabama/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/guides/deep-cleaning-vs-regular-cleaning/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/guides/ultimate-move-out-cleaning-checklist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/guides/airbnb-turnover-cleaning-checklist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/guides/soft-washing-vs-pressure-washing-guide/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+
+  <!-- Trust, Brand, Showcase & Legal Anchor Pages (5) -->
+  <url><loc>https://www.zoiriscleaningservices.com/about/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/contact/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/Gallery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/privacy/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
+  <url><loc>https://www.zoiriscleaningservices.com/terms/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.40</priority></url>
 </urlset>
