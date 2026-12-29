@@ -274,8 +274,49 @@
       if (e.target === drawer || (e.target.closest && e.target.closest("a"))) setDrawer(false);
     });
   }
+  // 5b. Desktop Context-Aware Services & Locations Dropdown Menus (Click + Keyboard + Hover)
+  var navDds = document.querySelectorAll(".z-nav-dd");
+  function closeAllNavDds(except) {
+    navDds.forEach(function (wrap) {
+      if (wrap === except) return;
+      var b = wrap.querySelector("[data-nav-dd]");
+      var p = b ? document.getElementById(b.getAttribute("data-nav-dd")) : null;
+      if (b) b.setAttribute("aria-expanded", "false");
+      if (p) p.hidden = true;
+    });
+  }
+  navDds.forEach(function (wrap) {
+    var btn = wrap.querySelector("[data-nav-dd]");
+    var panel = btn ? document.getElementById(btn.getAttribute("data-nav-dd")) : null;
+    if (!btn || !panel) return;
+    var timer = null;
+    function setOpen(open) {
+      if (open) closeAllNavDds(wrap);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.hidden = !open;
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    wrap.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse") {
+        if (timer) { clearTimeout(timer); timer = null; }
+        setOpen(true);
+      }
+    });
+    wrap.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") {
+        timer = setTimeout(function () { setOpen(false); }, 140);
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest || !e.target.closest(".z-nav-dd")) closeAllNavDds(null);
+  });
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setDrawer(false);
+    if (e.key === "Escape") { setDrawer(false); closeAllNavDds(null); }
   });
 
   // 6. Progressive FAQ Button Accordions (works for both harvested SSR button accordions & <details>)

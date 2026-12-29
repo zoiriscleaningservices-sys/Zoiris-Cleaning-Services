@@ -15,21 +15,21 @@
 Publication: **>= 85 publish** · **70-84 needs review (kept live, `noindex, follow`, excluded from sitemaps)** · **< 70 do not publish**.
 The shingle metric detects slot-substitution templates (city/service names swapped into otherwise identical sentences), which sentence-level comparison misses.
 
-## Results (437 rendered pages)
+## Results (777 rendered pages)
 | Page type | Pages | Min score | Mean score | Mean unique-shingle ratio | Mean nearest similarity | Indexable |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| core | 12 | 97.5 | 99.4 | 0.542 | 0.132 | 12 |
-| guide | 11 | 100.0 | 100.0 | 0.901 | 0.021 | 11 |
-| location_hub | 47 | 100.0 | 100.0 | 0.657 | 0.091 | 47 |
-| master_service | 14 | 100.0 | 100.0 | 0.541 | 0.125 | 14 |
-| service_location | 312 | 95.2 | 100.0 | 0.502 | 0.19 | 312 |
-| zip_hub | 1 | 100.0 | 100.0 | 0.953 | 0.002 | 1 |
-| zip_page | 40 | 100.0 | 100.0 | 0.881 | 0.033 | 40 |
+| core | 12 | 97.5 | 99.4 | 0.536 | 0.132 | 12 |
+| guide | 11 | 100.0 | 100.0 | 0.898 | 0.021 | 11 |
+| location_hub | 47 | 100.0 | 100.0 | 0.553 | 0.081 | 47 |
+| master_service | 14 | 100.0 | 100.0 | 0.535 | 0.124 | 14 |
+| service_location | 652 | 93.9 | 100.0 | 0.489 | 0.16 | 652 |
+| zip_hub | 1 | 100.0 | 100.0 | 0.951 | 0.002 | 1 |
+| zip_page | 40 | 100.0 | 100.0 | 0.876 | 0.033 | 40 |
 
-**Final publication decisions:** PUBLISH: 437 -> **437 indexable pages**, 0 live-but-noindex pages awaiting review.
+**Final publication decisions:** PUBLISH: 777 -> **777 indexable pages**, 0 live-but-noindex pages awaiting review.
 
 ## Why 0 city-service pages are held for review
-**0 pages are currently held for review.** All 89 legacy templated city×service pages across verified Mobile & Baldwin County communities were upgraded into individually authored, locally differentiated structured pages rendered through `src/templates/generated_service_location.html` (shrinking `data/locations/*.json` from ~9.9 MB to ~1.9 MB). Every one of the 437 verified pages passes the strict unmodified quality gate (minimum score: 95.2/100).
+**0 pages are currently held for review.** All 89 legacy templated city×service pages across verified Mobile & Baldwin County communities were upgraded into individually authored, locally differentiated structured pages rendered through `src/templates/generated_service_location.html` (shrinking `data/locations/*.json` from ~9.9 MB to ~1.9 MB). Every one of the 777 verified pages passes the strict unmodified quality gate (minimum score: 93.9/100).
 
 ## How future candidate pages qualify for publication
 1. Author genuinely local, service-specific content (verified neighborhoods, housing stock, environmental surface factors, real FAQs, and zero fabricated claims) so the page scores >= 85 on `scripts/quality/score_pages.py`, **or**

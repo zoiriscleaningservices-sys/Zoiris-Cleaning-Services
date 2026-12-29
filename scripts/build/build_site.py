@@ -1,6 +1,7 @@
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -477,6 +478,82 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             if fn.endswith(".json"):
                 zips_list.append(json.loads(read_text(os.path.join(zips_dir, fn))))
     valid_zip_codes = {z["zip"] for z in zips_list}
+    zips_by_hub = {}
+    for z in zips_list:
+        hs = z.get("primaryHubSlug", "")
+        if hs:
+            zips_by_hub.setdefault(hs, []).append(z["zip"])
+
+    active_locations = [l for l in sorted(locations, key=lambda x: x["slug"]) if coverage_status.get(l["slug"]) == "VERIFIED_ACTIVE"]
+    loc_by_slug = {l["slug"]: l for l in active_locations}
+
+    SERVICE_MENU_ORDER = [
+        ("house-cleaning", "House Cleaning & Maid"),
+        ("deep-cleaning", "Deep Cleaning"),
+        ("move-out-cleaning", "Move-In & Move-Out"),
+        ("commercial-cleaning", "Commercial & Office"),
+        ("vacation-rental-cleaning", "Airbnb & Rentals"),
+        ("post-construction-cleanup", "Post-Construction"),
+        ("pressure-washing", "Pressure & Soft Wash"),
+        ("window-cleaning", "Window Cleaning"),
+        ("carpet-cleaning", "Carpet & Upholstery"),
+        ("gutter-cleaning", "Gutter Cleaning"),
+        ("luxury-estate-cleaning", "Luxury Estate Care"),
+        ("medical-dental-facility-cleaning", "Medical & Dental"),
+        ("janitorial-cleaning-services", "Janitorial Care"),
+        ("floor-stripping-waxing", "Floor Stripping & Wax"),
+    ]
+
+    def haversine_mi(lat1, lng1, lat2, lng2):
+        r = 3958.8
+        p1, p2 = math.radians(lat1), math.radians(lat2)
+        dp, dl = math.radians(lat2 - lat1), math.radians(lng2 - lng1)
+        a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+        return 2 * r * math.asin(math.sqrt(a))
+
+    def nearest_for(loc, limit=8):
+        same_county = []
+        other_county = []
+        lat1, lng1 = loc["geo"]["lat"], loc["geo"]["lng"]
+        for o in active_locations:
+            if o["slug"] == loc["slug"]:
+                continue
+            d = haversine_mi(lat1, lng1, o["geo"]["lat"], o["geo"]["lng"])
+            item = (d, o)
+            if o["countySlug"] == loc["countySlug"]:
+                same_county.append(item)
+            else:
+                other_county.append(item)
+        same_county.sort(key=lambda x: x[0])
+        other_county.sort(key=lambda x: x[0])
+        return (same_county + other_county)[:limit]
+
+    def service_url_for(loc, svc_slug):
+        if loc is None:
+            return services[svc_slug]["canonicalUrl"]
+        if loc["slug"] == "mobile-al" and services[svc_slug]["canonicalUrl"].startswith("/mobile-al/"):
+            return services[svc_slug]["canonicalUrl"]
+        for sp in loc["spokes"]:
+            if sp["serviceSlug"] == svc_slug:
+                return sp["urlPath"]
+        return services[svc_slug]["canonicalUrl"]
+
+    GLOBAL_FEATURED_LOCS = [
+        ("mobile-al", "Mobile County"),
+        ("spring-hill-mobile-al", "Mobile · 36608"),
+        ("cottage-hill-mobile-al", "West Mobile"),
+        ("west-mobile-al", "Mobile · 36695"),
+        ("saraland-al", "North Mobile"),
+        ("semmes-al", "Mobile County"),
+        ("daphne-al", "Eastern Shore"),
+        ("lake-forest-daphne-al", "Daphne"),
+        ("fairhope-al", "Eastern Shore"),
+        ("spanish-fort-al", "Eastern Shore"),
+        ("foley-al", "South Baldwin"),
+        ("gulf-shores-al", "Pleasure Island"),
+        ("orange-beach-al", "Pleasure Island"),
+        ("ono-island-al", "Orange Beach"),
+    ]
 
     # Load components & templates
     base_tpl = version_asset_refs(read_text(os.path.join(SRC_DIR, "templates", "base.html")))
@@ -493,6 +570,157 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     mobile_bar_comp = read_text(os.path.join(SRC_DIR, "components", "mobile_cta_bar.html"))
     footer_comp = read_text(os.path.join(SRC_DIR, "components", "footer.html"))
 
+    def render_nav_and_footer(nav_loc, is_home=False):
+        lang_toggle = (
+            '<div role="group" aria-label="Language switcher" class="hidden items-center rounded-full border border-white/18 bg-white/[0.06] p-0.5 text-[11px] font-semibold text-white/85 lg:inline-flex">'
+            '<button type="button" data-lang-switch="en" aria-pressed="true" class="rounded-full bg-gradient-to-r from-[#4B39B8] to-[#00A8FF] px-2.5 py-1 uppercase text-white">EN</button>'
+            '<button type="button" data-lang-switch="es" aria-pressed="false" class="rounded-full px-2.5 py-1 uppercase hover:text-white">ES</button>'
+            '</div>'
+        ) if is_home else ""
+
+        if nav_loc:
+            loc_name = nav_loc["name"]
+            home_href = nav_loc["urlPath"]
+            logo_sub = f"{loc_name}, AL"
+            logo_aria = f"Zoiris Cleaning Services {loc_name}, AL Home"
+            home_aria = f"{loc_name}, AL Home"
+            mob_title = f"ZOIRIS · {loc_name.upper()}, AL"
+            mob_home_lbl = f"{loc_name}, AL Home"
+            svc_head = f"{loc_name} Cleaning Services"
+            svc_all_href = f"{home_href}#local-services"
+            svc_all_lbl = f"All {loc_name} Services"
+
+            svc_links = []
+            mob_svc_links = []
+            for sslug, slabel in SERVICE_MENU_ORDER:
+                surl = service_url_for(nav_loc, sslug)
+                svc_links.append(f'<a href="{esc(surl)}" class="z-nav-dd-item"><span>{esc(slabel)}</span><span class="z-nav-dd-meta">→</span></a>')
+                mob_svc_links.append(f'<a href="{esc(surl)}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(slabel)} in {esc(loc_name)} →</a>')
+
+            near = nearest_for(nav_loc, limit=8)
+            loc_head = f"Neighborhoods &amp; Areas Near {loc_name}"
+            loc_all_href = f"/counties/{nav_loc['countySlug']}/"
+            loc_all_lbl = nav_loc["county"]
+            loc_links = []
+            mob_loc_links = []
+            for dist, o in near:
+                loc_links.append(f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item"><span>{esc(o["name"])}</span><span class="z-nav-dd-meta">{dist:.1f} mi</span></a>')
+                mob_loc_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>')
+
+            loc_zips = [z for z in (nav_loc.get("zipCodes") or zips_by_hub.get(nav_loc["slug"], [])) if z in valid_zip_codes]
+            zip_foot = " ".join(f'<a href="/zip/{esc(z)}/">ZIP {esc(z)}</a>' for z in loc_zips[:2])
+            loc_foot = (
+                f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All 47 Locations</a></span>'
+                f'<a href="/">Main Site ↗</a>'
+            )
+            mob_loc_links.append('<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">Browse All 47 Locations →</a>')
+
+            ft_brand = f"ZOIRIS · {loc_name.upper()}, AL"
+            ft_tag = f"Contract-free residential & commercial cleaning serving {loc_name} and {nav_loc['county']}, AL · English & Español."
+            ft_exp_head = f"Explore {loc_name}"
+            ft_exp_html = (
+                f'<li><a href="{esc(home_href)}" class="inline-flex min-h-[36px] items-center hover:text-white">{esc(loc_name)}, AL Home</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "house-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">House Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "deep-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Deep Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "move-out-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Move-Out Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "commercial-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Commercial Cleaning</a> · <a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Guides</a></li>'
+            )
+            ft_mkt_head = f"Nearby {loc_name} Areas"
+            ft_pills = [
+                f'<a href="{esc(o["urlPath"])}" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">{esc(o["name"])}</a>'
+                for _, o in near[:6]
+            ]
+            if loc_zips:
+                ft_pills.append(f'<a href="/zip/{esc(loc_zips[0])}/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">ZIP {esc(loc_zips[0])}</a>')
+            ft_pills.append('<a href="/locations/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#38BDF8]/40 bg-[#4B39B8]/40 px-3.5 font-semibold text-white hover:bg-[#5E49D6]">All Areas →</a>')
+        else:
+            home_href = "/"
+            logo_sub = "Cleaning Services"
+            logo_aria = "Zoiris Cleaning Services Home"
+            home_aria = "Home"
+            mob_title = "ZOIRIS CLEANING SERVICES"
+            mob_home_lbl = "Home"
+            svc_head = "All 14 Cleaning Services"
+            svc_all_href = "/services/"
+            svc_all_lbl = "Services Directory"
+
+            svc_links = []
+            mob_svc_links = []
+            for sslug, slabel in SERVICE_MENU_ORDER:
+                surl = services[sslug]["canonicalUrl"]
+                svc_links.append(f'<a href="{esc(surl)}" class="z-nav-dd-item"><span>{esc(slabel)}</span><span class="z-nav-dd-meta">→</span></a>')
+                mob_svc_links.append(f'<a href="{esc(surl)}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(slabel)} →</a>')
+
+            loc_head = "Mobile &amp; Baldwin County"
+            loc_all_href = "/locations/"
+            loc_all_lbl = "All 47 Locations"
+            loc_links = []
+            mob_loc_links = []
+            for lslug, lmeta in GLOBAL_FEATURED_LOCS:
+                o = loc_by_slug.get(lslug)
+                if not o:
+                    continue
+                loc_links.append(f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item"><span>{esc(o["name"])}</span><span class="z-nav-dd-meta">{esc(lmeta)}</span></a>')
+                mob_loc_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(o["name"])}, AL →</a>')
+            loc_foot = '<a href="/counties/mobile-county-al/">Mobile County</a> · <a href="/counties/baldwin-county-al/">Baldwin County</a> · <a href="/zip/">40 ZIP Codes →</a>'
+            mob_loc_links.append('<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">All 47 Locations &amp; 40 ZIPs →</a>')
+
+            ft_brand = "ZOIRIS CLEANING SERVICES"
+            ft_tag = "Contract-free residential & commercial cleaning across Mobile and Baldwin County, Alabama · English & Español."
+            ft_exp_head = "Explore"
+            ft_exp_html = (
+                '<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-white">All 14 Cleaning Services</a></li>'
+                '<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-white">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-white">40 ZIP Codes</a></li>'
+                '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Cleaning Guides &amp; Checklists</a></li>'
+                '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-white">Visual Showcase</a></li>'
+                '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-white">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-white">Contact</a></li>'
+            )
+            ft_mkt_head = "Primary Markets"
+            ft_pills = [
+                '<a href="/mobile-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Mobile, AL</a>',
+                '<a href="/daphne-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Daphne, AL</a>',
+                '<a href="/fairhope-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Fairhope, AL</a>',
+                '<a href="/spanish-fort-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Spanish Fort</a>',
+                '<a href="/foley-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Foley, AL</a>',
+                '<a href="/gulf-shores-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Gulf Shores</a>',
+                '<a href="/orange-beach-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Orange Beach</a>',
+                '<a href="/counties/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#38BDF8]/40 bg-[#4B39B8]/40 px-3.5 font-semibold text-white hover:bg-[#5E49D6]">All Areas →</a>',
+            ]
+
+        hdr = (
+            header_comp
+            .replace("{{LANG_TOGGLE_HTML}}", lang_toggle)
+            .replace("{{HOME_HREF}}", esc(home_href))
+            .replace("{{LOGO_ARIA_LABEL}}", esc(logo_aria))
+            .replace("{{LOGO_SUBTITLE}}", esc(logo_sub))
+            .replace("{{HOME_ARIA_LABEL}}", esc(home_aria))
+            .replace("{{HOME_LABEL}}", "Home")
+            .replace("{{SERVICES_DD_HEADING}}", esc(svc_head))
+            .replace("{{SERVICES_DD_ALL_HREF}}", esc(svc_all_href))
+            .replace("{{SERVICES_DD_ALL_LABEL}}", esc(svc_all_lbl))
+            .replace("{{SERVICES_DD_LINKS_HTML}}", "".join(svc_links))
+            .replace("{{LOCATIONS_DD_HEADING}}", loc_head)
+            .replace("{{LOCATIONS_DD_ALL_HREF}}", esc(loc_all_href))
+            .replace("{{LOCATIONS_DD_ALL_LABEL}}", esc(loc_all_lbl))
+            .replace("{{LOCATIONS_DD_LINKS_HTML}}", "".join(loc_links))
+            .replace("{{LOCATIONS_DD_FOOT_HTML}}", loc_foot)
+            .replace("{{MOBILE_DRAWER_TITLE}}", esc(mob_title))
+            .replace("{{MOBILE_HOME_LABEL}}", esc(mob_home_lbl))
+            .replace("{{MOBILE_SERVICES_LINKS_HTML}}", "".join(mob_svc_links))
+            .replace("{{MOBILE_LOCATIONS_LINKS_HTML}}", "".join(mob_loc_links))
+        )
+        ftr = (
+            footer_comp
+            .replace("{{HOME_HREF}}", esc(home_href))
+            .replace("{{FOOTER_BRAND_LABEL}}", esc(ft_brand))
+            .replace("{{FOOTER_TAGLINE}}", esc(ft_tag))
+            .replace("{{FOOTER_EXPLORE_HEADING}}", esc(ft_exp_head))
+            .replace("{{FOOTER_EXPLORE_LINKS_HTML}}", ft_exp_html)
+            .replace("{{FOOTER_MARKETS_HEADING}}", esc(ft_mkt_head))
+            .replace("{{FOOTER_MARKET_PILLS_HTML}}", "".join(ft_pills))
+        )
+        return hdr, ftr
+
     ga4_id = (business.get("analytics", {}).get("ga4MeasurementId") or "").strip()
     ga4_script = ""
     if ga4_id:
@@ -507,7 +735,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     def write_page(url_path: str, title: str, desc: str, robots: str, main_html: str, page_type: str, sitemap_cat: str,
                    og_img: str = "/images/precision-cleaning-detail.jpg", og_alt: str = "Zoiris Cleaning Services in Mobile and Baldwin County, Alabama",
                    hero_desk: str = "", hero_mob: str = "", geo_place: str = "Mobile, Alabama", geo_lat: float = 30.6954, geo_lng: float = -88.0399,
-                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = ""):
+                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = "", nav_loc: dict = None):
         out_f = url_path_to_dist_file(dist_dir, url_path)
         # Publication gate: pages that have not passed the quality rubric (or owner review) stay live for users but are not indexable.
         gate = quality_decisions.get(url_path)
@@ -521,6 +749,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             "url": url_path, "title": title, "desc": desc, "robots": robots, "main": main_html, "type": page_type,
             "og": [og_img, og_alt], "hero": [hero_desk, hero_mob], "geo": [geo_place, geo_lat, geo_lng],
             "bc": breadcrumbs, "faqs": faqs, "quote": include_quote, "standards": standards_html, "ga4": ga4_script,
+            "nav_loc": nav_loc["slug"] if nav_loc else "", "nav_spokes": len(nav_loc["spokes"]) if nav_loc else len(active_locations),
             "svc": {k: service_obj.get(k) for k in ("slug", "name", "kicker")} if service_obj else None,
             "city": {k: city_obj.get(k) for k in ("slug", "name", "county", "geo", "verifiedOperationalCoverage")} if city_obj else None,
         })
@@ -537,14 +766,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         if writer.can_skip(out_f, fp):
             return
         writer.stats["rendered"] += 1
-        is_home = (url_path == "/")
-        lang_toggle = (
-            '<div role="group" aria-label="Language switcher" class="hidden items-center rounded-full border border-white/18 bg-white/[0.06] p-0.5 text-[11px] font-semibold text-white/85 lg:inline-flex">'
-            '<button type="button" data-lang-switch="en" aria-pressed="true" class="rounded-full bg-gradient-to-r from-[#4B39B8] to-[#00A8FF] px-2.5 py-1 uppercase text-white">EN</button>'
-            '<button type="button" data-lang-switch="es" aria-pressed="false" class="rounded-full px-2.5 py-1 uppercase hover:text-white">ES</button>'
-            '</div>'
-        ) if is_home else ""
-        hdr = header_comp.replace("{{LANG_TOGGLE_HTML}}", lang_toggle)
+        hdr, ftr = render_nav_and_footer(nav_loc, is_home=(url_path == "/"))
 
         preloads = []
         if hero_mob:
@@ -579,7 +801,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{MAIN_HTML}}", main_html)
             .replace("{{SERVICE_STANDARDS_HTML}}", standards_html)
             .replace("{{QUOTE_SECTION_HTML}}", quote_comp if include_quote else "")
-            .replace("{{FOOTER_HTML}}", footer_comp)
+            .replace("{{FOOTER_HTML}}", ftr)
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
         )
 
@@ -623,6 +845,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     # 2. Build 14 Master Service Pages (from /data/services/*.json)
     for slug, sobj in sorted(services.items()):
         st_html = render_standards_component(standards_comp, sobj)
+        svc_nav_loc = loc_by_slug.get("mobile-al") if sobj["canonicalUrl"].startswith("/mobile-al/") else None
         write_page(
             url_path=sobj["canonicalUrl"],
             title=sobj["seoTitle"],
@@ -639,6 +862,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             faqs=sobj["faqs"],
             service_obj=sobj,
             standards_html=st_html,
+            nav_loc=svc_nav_loc,
         )
 
     # 3. Build 20 Location Hubs & All City × Service Spokes (from /data/locations/*.json)
@@ -677,8 +901,8 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 for sp in loc["spokes"]
             )
             near_html = "".join(
-                f'<a href="{esc(nb["href"])}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(nb["name"])} →</a>'
-                for nb in loc["nearbyLocations"]
+                f'<a href="{esc(o["urlPath"])}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>'
+                for dist, o in nearest_for(loc, limit=8)
             )
             hub_main = (
                 hub_tpl
@@ -708,20 +932,30 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             )
         else:
             hub_main = loc["mainContentHtml"]
-            # Append cards for any newly added gap spokes on this city hub so every spoke has direct incoming hub links!
-            if loc.get("extraSpokeLinks"):
-                extra_cards = "".join(
-                    f'<a href="{esc(el["href"])}" class="z-card-lift rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
-                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">Dedicated Local Service</p>'
-                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(el["label"])} →</h3>'
-                    f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(el["summary"])}</p></a>'
-                    for el in loc["extraSpokeLinks"]
+            # Automatically append service cards for ALL spokes not already linked in hub_main so EVERY hub shows all 14 local services!
+            extra_by_href = {el["href"]: el for el in (loc.get("extraSpokeLinks") or [])}
+            auto_cards = []
+            seen_hrefs = set()
+            for sp in loc["spokes"]:
+                u = sp["urlPath"]
+                if u in seen_hrefs or f'href="{u}"' in hub_main:
+                    continue
+                seen_hrefs.add(u)
+                el = extra_by_href.get(u)
+                lbl = el["label"] if el else f'{sp.get("serviceName") or services.get(sp["serviceSlug"], {}).get("name", sp["serviceSlug"])} in {loc["name"]}'
+                smry = el["summary"] if el else (sp.get("heroLead") or sp.get("metaDescription") or "")
+                auto_cards.append(
+                    f'<a href="{esc(u)}" class="z-card-lift rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
+                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(loc["name"])}, AL · Dedicated Service</p>'
+                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(lbl)} →</h3>'
+                    f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(smry)}</p></a>'
                 )
+            if auto_cards:
                 hub_main += (
-                    f'<section data-surface="light" class="border-t border-[#0D0F18]/10 bg-[#F8F7F4] py-12 text-[#0D0F18]">'
+                    f'<section data-surface="light" class="bg-[#F8F7F4] py-12 text-[#0D0F18]">'
                     f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
-                    f'<h2 class="font-display text-2xl font-semibold text-[#090A14]">Additional Specialized Services in {esc(loc["name"])}, AL</h2>'
-                    f'<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{extra_cards}</div></div></section>'
+                    f'<h2 class="font-display text-2xl font-semibold text-[#090A14]">Complete Local Service Suite in {esc(loc["name"])}, AL</h2>'
+                    f'<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{"".join(auto_cards)}</div></div></section>'
                 )
             if loc.get("childCommunityLinks"):
                 child_cards = "".join(
@@ -732,7 +966,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     for ch in loc["childCommunityLinks"]
                 )
                 hub_main += (
-                    f'<section data-surface="light" class="border-t border-[#0D0F18]/10 bg-white py-12 text-[#0D0F18]">'
+                    f'<section data-surface="light" class="bg-white py-12 text-[#0D0F18]">'
                     f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
                     f'<p class="font-mono text-xs font-semibold tracking-[0.2em] text-[#4B39B8] uppercase">Hyper-Local Neighborhood &amp; Community Hubs</p>'
                     f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">Explore Dedicated Neighborhood Pages Near {esc(loc["name"])}, AL</h2>'
@@ -757,6 +991,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             breadcrumbs=loc["breadcrumbs"],
             faqs=loc["faqs"],
             city_obj=loc,
+            nav_loc=loc,
         )
 
         # Build each city × service spoke
@@ -861,6 +1096,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 service_obj=parent_svc,
                 city_obj=loc,
                 standards_html=st_html,
+                nav_loc=loc,
             )
 
     # 4. Build Guides (from /content/resources/*.json)
@@ -988,11 +1224,12 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 breadcrumbs=z["breadcrumbs"],
                 faqs=z["faqs"],
                 city_obj=z_city_proxy,
+                nav_loc=loc_by_slug.get(z.get("primaryHubSlug", "")),
             )
 
     # 5. Build Clean 404.html (NO canonical tag, single title, strict noindex, nofollow!)
-    hdr_plain = header_comp.replace("{{LANG_TOGGLE_HTML}}", "")
-    html_404 = tpl_404.replace("{{HEADER_HTML}}", hdr_plain).replace("{{FOOTER_HTML}}", footer_comp)
+    hdr_plain, ftr_plain = render_nav_and_footer(None, is_home=False)
+    html_404 = tpl_404.replace("{{HEADER_HTML}}", hdr_plain).replace("{{FOOTER_HTML}}", ftr_plain)
     writer.write(os.path.join(dist_dir, "404.html"), html_404, meta={"kind": "404"})
 
     # 6. Build Curated 1-Hop Equity Recovery Redirects (Static Fallbacks + Edge _redirects + Worker map)

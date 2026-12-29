@@ -2,13 +2,13 @@
   <div class="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <a href="/" class="inline-flex items-center gap-3">
+        <a href="{{HOME_HREF}}" class="inline-flex items-center gap-3">
           <span class="flex size-10 items-center justify-center rounded-xl bg-white p-1.5">
             <img src="/images/zoiris-logo-96.webp" alt="Zoiris Cleaning Services official logo" width="36" height="36" loading="lazy" decoding="async" class="h-full w-full object-contain"/>
           </span>
-          <span class="font-display text-base font-semibold tracking-[0.1em] text-white">ZOIRIS CLEANING SERVICES</span>
+          <span class="font-display text-base font-semibold tracking-[0.1em] text-white">{{FOOTER_BRAND_LABEL}}</span>
         </a>
-        <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">Contract-free residential &amp; commercial cleaning across Mobile and Baldwin County, Alabama · English &amp; Español.</p>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">{{FOOTER_TAGLINE}}</p>
         <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-slate-200">
           <a href="tel:+12512202515" data-cta-loc="footer_call" class="inline-flex min-h-[36px] items-center hover:text-[#38BDF8]">Call (251) 220-2515</a>
           <a href="mailto:zoiriscleaningservices@gmail.com" data-cta-loc="footer_email" class="inline-flex min-h-[36px] items-center hover:text-[#38BDF8]">zoiriscleaningservices@gmail.com</a>
@@ -16,27 +16,16 @@
       </div>
 
       <div class="lg:col-span-3">
-        <h3 class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#38BDF8] uppercase">Explore</h3>
+        <h3 class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#38BDF8] uppercase">{{FOOTER_EXPLORE_HEADING}}</h3>
         <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
-          <li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-white">All 14 Cleaning Services</a></li>
-          <li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-white">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-white">40 ZIP Codes</a></li>
-          <li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Cleaning Guides &amp; Checklists</a></li>
-          <li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-white">Visual Showcase</a></li>
-          <li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-white">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-white">Contact</a></li>
+          {{FOOTER_EXPLORE_LINKS_HTML}}
         </ul>
       </div>
 
       <div class="lg:col-span-4">
-        <h3 class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#38BDF8] uppercase">Primary Markets</h3>
+        <h3 class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#38BDF8] uppercase">{{FOOTER_MARKETS_HEADING}}</h3>
         <div class="mt-3 flex flex-wrap gap-2 text-xs text-slate-200">
-          <a href="/mobile-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Mobile, AL</a>
-          <a href="/daphne-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Daphne, AL</a>
-          <a href="/fairhope-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Fairhope, AL</a>
-          <a href="/spanish-fort-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Spanish Fort</a>
-          <a href="/foley-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Foley, AL</a>
-          <a href="/gulf-shores-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Gulf Shores</a>
-          <a href="/orange-beach-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Orange Beach</a>
-          <a href="/counties/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#38BDF8]/40 bg-[#4B39B8]/40 px-3.5 font-semibold text-white hover:bg-[#5E49D6]">All Areas →</a>
+          {{FOOTER_MARKET_PILLS_HTML}}
         </div>
       </div>
     </div>

@@ -11,5 +11,5 @@ Only pages that are rendered, self-canonical, `index, follow`, coverage-verified
 `<lastmod>` changes only when a page's semantic content hash changes (`data/sitemap_lastmod_ledger.json`).
 
 ## Current result
-Indexable URLs in sitemaps: **437** across 6 categorized child sitemaps (0 pages held noindex).
+Indexable URLs in sitemaps: **777** across 6 categorized child sitemaps (0 pages held noindex).
 Validator checks: well-formed XML, absolute HTTPS URLs, no duplicates, every sitemap URL exists, is not a redirect, is indexable and self-canonical; every indexable page appears in a sitemap; no orphan sitemap URLs; robots.txt declares the index and does not advertise private paths. Latest result: **PASS**.

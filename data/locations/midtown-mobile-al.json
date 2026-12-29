@@ -717,6 +717,474 @@
           "answer": "We move light potted plants aside when helpful, deeply saturate garden foliage with fresh water beforehand, and rinse all surrounding landscaping thoroughly once washing wraps up."
         }
       ]
+    },
+    {
+      "serviceSlug": "commercial-cleaning",
+      "serviceName": "Commercial & Office Cleaning",
+      "urlPath": "/midtown-mobile-al/commercial-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Commercial Cleaning in Midtown Mobile, AL (36604) | Zoiris",
+      "metaDescription": "Contract-free office & retail cleaning in Midtown Mobile, AL (36604/36606). Dauphin St suites, Old Shell Rd cottages & Loop businesses. (251) 220-2515.",
+      "keywords": "commercial cleaning Midtown Mobile AL, office cleaning Old Shell Road 36604, Dauphin Street Midtown janitorial, The Loop retail cleaning 36606, Zoiris Cleaning Services",
+      "heroDesktop": "/images/service-commercial.webp",
+      "heroMobile": "/images/service-commercial-mobile.webp",
+      "ogImage": "/images/service-commercial.webp",
+      "ogAlt": "Clean boutique professional office reception room and hardwood entryway in Midtown Mobile, Alabama",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Midtown Offices & Boutique Suites · 36604 & 36606",
+      "h1Line1": "Commercial & Office Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Dependable, contract-free office detailing for converted historic bungalow firms, Dauphin Street studios, Old Shell Road agencies, and retail storefronts around The Loop.",
+      "localHeading": "Tailored Workplace Care for Historic Conversions & Midtown Commercial Corridors",
+      "localParagraphs": [
+        "Midtown Mobile's commercial landscape looks nothing like a sterile suburban office park. Architecture firms, boutique wealth advisors, creative agencies, and law offices along Dauphin Street, Old Shell Road, and Government Boulevard frequently operate inside restored 1920s cottages with original pine flooring, French doors, and sunlit reception porches right beside busy modern plazas at The Loop and Sage Avenue.",
+        "Our commercial specialists adapt seamlessly to both architectural styles. We preserve vintage wood floors with controlled-moisture neutral mopping, capture spring oak pollen and parking-lot grit via sealed HEPA vacuums, sanitize client restrooms and kitchenettes with zone-coded cloths, and detail interior display glass so every visitor walks into an unmistakably polished space.",
+        "Because Zoiris works completely contract-free, Midtown business owners choose weekly, multi-day, or seasonal support calibrated to actual foot traffic rather than rigid corporate templates. Call (251) 220-2515 or complete the online estimate form for a prompt on-site walkthrough in English or Español."
+      ],
+      "localHighlightsLabel": "Midtown Commercial Upkeep Focus",
+      "localHighlights": [
+        "Surface-matched floor care shifting smoothly between antique heart-pine reception rooms and modern retail tile or LVP",
+        "Color-coded restroom and breakroom sanitation removing coffee splashes, microwave splatters, and sink water spots",
+        "Detailed dusting of open shelving, conference tables, monitors, baseboards, and decorative historic trim ledges",
+        "Streak-free polishing on storefront entry glass, interior glass partitions, and welcoming Midtown foyer doors"
+      ],
+      "localNeighborhoodsNote": "Serving offices, showrooms, studios, and salons along Dauphin Street Midtown, Old Shell Road, Government Boulevard, The Loop, Sage Avenue, Florida Street, and Houston Street (36604 & 36606).",
+      "scopingHeading": "Scoping Your Midtown Workplace Cleaning Plan",
+      "scopingFactors": [
+        "Suite footprint — converted single-story bungalow office, multi-room agency, or high-traffic Loop retail showroom",
+        "Weekly visitor volume, employee headcount, and number of shared restrooms or staff kitchenettes",
+        "Flooring mix requiring pH-neutral vintage wood preservation alongside commercial carpet or ceramic tile",
+        "Preferred quiet evening or weekend arrival windows plus keybox or alarm entry procedures"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Commercial & Office Cleaning",
+          "url": "/midtown-mobile-al/commercial-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you clean converted historic house offices along Dauphin Street and Old Shell Road?",
+          "answer": "Yes. Many of our Midtown commercial clients work out of restored bungalows and two-story homes, and our crews treat original floors, mantels, and woodwork with gentle neutral products."
+        },
+        {
+          "question": "Can Midtown retail shops around The Loop schedule early morning or evening visits?",
+          "answer": "Yes. We coordinate quiet off-peak schedules so vacuuming, glass polishing, and floor mopping finish before customers step inside or after closing lockup."
+        },
+        {
+          "question": "Does Zoiris lock Midtown small businesses into annual commercial contracts?",
+          "answer": "Never. You receive a clear written scope and recurring schedule with zero long-term lock-in, making it simple to adjust frequency during busy seasonal periods."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "vacation-rental-cleaning",
+      "serviceName": "Airbnb & Vacation Rental Turnovers",
+      "urlPath": "/midtown-mobile-al/vacation-rental-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Airbnb Cleaning in Midtown Mobile, AL (36604) | Zoiris",
+      "metaDescription": "Dependable Airbnb & short-term rental turnovers in Midtown Mobile, AL (36604/36606). Cottages in Old Dauphin Way, Leinkauf & Flo Claire. (251) 220-2515.",
+      "keywords": "Airbnb cleaning Midtown Mobile AL, vacation rental turnover 36604, Old Dauphin Way STR cleaning, Leinkauf guest house reset, Zoiris Cleaning Services",
+      "heroDesktop": "/images/service-vacation-rental.webp",
+      "heroMobile": "/images/service-vacation-rental-mobile.webp",
+      "ogImage": "/images/service-vacation-rental.webp",
+      "ogAlt": "Crisp guest bedroom with freshly staged linens inside a restored Midtown Mobile vacation cottage",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Midtown Cottage & Guest-House Resets · 36604",
+      "h1Line1": "Airbnb & Vacation Rental Turnovers",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Hospitality-grade guest resets, crisp linen staging, historic-porch sweeping, and timely inspection notes for Midtown Craftsman Airbnbs, carriage houses, and extended stays.",
+      "localHeading": "Keeping Midtown Short-Term Stays Guest-Ready Year-Round",
+      "localParagraphs": [
+        "Travelers booking Midtown Mobile cottages in Old Dauphin Way, Leinkauf, Flo Claire, and Ashland Place come specifically for walkable oak-canopied streets, Mardi Gras parade access, Senior Bowl festivities, Azalea Trail Run weekends, and visiting-family stays near Mobile Infirmary. Those discerning guests inspect vintage baths, kitchen appliances, and crisp white sheets closely before writing reviews.",
+        "Historic short-term rentals present unique turnover details that generic checklists skip: clawfoot tub rims collect soap ring rapidly, original pine floors show footprints instantly without neutral damp mopping, and wide front porches gather oak leaves overnight. Our turnover specialists execute room-by-room sanitation, stage beds and folded bath towels with hotel symmetry, sanitize coffee stations and refrigerators, and sweep entry steps clean.",
+        "After every reset, our bilingual coordinator notifies you promptly if supplies run low, linens need replacement, or departing guests left damage behind — giving remote and local hosts total clarity. Dial (251) 220-2515 or email zoiriscleaningservices@gmail.com to lock in your booking calendar."
+      ],
+      "localHighlightsLabel": "Midtown Hospitality Turnover Standards",
+      "localHighlights": [
+        "Hotel-crisp bed making, towel staging, and visual hair-and-lint checks across guest bedrooms and sofa sleepers",
+        "Full kitchen reset covering interior microwaves, coffee makers, stovetop grates, sink drains, and fridge shelves",
+        "Historic bath sanitization polishing subway tile, glass doors, vintage pedestal sinks, and gleaming chrome taps",
+        "Front-porch leaf sweeping plus prompt photo-free written notes flagging low toiletries or guest-caused wear"
+      ],
+      "localNeighborhoodsNote": "Supporting Airbnbs, carriage houses, and furnished stays in Old Dauphin Way, Leinkauf Historic District, Ashland Place, Fearnway, Flo Claire, Monterey Place, and Dauphin Street Midtown (36604 & 36606).",
+      "scopingHeading": "Planning Your Midtown Rental Turnover Workflow",
+      "scopingFactors": [
+        "Bed and bath configuration plus bonus spaces like sunroom pull-outs, carriage apartments, or back decks",
+        "Laundry logistics — rotating backup owner-supplied linen sets versus washing on-site during turnover windows",
+        "Peak Mobile calendar surges including Mardi Gras parades, graduations, and spring festival weekends",
+        "Smart-lock access codes, welcome-amenity restocking preferences, and pet-friendly listing policies"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Airbnb & Vacation Rental Turnovers",
+          "url": "/midtown-mobile-al/vacation-rental-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you handle tight same-day check-out and check-in turnovers during Mardi Gras?",
+          "answer": "Yes. Reaching out early ahead of Mobile's festival and Senior Bowl weekends lets us assign dedicated crews to your Midtown listing so back-to-back arrivals run smoothly."
+        },
+        {
+          "question": "Do your turnover teams manage bed linens and restock guest essentials?",
+          "answer": "Yes. We strip used bedding, dress mattresses crisply using your spare sets, wash on-site laundry when scoped, and replenish owner-stocked soaps, paper goods, and coffee pods."
+        },
+        {
+          "question": "Will your crew let me know if guests left stains or broke vintage cottage fixtures?",
+          "answer": "Absolutely. Our field supervisor reviews every room before locking up and promptly reports missing items, spills, or maintenance concerns by phone or email."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "post-construction-cleanup",
+      "serviceName": "Post-Construction Cleanup",
+      "urlPath": "/midtown-mobile-al/post-construction-cleanup/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Post-Construction Cleanup Midtown Mobile, AL | Zoiris",
+      "metaDescription": "Fine plaster, drywall & woodwork-safe post-construction cleanup in Midtown Mobile, AL (36604/36606). Kitchen & historic bath remodel detailing. (251) 220-2515.",
+      "keywords": "post construction cleanup Midtown Mobile AL, historic remodel cleaning 36604, plaster dust removal Ashland Place, kitchen renovation cleanup 36606, Zoiris Cleaning Services",
+      "heroDesktop": "/images/service-post-construction.webp",
+      "heroMobile": "/images/service-post-construction-mobile.webp",
+      "ogImage": "/images/service-post-construction.webp",
+      "ogAlt": "Newly remodeled historic kitchen with marble island and spotless heart-pine flooring in Midtown Mobile",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Historic Remodels & Additions · 36604 & 36606",
+      "h1Line1": "Post-Construction Cleanup",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Multi-stage HEPA plaster and drywall dust extraction protecting newly refinished heart-pine planks, marble slabs, and historic millwork across Midtown kitchen and whole-home remodels.",
+      "localHeading": "Turning Dusty Midtown Renovations Into Spotless Move-In Showpieces",
+      "localParagraphs": [
+        "Renovating a 1920s bungalow in Ashland Place, Fearnway, or Old Dauphin Way fills every architectural recess with microscopic lime plaster, joint-compound powder, and fine sawdust. That ultra-fine grit settles inside new shaker drawers, clings to fresh crown molding, clouds newly installed marble shower tile, and embeds along sash window tracks — turning abrasive the instant someone drags an ordinary broom across newly varnished hardwood.",
+        "Our post-renovation crew executes a disciplined top-to-bottom sequence built specifically for historic finishes. We start with dry commercial HEPA vacuuming over ceilings, light canopies, closet rods, cabinet interiors, and radiator or vent grilles before carefully removing paint specks, adhesive tags, and grout haze from tile and glass using non-scratch blades and surface-safe solvents.",
+        "Whether your contractor just completed a primary-suite addition near Murphy High School or a full period-accurate restoration off Old Shell Road, we deliver a calm, punch-list-ready reveal. Contact (251) 220-2515 or use the online estimate form to schedule rough, final, or touch-up phases."
+      ],
+      "localHighlightsLabel": "Midtown Renovation Detailing Sequence",
+      "localHighlights": [
+        "Sealed HEPA vacuuming lifting chalky plaster and drywall powder out of millwork grooves, shelving, and HVAC returns",
+        "Inside-and-out detailing of newly installed cabinetry, pantry pull-outs, medicine cabinets, and stainless appliances",
+        "Careful removal of manufacturer stickers, caulk smears, paint overspray, and subtle grout haze from glass and ceramic",
+        "Zero-abrasion microfiber polishing preserving newly sanded heart-pine planks, honed marble, and unlacquered brass"
+      ],
+      "localNeighborhoodsNote": "Supporting homeowners, custom builders, and interior designers across Ashland Place, Old Dauphin Way, Fearnway, Flo Claire, Leinkauf, Monterey Place, and Midtown corridors (36604 & 36606).",
+      "scopingHeading": "Scoping Your Midtown Remodel Cleanup",
+      "scopingFactors": [
+        "Scope of trades completed — single kitchen/bath remodel, rear addition, or whole-house historic restoration",
+        "Presence of heavy lime-plaster demolition dust, fresh floor sanding residue, or exterior window paint specks",
+        "Number of phased cleanings required (initial rough dust-down before final white-glove reveal)",
+        "Sensitive new installations such as soapstone counters, clawfoot tubs, or custom French-door glass"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Post-Construction Cleanup",
+          "url": "/midtown-mobile-al/post-construction-cleanup/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will your post-construction cleanup scratch newly refinished Midtown heart-pine floors?",
+          "answer": "No. We vacuum loose abrasive grit first with soft-bristle HEPA floor tools before damp-wiping with tightly wrung microfiber pads and wood-safe neutral solution."
+        },
+        {
+          "question": "Can you remove cloudy grout haze and window stickers after a bathroom remodel?",
+          "answer": "Yes. Once grout has fully cured per your installer's timeline, we gently clear surface haze, manufacturer glass decals, and stray caulk smudges without marring tile glaze."
+        },
+        {
+          "question": "Should we schedule cleanup before or after movers bring furniture back in?",
+          "answer": "Scheduling right after contractors clear tools and before furniture arrives delivers the cleanest wall-to-wall dust removal inside closets, baseboards, and upper trim."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "medical-dental-facility-cleaning",
+      "serviceName": "Medical & Dental Facility Cleaning",
+      "urlPath": "/midtown-mobile-al/medical-dental-facility-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Medical Facility Cleaning Midtown Mobile, AL | Zoiris",
+      "metaDescription": "Zone-coded cleaning for Midtown Mobile, AL (36604/36606) dental offices, therapy cottages & clinics near Mobile Infirmary & Dauphin St. (251) 220-2515.",
+      "keywords": "medical cleaning Midtown Mobile AL, dental office cleaning 36604, Mobile Infirmary corridor clinic cleaners, Springhill Ave therapy office sanitation, Zoiris Cleaning Services",
+      "heroDesktop": "/images/hero-medical-facility.webp",
+      "heroMobile": "/images/hero-medical-facility-mobile.webp",
+      "ogImage": "/images/hero-medical-facility.webp",
+      "ogAlt": "Spotless patient reception area and consultation suite inside a Midtown Mobile dental and medical clinic",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Midtown Outpatient & Dental Hygiene · 36604",
+      "h1Line1": "Medical & Dental Facility Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Disciplined, cross-contamination-conscious environmental cleaning for dental studios, orthodontic suites, counseling cottages, and outpatient clinics near Mobile Infirmary and Dauphin Street.",
+      "localHeading": "Calm, Structured Environmental Sanitation for Midtown Healthcare Suites",
+      "localParagraphs": [
+        "Midtown Mobile anchors one of Mobile County's densest outpatient healthcare corridors, stretching from specialty medical offices surrounding Mobile Infirmary along Springhill Avenue to long-established family dental practices, pediatric therapists, and optometrists lining Dauphin Street, Old Shell Road, and Sage Avenue. Patients notice spotless check-in counters, fresh waiting-room air, and pristine restrooms before they ever meet a clinician.",
+        "Our trained crews follow strict zone separation on every visit: dedicated color-coded microfiber towels isolate restrooms from consultation rooms, operatories, and front-desk workstations so residue never crosses rooms. Sealed HEPA vacuums capture fine dust and outdoor pollen tracked off Midtown sidewalks before neutral damp mopping restores hygienic shine across sheet vinyl, ceramic tile, or wood lobbies.",
+        "We maintain crystal-clear operational boundaries around non-sterile environmental hygiene — never handling sharps containers, clinical instruments, or regulated red-bag waste. Practice administrators can call (251) 220-2515 or email zoiriscleaningservices@gmail.com to establish a contract-free checklist overseen in English or Español."
+      ],
+      "localHighlightsLabel": "Midtown Clinical Environmental Focus",
+      "localHighlights": [
+        "Strict zone-isolated color-coded microfiber system separating restroom hygiene from exam bays and reception counters",
+        "Methodical high-touch surface wiping across door levers, check-in desks, waiting-chair armrests, and light switches",
+        "Sealed HEPA floor dust extraction paired with neutral damp mopping suited for sheet vinyl, VCT, and exam tile",
+        "Explicit non-sterile operational scope keeping regulated biohazard bins, sharps, and sterilized trays untouched"
+      ],
+      "localNeighborhoodsNote": "Supporting dental, orthodontic, optometry, counseling, chiropractic, and outpatient offices along Springhill Avenue, Dauphin Street, Old Shell Road, Sage Avenue, and Mobile Infirmary corridors (36604 & 36606).",
+      "scopingHeading": "Building Your Midtown Practice Sanitation Plan",
+      "scopingFactors": [
+        "Count of operatories, exam bays, consultation rooms, waiting areas, lab counters, and staff or patient restrooms",
+        "Patient check-in volume determining three-day, five-day, or weekly environmental maintenance frequency",
+        "Flooring finishes across clinical hallways, front lobbies, and staff breakrooms",
+        "Alarm arming protocols, locked records-room access rules, and quiet evening or weekend entry windows"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Medical & Dental Facility Cleaning",
+          "url": "/midtown-mobile-al/medical-dental-facility-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which healthcare offices in Midtown Mobile does Zoiris clean?",
+          "answer": "We care for general and cosmetic dental practices, orthodontists, optometrists, chiropractic and physical-therapy offices, counseling cottages, and non-surgical outpatient clinics throughout 36604 and 36606."
+        },
+        {
+          "question": "How do your cleaners prevent transferring germs between patient restrooms and exam suites?",
+          "answer": "Each zone uses distinct color-coded microfiber towels and dedicated mop heads laundered thoroughly between properties, paired with structured room-to-room sequencing."
+        },
+        {
+          "question": "Does your crew handle clinical instruments or biohazard disposal?",
+          "answer": "No. Our teams perform non-sterile environmental cleaning only and strictly leave sharps boxes, red-bag clinical waste, and medical instruments to your clinical staff and regulated vendor."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "janitorial-cleaning-services",
+      "serviceName": "Janitorial & Facility Care",
+      "urlPath": "/midtown-mobile-al/janitorial-cleaning-services/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Janitorial Services in Midtown Mobile, AL (36604) | Zoiris",
+      "metaDescription": "Steady recurring janitorial & facility care in Midtown Mobile, AL (36604/36606). Churches, schools, multi-tenant offices & Loop buildings. (251) 220-2515.",
+      "keywords": "janitorial services Midtown Mobile AL, facility cleaning 36604, Government Street church janitorial, Sage Avenue office building cleaning, Zoiris Cleaning Services",
+      "heroDesktop": "/images/hero-janitorial-care.webp",
+      "heroMobile": "/images/hero-janitorial-care-mobile.webp",
+      "ogImage": "/images/hero-janitorial-care.webp",
+      "ogAlt": "Clean multi-tenant office lobby and sunlit corridor maintained by janitorial crews in Midtown Mobile",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Recurring Facility Stewardship · 36604 & 36606",
+      "h1Line1": "Janitorial & Facility Care",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Consistent multi-visit janitorial maintenance, common-area upkeep, restroom replenishment, and responsive local supervision for Midtown campuses, churches, and multi-tenant office properties.",
+      "localHeading": "Reliable Recurring Facility Care Across Midtown's Historic & Modern Campuses",
+      "localParagraphs": [
+        "Managing a multi-tenant building along Government Boulevard, a busy church campus near Dauphin Street, or a private school near Old Shell Road takes far more than sporadic trash emptying. Common lobbies, shared stairwells, fellowship halls, and multi-stall restrooms accumulate humid coastal grit, spring oak pollen, and daily traffic scuffs that quickly erode tenant and visitor confidence when overlooked.",
+        "Zoiris delivers disciplined recurring janitorial coverage backed by accessible Mobile County supervision rather than anonymous franchise call centers. Our checklists standardize trash and recycling liner changes, paper-goods and soap restocking, entry-glass smudge removal, sanitized restroom fixtures, and systematic floor sweeping and damp mopping across every shared wing.",
+        "When Midtown facilities host Sunday gatherings, parent open houses, or seasonal tenant events, our English- and Spanish-speaking coordinators flex visit routines smoothly without trapping facility managers in multi-year binding agreements. Reach (251) 220-2515 or submit the online estimate form to arrange a walkthrough."
+      ],
+      "localHighlightsLabel": "Midtown Janitorial Coverage Essentials",
+      "localHighlights": [
+        "Routine trash collection, recycling consolidation, and clean liner installation across offices, classrooms, and lobbies",
+        "Multi-stall restroom sanitation, mirror polishing, partition wiping, and owner-supplied consumable replenishment",
+        "Common corridor, stairwell handrail, elevator button, and breakroom counter detailing every scheduled visit",
+        "Direct local supervisor accountability with consistent crew placement and clear written inspection feedback"
+      ],
+      "localNeighborhoodsNote": "Active facility routes across Government Boulevard, Dauphin Street, Old Shell Road, Sage Avenue, Florida Street, Airport Boulevard at The Loop, and Midtown ZIPs 36604 & 36606.",
+      "scopingHeading": "Configuring Your Midtown Facility Maintenance Schedule",
+      "scopingFactors": [
+        "Total common-area square footage, building wings, stairwell flights, and multi-stall restroom counts",
+        "Weekly occupancy rhythm — weekday professional offices, weekend church campuses, or daily school classrooms",
+        "Consumable supply coordination (hand soap, paper towels, bath tissue, and can liners)",
+        "Optional periodic add-ons such as interior glass detailing, carpet extraction, or VCT floor waxing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Janitorial & Facility Care",
+          "url": "/midtown-mobile-al/janitorial-cleaning-services/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you provide recurring janitorial service for Midtown churches and private schools?",
+          "answer": "Yes. We clean sanctuaries, educational wings, nurseries, fellowship halls, administrative suites, and restrooms on flexible weekday or post-weekend routines tailored to campus calendars."
+        },
+        {
+          "question": "How are communication and quality checks handled for multi-tenant buildings?",
+          "answer": "Property managers have direct access to our local Mobile County coordinator by phone at (251) 220-2515 or email, supported by structured checklists and supervisor walkthroughs."
+        },
+        {
+          "question": "Can we bundle periodic floor waxing or window polishing with our Midtown janitorial plan?",
+          "answer": "Yes. Many facility directors pair recurring weekly janitorial upkeep with quarterly glass detailing or seasonal VCT strip-and-wax maintenance under one local team."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "floor-stripping-waxing",
+      "serviceName": "Floor Stripping & Waxing",
+      "urlPath": "/midtown-mobile-al/floor-stripping-waxing/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Floor Stripping & Waxing Midtown Mobile, AL | Zoiris",
+      "metaDescription": "Commercial VCT stripping, neutralizing & multi-coat waxing in Midtown Mobile, AL (36604/36606). Clinics, schools, churches & Loop retail. (251) 220-2515.",
+      "keywords": "floor stripping waxing Midtown Mobile AL, VCT floor care 36604, Mobile Infirmary clinic floor waxing, church fellowship hall floor refinishing 36606, Zoiris Cleaning Services",
+      "heroDesktop": "/images/hero-floor-waxing.webp",
+      "heroMobile": "/images/hero-floor-waxing-mobile.webp",
+      "ogImage": "/images/hero-floor-waxing.webp",
+      "ogAlt": "Glossy freshly waxed commercial VCT floor gleaming inside a Midtown Mobile clinic and school corridor",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Midtown VCT & Hard-Floor Restoration · 36604",
+      "h1Line1": "Floor Stripping & Waxing",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Thorough wax removal, detailed edge scraping, floor neutralization, and crisp multi-coat commercial finish for Midtown clinics, fellowship halls, classrooms, and retail aisles.",
+      "localHeading": "Reviving Tired VCT Corridors Across Midtown Clinics, Schools & Retail Spaces",
+      "localParagraphs": [
+        "Inside busy outpatient offices near Mobile Infirmary, bustling neighborhood pharmacies along Dauphin Street, church fellowship halls, and retail shops circling The Loop, constant shoe grit and damp Gulf weather wear protective vinyl finish thin surprisingly fast. Once oxidized yellow wax builds thick along baseboards and black scuffs penetrate worn walking paths, ordinary mopping leaves floors looking cloudy even right after cleaning.",
+        "Our hard-floor technicians restore clarity from the tile upward. We strip degraded polymer down to bare VCT using weighted rotary machines and hand-detailed edge pads around doorways, cabinetry, and cove base, extract all slurry completely, and execute dual neutral-pH rinses so fresh coats adhere smoothly without streaking or chalking.",
+        "Multiple thin coats of high-solids slip-resistant commercial finish go down under active ventilation and cooling so Midtown facilities cure cleanly despite sticky Alabama humidity. Dial (251) 220-2515 or complete the online estimate form to arrange a measured square-footage quote."
+      ],
+      "localHighlightsLabel": "Midtown Hard-Floor Refinishing Steps",
+      "localHighlights": [
+        "Complete rotary stripping erasing years of yellowed finish buildup, dark walk-lane traffic, and stubbed heel marks",
+        "Hand-scraped edge detailing around cove molding, doorway jambs, restroom partitions, and built-in display fixtures",
+        "Thorough alkaline-neutralizing freshwater rinse ensuring smooth optical clarity and lasting polymer adhesion",
+        "Balanced multi-coat commercial finish tailored for durable slip resistance across institutional and retail traffic"
+      ],
+      "localNeighborhoodsNote": "Serving clinics, neighborhood stores, academies, churches, and offices along Springhill Avenue, Dauphin Street Midtown, Old Shell Road, Government Boulevard, Sage Avenue, and The Loop (36604 & 36606).",
+      "scopingHeading": "Measuring Your Midtown VCT Refinishing Project",
+      "scopingFactors": [
+        "Exact square footage of VCT or resilient tile across corridors, classrooms, fellowship rooms, or retail aisles",
+        "Depth of legacy wax accumulation and heavy buildup along perimeter walls or under fixtures",
+        "Furniture clearing needs — open empty rooms versus moving chairs, tables, or waiting-room benches",
+        "Full strip-and-wax restoration versus interim top-scrub and fresh recoat upkeep"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Floor Stripping & Waxing",
+          "url": "/midtown-mobile-al/floor-stripping-waxing/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you strip and wax Midtown church fellowship halls or school classrooms over a weekend?",
+          "answer": "Yes. Scheduling work during quiet Friday evening or Saturday windows gives multi-coat commercial finish ample ventilation and curing time before services or Monday classes resume."
+        },
+        {
+          "question": "Will stripping chemicals damage adjacent Midtown hardwood or carpeted thresholds?",
+          "answer": "No. Our crew masks transition strips carefully, applies controlled low-splash stripper volumes near borders, and uses manual detail pads along adjacent wood or carpet edges."
+        },
+        {
+          "question": "How often should high-traffic Midtown medical or retail VCT floors be stripped?",
+          "answer": "Most facilities perform a complete strip and multi-coat finish once or twice yearly, supported by periodic top-scrub and recoat passes to preserve deep gloss in busy lanes."
+        }
+      ]
     }
   ]
 }

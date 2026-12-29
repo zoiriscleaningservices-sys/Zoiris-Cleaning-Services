@@ -10,8 +10,8 @@
 1. **Security:** dashboard removed from public hosting; Access-JWT Worker protection built (fails closed).
 2. **Geography:** 50 states + DC research DB from Census/OMB/USGS (3,144 counties, 32,041 places, 33,642 ZCTAs, 6,434 AL GNIS communities).
 3. **Coverage:** 49 VERIFIED_ACTIVE Alabama markets (2 counties + 19 communities), 425 UNVERIFIED, 449 INACTIVE (legacy pages); every other state NOT_SERVED.
-4. **Opportunity graph:** 125,289 records (RESEARCH_ONLY: 124,583, PUBLISHED: 473, ELIGIBLE_NEEDS_CONTENT: 233); intents transactional 121,696, commercial 3,376, location-specific 61, informational 102, customer-preparation 51, service-comparison 3.
-5. **Quality gate:** 437/437 verified pages pass (>= 85; min score 95.2/100); 0 pages held noindex after rewriting all 89 legacy templated city×service pages into lean structured templates.
+4. **Opportunity graph:** 125,289 records (RESEARCH_ONLY: 124,583, PUBLISHED: 706); intents transactional 121,696, commercial 3,376, location-specific 61, informational 102, customer-preparation 51, service-comparison 3.
+5. **Quality gate:** 777/777 verified pages pass (>= 85; min score 93.9/100); 0 pages held noindex after rewriting all 89 legacy templated city×service pages into lean structured templates.
 6. **Content, geo & accessibility defects fixed:** 143 duplicate quote sections removed; duplicate SVG IDs & empty IDs purged; Huntsville service claims removed; official Census/GNIS coordinates synced to all 19 communities; 18 broken hub satellite-map buttons wired up; Lighthouse font-swap CLS, footer touch targets, contrast, and JS reflow fixed.
 7. **Static platform:** incremental, dependency-aware builds; content-hash `?v=` asset cache-busting; segmented sitemaps; R2 publisher with rollback; Access-protected Worker; 33-check SEO gate + CSS coverage check + full test suites in CI.
 

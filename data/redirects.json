@@ -85,8 +85,8 @@
   },
   {
     "source": "/mobile-al/industrial-warehouse-cleaning/",
-    "destination": "/mobile-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 1487 imp)",
+    "destination": "/mobile-al/commercial-cleaning/",
+    "reason": "Warehouse cleaning redirected to local commercial cleaning (/mobile-al/commercial-cleaning/)",
     "historicalClicks": 3,
     "historicalImpressions": 1487
   },
@@ -393,15 +393,15 @@
   },
   {
     "source": "/foley/vacation-rental-cleaning/",
-    "destination": "/foley-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",
+    "destination": "/foley-al/vacation-rental-cleaning/",
+    "reason": "Upgraded to exact new 14x local service page (/foley-al/vacation-rental-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 15
   },
   {
     "source": "/fort-morgan/post-construction-cleanup/",
-    "destination": "/fort-morgan-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",
+    "destination": "/fort-morgan-al/post-construction-cleanup/",
+    "reason": "Upgraded to exact new 14x local service page (/fort-morgan-al/post-construction-cleanup/)",
     "historicalClicks": 1,
     "historicalImpressions": 15
   },
@@ -450,14 +450,14 @@
   {
     "source": "/bay-minette-al/industrial-warehouse-cleaning/",
     "destination": "/bay-minette-al/commercial-cleaning/",
-    "reason": "Upgraded to exact new local page (/bay-minette-al/commercial-cleaning/)",
+    "reason": "Warehouse cleaning redirected to local commercial cleaning (/bay-minette-al/commercial-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 8
   },
   {
     "source": "/prichard-al/industrial-warehouse-cleaning/",
     "destination": "/prichard-al/commercial-cleaning/",
-    "reason": "Upgraded to exact new local page (/prichard-al/commercial-cleaning/)",
+    "reason": "Warehouse cleaning redirected to local commercial cleaning (/prichard-al/commercial-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 8
   },
@@ -474,13 +474,6 @@
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 7 imp)",
     "historicalClicks": 1,
     "historicalImpressions": 7
-  },
-  {
-    "source": "/theodore-al/window-cleaning/",
-    "destination": "/theodore-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 6 imp)",
-    "historicalClicks": 1,
-    "historicalImpressions": 6
   },
   {
     "source": "/gulf-shores-al/best-house-cleaning/",
@@ -505,15 +498,15 @@
   },
   {
     "source": "/orange-beach-al/top-rated-janitorial-cleaning-services/",
-    "destination": "/orange-beach-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",
+    "destination": "/orange-beach-al/janitorial-cleaning-services/",
+    "reason": "Upgraded to exact new 14x local service page (/orange-beach-al/janitorial-cleaning-services/)",
     "historicalClicks": 1,
     "historicalImpressions": 4
   },
   {
     "source": "/saraland-al/best-industrial-warehouse-cleaning/",
-    "destination": "/saraland-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",
+    "destination": "/saraland-al/commercial-cleaning/",
+    "reason": "Warehouse cleaning redirected to local commercial cleaning (/saraland-al/commercial-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 4
   },
@@ -548,7 +541,7 @@
   {
     "source": "/prichard-al/best-industrial-warehouse-cleaning/",
     "destination": "/prichard-al/commercial-cleaning/",
-    "reason": "Upgraded to exact new local page (/prichard-al/commercial-cleaning/)",
+    "reason": "Warehouse cleaning redirected to local commercial cleaning (/prichard-al/commercial-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 3
   },
@@ -581,13 +574,6 @@
     "historicalImpressions": 2
   },
   {
-    "source": "/spanish-fort-al/floor-stripping-waxing/",
-    "destination": "/spanish-fort-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 2 imp)",
-    "historicalClicks": 1,
-    "historicalImpressions": 2
-  },
-  {
     "source": "/theodore-al/affordable-floor-stripping-waxing/",
     "destination": "/theodore-al/floor-stripping-waxing/",
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 2 imp)",
@@ -596,8 +582,8 @@
   },
   {
     "source": "/grand-bay-al/best-medical-dental-facility-cleaning/",
-    "destination": "/grand-bay-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",
+    "destination": "/grand-bay-al/medical-dental-facility-cleaning/",
+    "reason": "Upgraded to exact new 14x local service page (/grand-bay-al/medical-dental-facility-cleaning/)",
     "historicalClicks": 1,
     "historicalImpressions": 1
   },
@@ -605,13 +591,6 @@
     "source": "/grand-bay/deep-cleaning/",
     "destination": "/grand-bay-al/deep-cleaning/",
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",
-    "historicalClicks": 1,
-    "historicalImpressions": 1
-  },
-  {
-    "source": "/irvington-al/vacation-rental-cleaning/",
-    "destination": "/irvington-al/",
-    "reason": "Upgraded to exact new local page (/irvington-al/)",
     "historicalClicks": 1,
     "historicalImpressions": 1
   },
@@ -721,13 +700,6 @@
     "historicalImpressions": 301
   },
   {
-    "source": "/silverhill-al/janitorial-cleaning-services/",
-    "destination": "/silverhill-al/",
-    "reason": "Upgraded to exact new local page (/silverhill-al/)",
-    "historicalClicks": 0,
-    "historicalImpressions": 288
-  },
-  {
     "source": "/mobile-al/Detailing-Mobile-AL/",
     "destination": "/mobile-al/",
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 268 imp)",
@@ -771,8 +743,8 @@
   },
   {
     "source": "/daphne/vacation-rental-cleaning/",
-    "destination": "/daphne-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 187 imp)",
+    "destination": "/daphne-al/vacation-rental-cleaning/",
+    "reason": "Upgraded to exact new 14x local service page (/daphne-al/vacation-rental-cleaning/)",
     "historicalClicks": 0,
     "historicalImpressions": 187
   },
@@ -887,13 +859,6 @@
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 114 imp)",
     "historicalClicks": 0,
     "historicalImpressions": 114
-  },
-  {
-    "source": "/lillian-al/pressure-washing/",
-    "destination": "/lillian-al/",
-    "reason": "Upgraded to exact new local page (/lillian-al/)",
-    "historicalClicks": 0,
-    "historicalImpressions": 113
   },
   {
     "source": "/move-in-cleaning.html",
@@ -1029,13 +994,6 @@
     "historicalImpressions": 68
   },
   {
-    "source": "/citronelle-al/carpet-cleaning/",
-    "destination": "/citronelle-al/",
-    "reason": "Upgraded to exact new local page (/citronelle-al/)",
-    "historicalClicks": 0,
-    "historicalImpressions": 67
-  },
-  {
     "source": "/daphne-al/best-commercial-cleaning/",
     "destination": "/daphne-al/commercial-cleaning/",
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 67 imp)",
@@ -1058,35 +1016,21 @@
   },
   {
     "source": "/daphne-al/top-rated-luxury-estate-cleaning/",
-    "destination": "/daphne-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 65 imp)",
-    "historicalClicks": 0,
-    "historicalImpressions": 65
-  },
-  {
-    "source": "/orange-beach-al/medical-dental-facility-cleaning/",
-    "destination": "/orange-beach-al/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 65 imp)",
+    "destination": "/daphne-al/luxury-estate-cleaning/",
+    "reason": "Upgraded to exact new 14x local service page (/daphne-al/luxury-estate-cleaning/)",
     "historicalClicks": 0,
     "historicalImpressions": 65
   },
   {
     "source": "/bay-minette-al/affordable-medical-dental-facility-cleaning/",
-    "destination": "/bay-minette-al/commercial-cleaning/",
-    "reason": "Upgraded to exact new local page (/bay-minette-al/commercial-cleaning/)",
+    "destination": "/bay-minette-al/medical-dental-facility-cleaning/",
+    "reason": "Upgraded to exact new 14x local service page (/bay-minette-al/medical-dental-facility-cleaning/)",
     "historicalClicks": 0,
     "historicalImpressions": 62
   },
   {
     "source": "/gulf-shores/airbnb-vacation-rental-management/",
     "destination": "/gulf-shores-al/vacation-rental-cleaning/",
-    "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 62 imp)",
-    "historicalClicks": 0,
-    "historicalImpressions": 62
-  },
-  {
-    "source": "/midtown-mobile-al/medical-dental-facility-cleaning/",
-    "destination": "/midtown-mobile-al/",
     "reason": "Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 62 imp)",
     "historicalClicks": 0,
     "historicalImpressions": 62
