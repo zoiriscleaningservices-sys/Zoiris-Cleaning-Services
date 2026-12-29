@@ -33,6 +33,8 @@ SHARED_DEP_FILES = [
     os.path.join(SRC_DIR, "templates", "base.html"),
     os.path.join(SRC_DIR, "templates", "generated_city_hub.html"),
     os.path.join(SRC_DIR, "templates", "generated_service_location.html"),
+    os.path.join(SRC_DIR, "templates", "generated_zip_page.html"),
+    os.path.join(SRC_DIR, "templates", "generated_zip_hub.html"),
     os.path.join(SRC_DIR, "components", "header.html"),
     os.path.join(SRC_DIR, "components", "footer.html"),
     os.path.join(SRC_DIR, "components", "quote_section.html"),
@@ -469,10 +471,20 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         if fn.endswith(".json"):
             guides.append(json.loads(read_text(os.path.join(CONTENT_DIR, "resources", fn))))
 
+    zips_list = []
+    zips_dir = os.path.join(DATA_DIR, "zips")
+    if os.path.isdir(zips_dir):
+        for fn in sorted(os.listdir(zips_dir)):
+            if fn.endswith(".json"):
+                zips_list.append(json.loads(read_text(os.path.join(zips_dir, fn))))
+    valid_zip_codes = {z["zip"] for z in zips_list}
+
     # Load components & templates
     base_tpl = version_asset_refs(read_text(os.path.join(SRC_DIR, "templates", "base.html")))
     hub_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_city_hub.html"))
     spoke_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_service_location.html"))
+    zip_page_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_zip_page.html"))
+    zip_hub_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_zip_hub.html"))
     tpl_404 = version_asset_refs(read_text(os.path.join(SRC_DIR, "templates", "404.html")))
     tpl_redirect = read_text(os.path.join(SRC_DIR, "templates", "redirect.html"))
 
@@ -639,12 +651,26 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             continue
         c_place = f"{loc['name']}, Alabama"
         if loc.get("isGeneratedHub"):
-            # Render from generated_city_hub.html template (e.g. Grand Bay, AL)
+            # Render from generated_city_hub.html template (e.g. Grand Bay, Spring Hill, Cottage Hill, etc.)
             nh_html = "".join(f"<li>✓ {esc(n)}</li>" for n in loc["neighborhoods"])
             cor_html = "".join(f"<li>• {esc(c)}</li>" for c in loc["corridors"])
-            zips_html = "".join(f'<span class="border border-[#0D0F18]/15 bg-white px-3 py-1 font-mono text-xs font-semibold text-[#090A14]">{esc(z)}</span>' for z in loc["zipCodes"])
+            zips_html = "".join(
+                (f'<a href="/zip/{esc(z)}/" class="rounded-full border border-[#4B39B8]/25 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-[#4B39B8] transition-colors hover:border-[#4B39B8] hover:bg-[#4B39B8] hover:text-white">{esc(z)} →</a>'
+                 if z in valid_zip_codes else
+                 f'<span class="rounded-full border border-[#0D0F18]/15 bg-white px-3 py-1 font-mono text-xs font-semibold text-[#090A14]">{esc(z)}</span>')
+                for z in loc["zipCodes"]
+            )
+            deep_paras = loc.get("localParagraphs") or []
+            deep_dive_html = (
+                '<div class="mx-auto mt-10 max-w-4xl rounded-3xl border border-[#0D0F18]/10 bg-white p-7 shadow-sm sm:p-9">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#4B39B8] uppercase">{esc(loc.get("localGuideEyebrow", "Local Property & Cleaning Brief"))}</p>'
+                f'<h3 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">{esc(loc.get("localGuideHeading", "How Our Crews Care for " + loc["name"] + " Properties"))}</h3>'
+                '<div class="mt-4 space-y-3.5 text-[15px] leading-relaxed text-[#2D3142]">'
+                + "".join(f"<p>{esc(p)}</p>" for p in deep_paras)
+                + "</div></div>"
+            ) if deep_paras else ""
             cards_html = "".join(
-                f'<a href="{esc(sp["urlPath"])}" class="z-chamfer-sm block border border-[#0D0F18]/12 bg-white p-6 transition-all hover:border-[#4B39B8]">'
+                f'<a href="{esc(sp["urlPath"])}" class="z-chamfer-sm z-card-lift block border border-[#0D0F18]/12 bg-white p-6 shadow-sm transition-all hover:border-[#4B39B8]">'
                 f'<p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(loc["name"])}, AL</p>'
                 f'<h3 class="mt-2 font-display text-xl font-semibold text-[#090A14]">{esc(sp["serviceName"])}</h3>'
                 f'<p class="mt-2 text-sm leading-relaxed text-[#3B3F54]">{esc(sp["heroLead"])}</p>'
@@ -667,6 +693,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 .replace("{{HERO_LEAD}}", esc(loc["metaDescription"]))
                 .replace("{{COUNTY_LABEL}}", esc(loc["county"]))
                 .replace("{{CITY_NAME}}", esc(loc["name"]))
+                .replace("{{HUB_DEEP_DIVE_HTML}}", deep_dive_html)
                 .replace("{{CLIMATE_HEADLINE}}", esc(loc["climateHeadline"]))
                 .replace("{{CLIMATE_BODY}}", esc(loc["climateBody"]))
                 .replace("{{HOUSING_MIX}}", esc(loc["housingMix"]))
@@ -685,17 +712,32 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             # Append cards for any newly added gap spokes on this city hub so every spoke has direct incoming hub links!
             if loc.get("extraSpokeLinks"):
                 extra_cards = "".join(
-                    f'<a href="{esc(el["href"])}" class="rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left transition-colors hover:border-[#4B39B8]">'
+                    f'<a href="{esc(el["href"])}" class="z-card-lift rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
                     f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">Dedicated Local Service</p>'
                     f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(el["label"])} →</h3>'
                     f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(el["summary"])}</p></a>'
                     for el in loc["extraSpokeLinks"]
                 )
                 hub_main += (
-                    f'<section data-surface="light" class="border-t border-[#0D0F18]/10 bg-[#F6F4EF] py-12 text-[#0D0F18]">'
+                    f'<section data-surface="light" class="border-t border-[#0D0F18]/10 bg-[#F8F7F4] py-12 text-[#0D0F18]">'
                     f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
                     f'<h2 class="font-display text-2xl font-semibold text-[#090A14]">Additional Specialized Services in {esc(loc["name"])}, AL</h2>'
-                    f'<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">{extra_cards}</div></div></section>'
+                    f'<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{extra_cards}</div></div></section>'
+                )
+            if loc.get("childCommunityLinks"):
+                child_cards = "".join(
+                    f'<a href="{esc(ch["href"])}" class="z-card-lift rounded-2xl border border-[#0D0F18]/12 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
+                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(ch.get("tag", "Neighborhood Hub"))}</p>'
+                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(ch["name"])} →</h3>'
+                    f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(ch["summary"])}</p></a>'
+                    for ch in loc["childCommunityLinks"]
+                )
+                hub_main += (
+                    f'<section data-surface="light" class="border-t border-[#0D0F18]/10 bg-white py-12 text-[#0D0F18]">'
+                    f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
+                    f'<p class="font-mono text-xs font-semibold tracking-[0.2em] text-[#4B39B8] uppercase">Hyper-Local Neighborhood &amp; Community Hubs</p>'
+                    f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">Explore Dedicated Neighborhood Pages Near {esc(loc["name"])}, AL</h2>'
+                    f'<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{child_cards}</div></div></section>'
                 )
 
         write_page(
@@ -822,7 +864,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 standards_html=st_html,
             )
 
-    # 4. Build 5 Guides (from /content/resources/*.json)
+    # 4. Build Guides (from /content/resources/*.json)
     for g in sorted(guides, key=lambda x: x["slug"]):
         write_page(
             url_path=g["urlPath"],
@@ -839,6 +881,115 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             breadcrumbs=g["breadcrumbs"],
             faqs=g["faqs"],
         )
+
+    # 4b. Build Verified ZIP Code Directory (/zip/) & Individual ZCTA Pages (/zip/36xxx/)
+    if zips_list:
+        mob_cards = []
+        bal_cards = []
+        for z in sorted(zips_list, key=lambda x: x["zip"]):
+            card = (
+                f'<a href="{esc(z["urlPath"])}" class="z-card-lift flex flex-col justify-between rounded-2xl border border-[#0D0F18]/12 bg-white p-5 shadow-sm transition-all hover:border-[#4B39B8]">'
+                f'<div><div class="flex items-center justify-between gap-2">'
+                f'<span class="rounded-full bg-[#4B39B8]/10 px-3 py-1 font-mono text-xs font-bold text-[#4B39B8]">ZIP {esc(z["zip"])}</span>'
+                f'<span class="font-mono text-[11px] text-[#4C5166]">{esc(z["landSqmi"])} sq mi</span></div>'
+                f'<h3 class="mt-3 font-display text-lg font-semibold text-[#090A14]">{esc(z["areaLabel"])}</h3>'
+                f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(z["cardSummary"])}</p></div>'
+                f'<span class="mt-3 font-mono text-[11px] font-semibold text-[#4B39B8]">Explore ZIP {esc(z["zip"])} Coverage →</span></a>'
+            )
+            if z["countySlug"] == "mobile-county-al":
+                mob_cards.append(card)
+            else:
+                bal_cards.append(card)
+
+        zip_hub_main = (
+            zip_hub_tpl
+            .replace("{{MOBILE_ZIP_CARDS_HTML}}", "".join(mob_cards))
+            .replace("{{BALDWIN_ZIP_CARDS_HTML}}", "".join(bal_cards))
+        )
+        write_page(
+            url_path="/zip/",
+            title="Verified Cleaning Service ZIP Codes in Mobile & Baldwin County, AL | Zoiris",
+            desc="Browse all 40 verified Mobile County and Baldwin County Alabama ZIP codes served by Zoiris Cleaning Services. Residential, deep, move-out & commercial cleaning.",
+            robots="index, follow",
+            main_html=zip_hub_main,
+            page_type="zip_hub",
+            sitemap_cat="zips",
+            og_img="/images/hero-luxury-interior.webp",
+            og_alt="Mobile and Baldwin County verified Alabama ZIP codes directory",
+            hero_desk="/images/hero-luxury-interior.webp",
+            hero_mob="/images/hero-luxury-interior-mobile.webp",
+            breadcrumbs=[
+                {"name": "Home", "url": "/"},
+                {"name": "Locations", "url": "/locations/"},
+                {"name": "ZIP Codes", "url": "/zip/"},
+            ],
+        )
+
+        for z in sorted(zips_list, key=lambda x: x["zip"]):
+            places_html = "".join(f"<li>✓ {esc(pl)}</li>" for pl in z["placesAndRoads"])
+            hub_links_html = "".join(
+                f'<a href="{esc(hl["href"])}" class="rounded-full border border-[#4B39B8]/25 bg-[#F8F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(hl["name"])} →</a>'
+                for hl in z["hubLinks"]
+            )
+            svc_cards_html = "".join(
+                f'<a href="{esc(sc["href"])}" class="z-card-lift rounded-2xl border border-[#0D0F18]/12 bg-white p-6 shadow-sm transition-all hover:border-[#4B39B8]">'
+                f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">ZIP {esc(z["zip"])} · {esc(z["county"])}</p>'
+                f'<h3 class="mt-2 font-display text-lg font-semibold text-[#090A14]">{esc(sc["name"])}</h3>'
+                f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(sc["summary"])}</p>'
+                f'<span class="mt-3 inline-block font-mono text-[11px] font-semibold text-[#4B39B8]">View Service →</span></a>'
+                for sc in z["serviceCards"]
+            )
+            paras_html = "".join(f"<p>{esc(p)}</p>" for p in z["localParagraphs"])
+            z_main = (
+                zip_page_tpl
+                .replace("{{HERO_MOBILE}}", esc(z["heroMobile"]))
+                .replace("{{HERO_DESKTOP}}", esc(z["heroDesktop"]))
+                .replace("{{HERO_ALT}}", esc(z["ogAlt"]))
+                .replace("{{BREADCRUMB_ITEMS_HTML}}", render_breadcrumbs_li(z["breadcrumbs"]))
+                .replace("{{COUNTY_NAME}}", esc(z["county"]))
+                .replace("{{COUNTY_URL}}", esc(f"/counties/{z['countySlug']}/"))
+                .replace("{{ZIP_CODE}}", esc(z["zip"]))
+                .replace("{{ZIP_AREA_LABEL}}", esc(z["areaLabel"]))
+                .replace("{{HERO_LEAD}}", esc(z["heroLead"]))
+                .replace("{{LAND_SQMI}}", esc(z["landSqmi"]))
+                .replace("{{LOCAL_HEADING}}", esc(z["localHeading"]))
+                .replace("{{LOCAL_PARAGRAPHS_HTML}}", paras_html)
+                .replace("{{PLACES_LIST_HTML}}", places_html)
+                .replace("{{HOUSING_HEADING}}", esc(z["housingHeading"]))
+                .replace("{{HOUSING_BODY}}", esc(z["housingBody"]))
+                .replace("{{HUB_LINKS_HTML}}", hub_links_html)
+                .replace("{{SERVICE_CARDS_HTML}}", svc_cards_html)
+                .replace("{{GEO_LAT}}", str(z["geo"]["lat"]))
+                .replace("{{GEO_LNG}}", str(z["geo"]["lng"]))
+                .replace("{{GEO_LNG_ABS}}", str(abs(z["geo"]["lng"])))
+                .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(z["faqs"]))
+            )
+            z_city_proxy = {
+                "slug": z.get("primaryHubSlug", ""),
+                "name": f"{z['areaLabel']} (ZIP {z['zip']})",
+                "county": z["county"],
+                "geo": z["geo"],
+                "verifiedOperationalCoverage": True,
+            }
+            write_page(
+                url_path=z["urlPath"],
+                title=z["seoTitle"],
+                desc=z["metaDescription"],
+                robots=z.get("robots", "index, follow"),
+                main_html=z_main,
+                page_type="zip_page",
+                sitemap_cat="zips",
+                og_img=z["ogImage"],
+                og_alt=z["ogAlt"],
+                hero_desk=z["heroDesktop"],
+                hero_mob=z["heroMobile"],
+                geo_place=f"{z['areaLabel']} {z['zip']}, Alabama",
+                geo_lat=z["geo"]["lat"],
+                geo_lng=z["geo"]["lng"],
+                breadcrumbs=z["breadcrumbs"],
+                faqs=z["faqs"],
+                city_obj=z_city_proxy,
+            )
 
     # 5. Build Clean 404.html (NO canonical tag, single title, strict noindex, nofollow!)
     hdr_plain = header_comp.replace("{{LANG_TOGGLE_HTML}}", "")

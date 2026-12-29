@@ -198,7 +198,7 @@ Huntsville hub + 5 Huntsville service pages and `/counties/madison-county-al/` a
 ## Production build (real site)
 | Metric | Value |
 | :--- | :--- |
-| Pages rendered (clean build) | 149 in ~1.0 s (single process) |
+| Pages rendered (clean build) | {pages_total} in ~{build.get('seconds', '?')} s (single process) |
 | No-change incremental rebuild | {build.get('rendered','?')} pages rendered / {build.get('written','?')} files written last run; dependency test suite: 0 rendered, 0 written, ~0.2-0.3 s |
 | One city-service page edited | exactly 1 page re-rendered (test) |
 | One service's process data edited | only that service's 17 dependent pages re-rendered (test) |
@@ -235,7 +235,7 @@ Huntsville hub + 5 Huntsville service pages and `/counties/madison-county-al/` a
 
 ## Architecture
 `/sitemap-index.xml` (+ identical `/sitemap.xml` for the existing Search Console registration) ->
-`/sitemaps/alabama-pages-001.xml`, `alabama-services-001.xml`, `alabama-locations-001.xml`, `alabama-service-locations-001.xml`, `resources-001.xml`.
+`/sitemaps/alabama-pages-001.xml`, `alabama-services-001.xml`, `alabama-locations-001.xml`, `alabama-service-locations-001.xml`, `alabama-zips-001.xml`, `resources-001.xml`.
 Files are segmented per state and page category and split automatically at **50,000 URLs or 50 MB** (unit-tested with 120,000 URLs -> 3 files, and with a 20 KB byte cap).
 
 ## Inclusion rules (enforced, not just documented)
@@ -243,7 +243,7 @@ Only pages that are rendered, self-canonical, `index, follow`, coverage-verified
 `<lastmod>` changes only when a page's semantic content hash changes (`data/sitemap_lastmod_ledger.json`).
 
 ## Current result
-Indexable URLs in sitemaps: **{indexable}** across 5 categorized child sitemaps ({pages_total - indexable} pages held noindex).
+Indexable URLs in sitemaps: **{indexable}** across 6 categorized child sitemaps ({pages_total - indexable} pages held noindex).
 Validator checks: well-formed XML, absolute HTTPS URLs, no duplicates, every sitemap URL exists, is not a redirect, is indexable and self-canonical; every indexable page appears in a sitemap; no orphan sitemap URLs; robots.txt declares the index and does not advertise private paths. Latest result: **{'PASS' if any(s['step']=='XML sitemap validation' and s['ok'] for s in qa.get('steps',[])) else 'see QA report'}**.
 """)
 

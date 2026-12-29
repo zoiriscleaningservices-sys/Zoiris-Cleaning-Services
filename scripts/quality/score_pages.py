@@ -34,6 +34,7 @@ REQUIRED_SECTIONS = {
     "service_location": ["process", "expectation", "exclusion", "faq"],
     "master_service": ["process", "expectation", "exclusion", "faq"],
     "location_hub": ["faq", "neighborhood"],
+    "zip_page": ["faq", "neighborhood"],
 }
 
 _tag = re.compile(r"<[^>]+>")
@@ -67,8 +68,9 @@ def intent_key(url, kind, city, service):
     return url
 
 
-def score_corpus(docs, meta, coverage_by_slug, verified_services):
+def score_corpus(docs, meta, coverage_by_slug, verified_services, verified_zctas=None):
     """docs: {url: html}; meta: {url: {"kind","city_slug","service_slug","robots"}} -> {url: result}."""
+    verified_zctas = verified_zctas or {}
     sh, words = {}, {}
     for u, html in docs.items():
         sh[u], words[u] = shingles(main_text(html))
@@ -106,7 +108,11 @@ def score_corpus(docs, meta, coverage_by_slug, verified_services):
         city = m["city_slug"]
         cov = coverage_by_slug.get(city) if city else None
         geo_page = bool(city) and m["kind"] in ("location_hub", "service_location")
-        if geo_page:
+        zip_page = m["kind"] == "zip_page"
+        zcta_row = verified_zctas.get(m.get("zip_code", "")) if zip_page else None
+        if zip_page:
+            svc_ok = bool(zcta_row) and zcta_row.get("primary_county_geo_id") in ("C-01097", "C-01003")
+        elif geo_page:
             svc_ok = bool(cov) and cov["status"] == "VERIFIED_ACTIVE" and (not m["service_slug"] or not cov["services_available"] or m["service_slug"] in cov["services_available"].split(";"))
         else:
             svc_ok = (not m["service_slug"]) or (m["service_slug"] in verified_services)
@@ -118,7 +124,9 @@ def score_corpus(docs, meta, coverage_by_slug, verified_services):
         if not p_intent:
             reasons.append(f"intent key '{ik}' shared by another indexable page")
         p_local = round(20 * min(1.0, uniq / 0.30), 1)
-        if geo_page:
+        if zip_page:
+            p_verified = 10 if (zcta_row and zcta_row.get("land_sqmi")) else 0
+        elif geo_page:
             p_verified = 10 if (cov and cov["coverage_evidence"]) else 0
         else:
             p_verified = 10 if ("251-220-2515" in html or "2512202515" in html) else 0
@@ -172,6 +180,14 @@ def run(dist=None, write_decisions=False):
     cov = read_csv(os.path.join(REPO, "data", "coverage", "market_coverage_al.csv"))
     cov_by_slug = {r["published_site_slug"]: r for r in cov if r["published_site_slug"]}
     verified_services = {s["landing_service_slug"] for s in load_services() if s["offered_status"] == "VERIFIED_OFFERED"}
+    import csv as _csv, gzip as _gzip
+    zcta_path = os.path.join(REPO, "data", "geo", "zctas.csv.gz")
+    verified_zctas = {}
+    if os.path.exists(zcta_path):
+        with _gzip.open(zcta_path, "rt", encoding="utf-8") as zf:
+            for zr in _csv.DictReader(zf):
+                if zr.get("primary_county_geo_id") in ("C-01097", "C-01003"):
+                    verified_zctas[zr["zcta5"]] = zr
     docs = {}
     meta = {}
     for u in pub:
@@ -180,7 +196,7 @@ def run(dist=None, write_decisions=False):
             docs[u] = open(f, encoding="utf-8").read()
             m = re.search(r'<meta name="robots" content="([^"]*)"', docs[u])
             meta[u] = dict(pub[u], robots=m.group(1) if m else pub[u]["robots"])
-    res = score_corpus(docs, meta, cov_by_slug, verified_services)
+    res = score_corpus(docs, meta, cov_by_slug, verified_services, verified_zctas=verified_zctas)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "page_scores.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)

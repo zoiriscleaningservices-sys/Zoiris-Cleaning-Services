@@ -4,8 +4,8 @@
 ## Production build (real site)
 | Metric | Value |
 | :--- | :--- |
-| Pages rendered (clean build) | 149 in ~1.0 s (single process) |
-| No-change incremental rebuild | 8 pages rendered / 8 files written last run; dependency test suite: 0 rendered, 0 written, ~0.2-0.3 s |
+| Pages rendered (clean build) | 437 in ~1.519 s (single process) |
+| No-change incremental rebuild | 11 pages rendered / 11 files written last run; dependency test suite: 0 rendered, 0 written, ~0.2-0.3 s |
 | One city-service page edited | exactly 1 page re-rendered (test) |
 | One service's process data edited | only that service's 17 dependent pages re-rendered (test) |
 | Shared component edited | all pages re-rendered (test) |

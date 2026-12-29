@@ -12,9 +12,9 @@
 | B | Caching, 404 handling | PASS (Worker tests) | real 404 status, edge cache HIT/MISS, private no-store |
 | C SEO | Unique metadata, canonicals, JSON-LD, internal links, redirects, sitemaps | PASS | 33-check gate, sitemap validator |
 | C | Page eligibility implemented | PASS | coverage + quality gates in the generator |
-| D Content | All indexable pages pass quality gate | PASS | 149/149 indexable >= 85 (min 95.3/100); 0 held noindex |
+| D Content | All indexable pages pass quality gate | PASS | 437/437 indexable >= 85 (min 95.2/100); 0 held noindex |
 | D | No fabricated claims; geographic claims verified | PASS (with owner reconfirmation pending) | official Census/GNIS coordinates synced to all 19 locations; owner_signoff = PENDING for 21 rows |
-| E Intelligence | Geographic + keyword DB operational | PASS | 32,041 places; 125,058 opportunities |
+| E Intelligence | Geographic + keyword DB operational | PASS | 32,041 places; 125,289 opportunities |
 | E | SERP research / competitor tracking | PASS (controlled manual) / BLOCKED (API) | 164 verified observations across 21 keywords, 10 cities, 23 competitors; licensed API blocked (no credentials) |
 | E | Search Console reporting | PASS (export-based) / BLOCKED (API) | export-based reporting operational; API blocked (no credentials) |
 | F Conversions | Forms, phone, SMS links working | PASS | QA #22, #23, #30 + live production verification |

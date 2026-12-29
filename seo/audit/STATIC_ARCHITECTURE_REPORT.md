@@ -21,4 +21,4 @@
 - Verified by `test_incremental_build.py` (7/7): no-change = 0 rendered / 0 written; single page edit = 1; service process edit = 17 dependent pages; shared component = all; removed page deleted; restore rebuilds.
 
 ## Page inventory
-149 rendered content pages (149 indexable), 204 verified 1-hop redirects, 1 real 404 page, private dashboard + data shards in `dist-private/` only.
+437 rendered content pages (437 indexable), 179 verified 1-hop redirects, 1 real 404 page, private dashboard + data shards in `dist-private/` only.

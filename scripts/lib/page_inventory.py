@@ -27,4 +27,18 @@ def published_pages():
         if fn.endswith(".json"):
             g = json.load(open(os.path.join(rdir, fn), encoding="utf-8"))
             out[g["urlPath"]] = {"robots": "index, follow", "kind": "guide", "city_slug": "", "service_slug": ""}
+    zdir = os.path.join(DATA, "zips")
+    if os.path.isdir(zdir):
+        zfiles = [fn for fn in sorted(os.listdir(zdir)) if fn.endswith(".json")]
+        if zfiles:
+            out["/zip/"] = {"robots": "index, follow", "kind": "zip_hub", "city_slug": "", "service_slug": ""}
+            for fn in zfiles:
+                z = json.load(open(os.path.join(zdir, fn), encoding="utf-8"))
+                out[z["urlPath"]] = {
+                    "robots": z.get("robots", "index, follow"),
+                    "kind": "zip_page",
+                    "city_slug": z.get("primaryHubSlug", ""),
+                    "service_slug": "",
+                    "zip_code": z["zip"],
+                }
     return out

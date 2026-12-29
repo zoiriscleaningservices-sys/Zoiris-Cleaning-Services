@@ -4,43 +4,47 @@
 
   var VERIFIED_ZIPS = {
     "36602": "Downtown Mobile, AL",
-    "36603": "Mobile, AL",
-    "36604": "Midtown Mobile, AL",
-    "36605": "Mobile, AL",
-    "36606": "Midtown / Mobile, AL",
-    "36607": "Midtown Mobile, AL",
-    "36608": "Spring Hill / West Mobile, AL",
-    "36609": "West Mobile, AL",
-    "36610": "Mobile, AL",
-    "36611": "Chickasaw / North Mobile, AL",
-    "36612": "Mobile, AL",
-    "36613": "Eight Mile / Semmes Corridor, AL",
-    "36617": "Mobile, AL",
-    "36618": "Mobile, AL",
-    "36619": "Tillmans Corner / Mobile, AL",
-    "36693": "Mobile, AL",
-    "36695": "West Mobile, AL",
-    "36526": "Daphne, AL",
-    "36527": "Spanish Fort, AL",
+    "36603": "South Downtown Mobile, AL",
+    "36604": "Midtown & Oakleigh, AL",
+    "36605": "Dog River & Mobile Bay, AL",
+    "36606": "Midtown West Mobile, AL",
+    "36608": "Spring Hill & Mobile, AL",
+    "36609": "Cottage Hill & West Mobile, AL",
+    "36610": "Prichard & Mobile, AL",
+    "36611": "Chickasaw & North Mobile, AL",
+    "36613": "Eight Mile, AL",
+    "36618": "North West Mobile, AL",
+    "36619": "Tillmans Corner, AL",
+    "36693": "South Mobile & Dog River, AL",
+    "36695": "West Mobile, Hillcrest & Dawes, AL",
+    "36507": "Bay Minette, AL",
+    "36509": "Bayou La Batre, AL",
+    "36522": "Citronelle, AL",
+    "36525": "Creola, AL",
+    "36526": "Daphne, Lake Forest & Malbis, AL",
+    "36527": "Spanish Fort & Stonebridge, AL",
     "36528": "Dauphin Island, AL",
+    "36530": "Elberta, AL",
     "36532": "Fairhope, AL",
-    "36533": "Fairhope, AL",
     "36535": "Foley, AL",
-    "36541": "Grand Bay, AL",
-    "36542": "Gulf Shores / Fort Morgan, AL",
-    "36544": "Irvington / Grand Bay Corridor, AL",
-    "36551": "Loxley / Eastern Shore Corridor, AL",
+    "36541": "Grand Bay & St. Elmo, AL",
+    "36542": "Gulf Shores & Fort Morgan, AL",
+    "36544": "Irvington, AL",
+    "36549": "Lillian, AL",
+    "36551": "Loxley, AL",
+    "36555": "Magnolia Springs, AL",
     "36559": "Montrose, AL",
-    "36561": "Orange Beach, AL",
+    "36561": "Orange Beach & Ono Island, AL",
     "36564": "Point Clear, AL",
-    "36567": "Robertsdale / Central Baldwin, AL",
-    "36568": "Saint Elmo / Grand Bay Corridor, AL",
+    "36567": "Robertsdale, AL",
     "36571": "Saraland, AL",
     "36572": "Satsuma, AL",
     "36575": "Semmes, AL",
-    "36576": "Silverhill / Fairhope Corridor, AL",
+    "36576": "Silverhill, AL",
+    "36580": "Summerdale, AL",
     "36582": "Theodore, AL"
   };
+  var EXTRA_ZIPS = { "36607": "Midtown Mobile, AL", "36612": "Prichard, AL", "36617": "North Mobile, AL", "36533": "Fairhope, AL", "36568": "St. Elmo, AL" };
 
   // 1. Non-PII First-Touch Organic Attribution
   window.dataLayer = window.dataLayer || [];
@@ -292,28 +296,123 @@
     });
   });
 
-  // 7. Interactive Click-to-Load Aerial Satellite Map (0 KB upfront cost!)
+  // 7. Auto-Loading Interactive Aerial Satellite Maps (0 KB upfront LCP cost; loads on scroll + interactive tabs)
+  function buildMapIframe(lat, lng, zoom) {
+    var mapIframe = document.createElement("iframe");
+    mapIframe.title = "Interactive Aerial Satellite Map of Service Territory";
+    mapIframe.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&t=k&z=" + (zoom || 13) + "&ie=UTF8&iwloc=&output=embed";
+    mapIframe.style.width = "100%";
+    mapIframe.style.height = "100%";
+    mapIframe.style.border = "0";
+    mapIframe.loading = "lazy";
+    mapIframe.referrerPolicy = "no-referrer-when-downgrade";
+    return mapIframe;
+  }
+
+  function mountCityMap(btn) {
+    if (!btn || btn.getAttribute("data-map-loaded") === "1") return;
+    btn.setAttribute("data-map-loaded", "1");
+    var lat = btn.getAttribute("data-lat") || "30.6954";
+    var lng = btn.getAttribute("data-lng") || "-88.0399";
+    var zoom = btn.getAttribute("data-zoom") || "13";
+    var box = btn.closest(".relative");
+    if (!box) return;
+    box.innerHTML = "";
+    box.appendChild(buildMapIframe(lat, lng, zoom));
+  }
+
   document.querySelectorAll("[data-map-trigger]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var lat = btn.getAttribute("data-lat") || "30.6954";
-      var lng = btn.getAttribute("data-lng") || "-88.0399";
-      var box = btn.closest(".relative");
-      if (!box) return;
-      var mapIframe = document.createElement("iframe");
-      mapIframe.title = "Interactive Aerial Satellite Map of Service Territory";
-      mapIframe.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&t=k&z=13&ie=UTF8&iwloc=&output=embed";
-      mapIframe.style.width = "100%";
-      mapIframe.style.height = "100%";
-      mapIframe.style.border = "0";
-      mapIframe.loading = "lazy";
-      mapIframe.referrerPolicy = "no-referrer-when-downgrade";
-      box.innerHTML = "";
-      box.appendChild(mapIframe);
-    });
+    btn.addEventListener("click", function () { mountCityMap(btn); });
+    var box = btn.closest(".relative");
+    if (box && "IntersectionObserver" in window) {
+      var mio = new IntersectionObserver(function (entries) {
+        if (entries[0] && entries[0].isIntersecting) {
+          mio.disconnect();
+          mountCityMap(btn);
+        }
+      }, { rootMargin: "350px 0px" });
+      mio.observe(box);
+    }
   });
 
-  // 8. Interactive ZIP Code Coverage Checker (Homepage)
-  var zipSection = document.getElementById("zip-checker");
+  // 7b. Homepage Interactive Multi-Region Satellite Map Explorer (#areas)
+  var areasSec = document.getElementById("areas");
+  var homeMapFrameHost = document.getElementById("z-home-map-stage");
+  if (areasSec && homeMapFrameHost) {
+    var homeIframe = null;
+    function setHomeMap(lat, lng, zoom, name, badge, href, coordsText) {
+      var src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&t=k&z=" + (zoom || 11) + "&ie=UTF8&iwloc=&output=embed";
+      if (!homeIframe) {
+        homeIframe = buildMapIframe(lat, lng, zoom || 11);
+        homeMapFrameHost.innerHTML = "";
+        homeMapFrameHost.appendChild(homeIframe);
+      } else {
+        homeIframe.src = src;
+      }
+      var titleEl = document.getElementById("z-map-dest-title");
+      var badgeEl = document.getElementById("z-map-dest-badge");
+      var coordEl = document.getElementById("z-map-dest-coords");
+      var linkEl = document.getElementById("z-map-dest-link");
+      var extEl = document.getElementById("z-map-ext-link");
+      if (titleEl && name) titleEl.textContent = name;
+      if (badgeEl && badge) badgeEl.textContent = badge;
+      if (coordEl && coordsText) coordEl.textContent = "Selected Destination · " + coordsText;
+      if (linkEl && href) linkEl.setAttribute("href", href);
+      if (extEl && name) extEl.setAttribute("href", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name));
+    }
+    if ("IntersectionObserver" in window) {
+      var hio = new IntersectionObserver(function (entries) {
+        if (entries[0] && entries[0].isIntersecting) {
+          hio.disconnect();
+          setHomeMap("30.6550", "-88.0150", 11);
+        }
+      }, { rootMargin: "400px 0px" });
+      hio.observe(homeMapFrameHost);
+    }
+    var launchHomeBtn = document.getElementById("z-home-map-launch");
+    if (launchHomeBtn) {
+      launchHomeBtn.addEventListener("click", function () { setHomeMap("30.6550", "-88.0150", 11); });
+    }
+    var resetHomeBtn = document.getElementById("z-home-map-reset");
+    if (resetHomeBtn) {
+      resetHomeBtn.addEventListener("click", function () {
+        setHomeMap("30.6550", "-88.0150", 11, "Mobile Bay & Baldwin County", "Confirmed Service Region", "/locations/", "30.6550° N, 88.0150° W");
+      });
+    }
+    var regionTabs = areasSec.querySelectorAll("[data-map-tab]");
+    var regionPanels = areasSec.querySelectorAll("[data-map-panel]");
+    regionTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-map-tab");
+        regionTabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.className = on
+            ? "rounded-2xl border border-[#4B39B8] bg-[#4B39B8] px-3.5 py-2.5 text-left text-xs font-semibold text-white shadow-sm transition-all"
+            : "rounded-2xl border border-[#0D0F18]/12 bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-[#090A14] transition-all hover:border-[#4B39B8]";
+        });
+        regionPanels.forEach(function (p) {
+          p.hidden = p.getAttribute("data-map-panel") !== key;
+        });
+      });
+    });
+    areasSec.querySelectorAll("[data-map-dest]").forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        setHomeMap(
+          pill.getAttribute("data-lat"),
+          pill.getAttribute("data-lng"),
+          pill.getAttribute("data-zoom") || 13,
+          pill.getAttribute("data-name"),
+          pill.getAttribute("data-badge") || "Verified Service Area",
+          pill.getAttribute("data-href"),
+          pill.getAttribute("data-coords")
+        );
+      });
+    });
+  }
+
+  // 8. Interactive ZIP Code Coverage Checker (Homepage — matches #zip-check & #zip-checker)
+  var zipSection = document.getElementById("zip-check") || document.getElementById("zip-checker");
   if (zipSection) {
     var zipInput = zipSection.querySelector("input");
     var zipForm = zipSection.querySelector("form");
@@ -328,13 +427,41 @@
         if (!/^\d{5}$/.test(z)) {
           resBox.innerHTML = "<strong class='text-rose-700'>Please enter a valid 5-digit ZIP code.</strong>";
         } else if (VERIFIED_ZIPS[z]) {
-          resBox.innerHTML = "<strong class='text-emerald-700'>Confirmed Primary Service Area:</strong> ZIP <strong>" + z + " (" + VERIFIED_ZIPS[z] + ")</strong> is actively served by our local crews. <a href='#quote' class='ml-1 font-semibold text-[#4B39B8] underline'>Request your custom estimate →</a>";
+          resBox.innerHTML = "<strong class='text-emerald-700'>Confirmed Service Area:</strong> ZIP <strong>" + z + " (" + VERIFIED_ZIPS[z] + ")</strong> is actively served by our local crews. <a href='/zip/" + z + "/' class='ml-1 font-semibold text-[#4B39B8] underline'>Open ZIP " + z + " Page →</a> · <a href='#quote' class='ml-1 font-semibold text-[#4B39B8] underline'>Request Estimate</a>";
+        } else if (EXTRA_ZIPS[z]) {
+          resBox.innerHTML = "<strong class='text-emerald-700'>Confirmed Service Area:</strong> ZIP <strong>" + z + " (" + EXTRA_ZIPS[z] + ")</strong> is actively served by our local crews. <a href='/zip/' class='ml-1 font-semibold text-[#4B39B8] underline'>Browse ZIP Directory →</a> · <a href='#quote' class='ml-1 font-semibold text-[#4B39B8] underline'>Request Estimate</a>";
         } else if (/^3[56]\d{3}$/.test(z)) {
-          resBox.innerHTML = "<strong class='text-[#4B39B8]'>Alabama ZIP — Confirm Crew Availability:</strong> ZIP <strong>" + z + "</strong> is outside our daily core Mobile/Baldwin list. <a href='#quote' class='ml-1 font-semibold text-[#4B39B8] underline'>Submit an inquiry</a> or call <a href='tel:+12512202515' class='font-semibold underline'>(251) 220-2515</a>.";
+          resBox.innerHTML = "<strong class='text-[#4B39B8]'>Alabama ZIP — Confirm Crew Availability:</strong> ZIP <strong>" + z + "</strong> is outside our core Mobile/Baldwin ZIP list. <a href='#quote' class='ml-1 font-semibold text-[#4B39B8] underline'>Submit an inquiry</a> or call <a href='tel:+12512202515' class='font-semibold underline'>(251) 220-2515</a>.";
         } else {
           resBox.innerHTML = "<strong>Outside Primary Gulf Coast Territory:</strong> Call <a href='tel:+12512202515' class='font-semibold text-[#4B39B8] underline'>(251) 220-2515</a> if you are coordinating an Alabama property.";
         }
       });
+    }
+  }
+
+  // 8b. Smooth GPU-Composited Scroll Reveal Animations (Zero CLS, Zero Shaking, Below-the-Fold Only)
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var vh = window.innerHeight || 800;
+    var revealTargets = [];
+    document.querySelectorAll("main > section:not(#home):not(#top)").forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top > vh * 0.94) {
+        sec.classList.add("z-sr-pending");
+        revealTargets.push(sec);
+      }
+    });
+    if (revealTargets.length) {
+      var srio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (ent) {
+          if (ent.isIntersecting) {
+            ent.target.classList.add("z-sr-in");
+            ent.target.classList.remove("z-sr-pending");
+            srio.unobserve(ent.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+      revealTargets.forEach(function (el) { srio.observe(el); });
     }
   }
 

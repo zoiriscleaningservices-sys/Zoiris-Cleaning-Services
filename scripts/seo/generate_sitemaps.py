@@ -18,6 +18,7 @@ CATEGORY_FILE = {
     "services": "services",
     "locations": "locations",
     "service-locations": "service-locations",
+    "zips": "zips",
     "resources": "resources",
 }
 
@@ -84,7 +85,7 @@ def generate_all_sitemaps(dist_dir: str, built_pages: list) -> dict:
     sitemaps_dir = os.path.join(dist_dir, "sitemaps")
     os.makedirs(sitemaps_dir, exist_ok=True)
     files, child_meta = [], []
-    order = ["pages", "services", "locations", "service-locations", "resources"]
+    order = ["pages", "services", "locations", "service-locations", "zips", "resources"]
     for (state, cat) in sorted(groups, key=lambda k: (k[0], order.index(k[1]) if k[1] in order else 99)):
         for i, chunk in enumerate(chunk_entries(groups[(state, cat)]), start=1):
             name = segment_name(state, cat, i)

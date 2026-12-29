@@ -17,7 +17,7 @@
 - Alert counts: PAGE_ONE_OPPORTUNITY: 349, HIGH_IMPRESSIONS_LOW_CTR: 444, SITE_VISIBILITY_DECLINE: 1 (16-month cumulative export; many legacy queries).
 
 ## Actions taken this phase
-- Sitemap reduced to 149 quality-approved URLs (segmented); `sitemap-index.xml` resubmitted after rename (see deployment report).
+- Sitemap reduced to 437 quality-approved URLs (segmented); `sitemap-index.xml` resubmitted after rename (see deployment report).
 - Coverage-gated Huntsville / Madison County pages removed (404).
 - Selective URL Inspection only (5 priority URLs on 2026-12-29); no mass indexing requests.
 

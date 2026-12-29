@@ -1,0 +1,497 @@
+{
+  "slug": "irvington-al",
+  "name": "Irvington",
+  "state": "AL",
+  "county": "Mobile County",
+  "countySlug": "mobile-county-al",
+  "urlPath": "/irvington-al/",
+  "isGeneratedHub": true,
+  "verifiedOperationalCoverage": true,
+  "verificationNote": "Active Southwest Mobile County crew coverage across Irvington, I-10 Exit 10 (AL-188), US-90, Padgett Switch & Old Pascagoula Rd (ZIP 36544)",
+  "robots": "index, follow",
+  "seoTitle": "Cleaning Services in Irvington, AL (36544) | Zoiris Cleaning",
+  "metaDescription": "Contract-free house cleaning, deep cleaning, move-out turnovers, pressure washing & carpet steam in Irvington, AL (36544). Bilingual crew: (251) 220-2515.",
+  "keywords": "cleaning services Irvington AL, house cleaning Irvington 36544, maid service Padgett Switch AL, carpet cleaning Irvington Alabama",
+  "heroDesktop": "/images/hero-city-theodore.webp",
+  "heroMobile": "/images/hero-city-theodore-mobile.webp",
+  "ogImage": "/images/hero-city-theodore.webp",
+  "ogAlt": "Bright country brick ranch interior shaded by South Mobile County pecan trees in Irvington, Alabama",
+  "geo": {
+    "lat": 30.5069,
+    "lng": -88.2339
+  },
+  "zipCodes": [
+    "36544"
+  ],
+  "localGuideEyebrow": "Pecan Groves, Nurseries & South Mobile Acreage · ZIP 36544",
+  "localGuideHeading": "Practical Country Home & Carpet Care Across Irvington, AL",
+  "localParagraphs": [
+    "Tucked across Southwest Mobile County between Theodore, Grand Bay, and Bayou La Batre along Interstate 10 Exit 10, US Highway 90, and AL-188, Irvington blends generations-old pecan orchards and sprawling ornamental plant nurseries with welcoming country ranch homes along Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, and Half Mile Road.",
+    "Country acreage near the upper Fowl River watershed brings unique indoor and exterior upkeep realities: fine nursery potting grit and reddish yard loam track readily into utility mudrooms and carpeted family rooms, dense pecan blossoms blanket porches every spring, and humid breezes moving north off Mississippi Sound feed stubborn green mildew along shaded brick walls and driveways.",
+    "Zoiris Cleaning Services operates reliable Southwest Mobile County routes straight through 36544 — delivering contract-free weekly and bi-weekly house cleaning, thorough seasonal deep cleans, empty-home move-out turnovers, gentle exterior soft washing, and hot-water carpet steam extraction backed by fluent English and Español coordination."
+  ],
+  "neighborhoods": [
+    "Irvington & AL-188 Corridor",
+    "Padgett Switch Homesteads",
+    "Argyle & Pecan Road Acreages",
+    "Old Pascagoula Road Corridor",
+    "Half Mile & Oak Ridge Lanes",
+    "Upper Fowl River & Nursery Belt"
+  ],
+  "corridors": [
+    "Interstate 10 (Exit 10)",
+    "US Highway 90",
+    "Irvington-Bayou La Batre Hwy (AL-188)",
+    "Old Pascagoula Road",
+    "Padgett Switch & Argyle Roads"
+  ],
+  "climateHeadline": "Nursery loam, spring pecan pollen & Gulf Sound humidity.",
+  "climateBody": "Wide open yards bordered by ornamental greenhouses, pecan groves, and sandy Mobile County soil send fine dust indoors whenever dry wind or summer downpours pass over 36544. Pairing commercial HEPA floor extraction and heated carpet steam cleaning with low-pressure exterior soft washing keeps rural homesteads effortlessly bright.",
+  "housingMix": "Spacious country brick ranch homes, multi-acre family homesteads with wide porches, renovated modular and frame residences, and US-90 residential pockets.",
+  "breadcrumbs": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "Locations",
+      "url": "/locations/"
+    },
+    {
+      "name": "Mobile County",
+      "url": "/counties/mobile-county-al/"
+    },
+    {
+      "name": "Irvington, AL",
+      "url": "/irvington-al/"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do your crews travel out along Padgett Switch Road, Argyle Road, and Old Pascagoula Road in Irvington?",
+      "answer": "Yes. All of ZIP 36544 sits cleanly along our Southwest Mobile County route linking Theodore, Grand Bay, and Bayou La Batre with zero contract lock-ins."
+    },
+    {
+      "question": "Can we schedule hot-water carpet steam cleaning alongside house cleaning in Irvington?",
+      "answer": "Yes. Many country households in 36544 bundle bedroom and den carpet extraction with a seasonal deep clean or vacant move-out reset to clear fine yard soil completely."
+    },
+    {
+      "question": "Do your coordinators speak Spanish for Irvington nursery and agricultural families?",
+      "answer": "Yes — our Mobile County leadership provides personalized estimates, scheduling, and on-site instructions fluently in both English and Español at (251) 220-2515."
+    }
+  ],
+  "nearbyLocations": [
+    {
+      "name": "Grand Bay, AL",
+      "href": "/grand-bay-al/"
+    },
+    {
+      "name": "Bayou La Batre, AL",
+      "href": "/bayou-la-batre-al/"
+    },
+    {
+      "name": "Theodore, AL",
+      "href": "/theodore-al/"
+    },
+    {
+      "name": "Tillmans Corner, AL",
+      "href": "/tillmans-corner-al/"
+    },
+    {
+      "name": "Mobile, AL Hub",
+      "href": "/mobile-al/"
+    }
+  ],
+  "spokes": [
+    {
+      "serviceSlug": "house-cleaning",
+      "serviceName": "House Cleaning & Recurring Maid Service",
+      "urlPath": "/irvington-al/house-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "House Cleaning & Maid Service in Irvington, AL | Zoiris",
+      "metaDescription": "Contract-free weekly, bi-weekly & monthly house cleaning in Irvington, AL (36544). Serving Padgett Switch, US-90 & AL-188 country homes: (251) 220-2515.",
+      "keywords": "house cleaning Irvington AL, maid service Irvington 36544, recurring house cleaners Padgett Switch, Southwest Mobile housekeeping",
+      "heroDesktop": "/images/service-house-cleaning.webp",
+      "heroMobile": "/images/service-house-cleaning-mobile.webp",
+      "ogImage": "/images/service-house-cleaning.webp",
+      "ogAlt": "Clean airy country kitchen and dining space in Irvington, Alabama",
+      "geo": {
+        "lat": 30.5069,
+        "lng": -88.2339
+      },
+      "eyebrow": "Southwest Mobile Housekeeping · Irvington 36544",
+      "h1Line1": "House Cleaning & Maid Service",
+      "h1Line2": "in Irvington, Alabama",
+      "heroLead": "Dependable, contract-free weekly, bi-weekly, and monthly house cleaning tailored to Irvington brick ranches, pecan-grove homesteads, and busy US-90 or I-10 commuter households.",
+      "localHeading": "Steady Weekly & Bi-Weekly Housekeeping for Irvington Country Homesteads",
+      "localParagraphs": [
+        "Households throughout Irvington balance outdoor nursery work, shipyard or industrial commutes toward Theodore and Bayou La Batre, active yard dogs, and sprawling country floor plans where mudrooms and kitchens carry heavy daily traffic.",
+        "Zoiris brings disciplined, contract-free recurring maid care directly down I-10 Exit 10 and Highway 90. Our teams arrive stocked with commercial sealed HEPA vacuums that strip abrasive sandy soil and pecan-grove dust cleanly off tile, LVP, hardwood, and woven rugs before neutral damp mopping leaves every room fresh without sticky film.",
+        "Adjust dates freely around busy planting seasons, family travel, or holidays with zero contract fees — coordinated directly in English or Español by our local Mobile County team."
+      ],
+      "localHighlightsLabel": "Irvington Recurring Maid Route Priorities",
+      "localHighlights": [
+        "Commercial HEPA extraction capturing fine nursery sand, orchard dust, and shedding indoor-outdoor pet hair cleanly",
+        "Complete kitchen sanitization wiping cooktops, range fronts, farm sinks, dining islands, microwaves, and cabinetry",
+        "Bright bathroom upkeep keeping tiled tub surrounds, glass shower doors, double vanities, and mirrors spotless",
+        "Flexible contract-free weekly, bi-weekly, or monthly weekday routes serving rural lanes and US-90 homes alike"
+      ],
+      "localNeighborhoodsNote": "Irvington AL-188 corridor, Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, Half Mile Road, and Oak Ridge Road homes (ZIP 36544).",
+      "scopingHeading": "Shaping Your Irvington Recurring Cleaning Estimate",
+      "scopingFactors": [
+        "Home square footage, bedroom count, full and half bathrooms, and enclosed utility mudrooms or sunrooms",
+        "Floor surfaces across ceramic tile, LVP, sealed hardwood, and carpeted rooms plus household pets",
+        "Preferred weekly, bi-weekly, or monthly contract-free cadence and whether an initial deep reset helps first",
+        "Rural gate codes, porch-entry notes, or optional bed-making and inside-refrigerator shelf tidying"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Irvington, AL",
+          "url": "/irvington-al/"
+        },
+        {
+          "name": "House Cleaning",
+          "url": "/irvington-al/house-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do your Mobile crews serve rural acreage homes down Pecan Road and Half Mile Road in Irvington?",
+          "answer": "Yes. Private country lanes and multi-acre homesteads across 36544 are covered regularly along our verified Southwest Mobile County route."
+        },
+        {
+          "question": "Can we start monthly or bi-weekly maid service in Irvington with no contract?",
+          "answer": "Yes. Every Zoiris recurring schedule stays strictly contract-free so you can modify or pause visits anytime with simple advance notice."
+        },
+        {
+          "question": "How do you protect LVP and tile floors from tracked-in sandy grit?",
+          "answer": "We pre-vacuum loose abrasive grit aggressively with commercial HEPA floor tools before damp-mopping lightly with pH-neutral solution so floors gleam without micro-scratches."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "deep-cleaning",
+      "serviceName": "Top-to-Bottom Deep Cleaning",
+      "urlPath": "/irvington-al/deep-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Deep Cleaning in Irvington, AL (36544) | Zoiris Cleaning",
+      "metaDescription": "Hand-scrubbed top-to-bottom deep cleaning in Irvington, AL (36544). Baseboards, window blinds, fans, AC grilles, grout & country kitchens reset: (251) 220-2515.",
+      "keywords": "deep cleaning Irvington AL, spring house cleaning 36544, detailed home reset Padgett Switch, deep house cleaners Irvington",
+      "heroDesktop": "/images/service-deep-cleaning-hands.webp",
+      "heroMobile": "/images/service-deep-cleaning-hands-mobile.webp",
+      "ogImage": "/images/service-deep-cleaning-hands.webp",
+      "ogAlt": "Detailed hand-washing of kitchen backsplash and stonework in Irvington, Alabama",
+      "geo": {
+        "lat": 30.5069,
+        "lng": -88.2339
+      },
+      "eyebrow": "Intensive Country Home Reset · Irvington 36544",
+      "h1Line1": "Top-to-Bottom Deep Cleaning",
+      "h1Line2": "in Irvington, Alabama",
+      "heroLead": "Hand-washed baseboards, ceiling fans, horizontal blinds, AC return vents, tile grout, and kitchen cabinets clearing pecan pollen and coastal humidity across Irvington homes.",
+      "localHeading": "Clearing Orchard Pollen, Country Dust & Humidity Film Across 36544",
+      "localParagraphs": [
+        "Open rural horizons and pecan orchards lining Argyle Road and Padgett Switch Road send generous spring pollen and fine field dust straight onto window ledges, louvered doors, ceiling-fan paddles, and high kitchen cabinets over busy seasons.",
+        "Our top-to-bottom deep cleaning resets every overlooked edge deliberately by hand. Crews clear overhead cobwebs and return vents, wash baseboards and doorway moldings, wipe blinds slat by slat, degrease wooden or painted kitchen cabinet faces and range hoods, and scrub hard-water mineral scale off tiled showers and tub surrounds.",
+        "Irvington families routinely schedule this standalone intensive reset after spring nursery and pollen season, ahead of family holidays, or right before beginning calm contract-free bi-weekly housekeeping."
+      ],
+      "localHighlightsLabel": "Irvington Top-to-Bottom Deep-Clean Scope",
+      "localHighlights": [
+        "Hand-washed baseboards, doorway casings, interior window sills, utility mudroom ledges, and hallway wood trim",
+        "Detailed wiping of horizontal window blinds, ceiling-fan blades, dining light globes, and dusty HVAC grilles",
+        "Focused kitchen degreasing removing buildup from cabinet doors, vent hoods, tiled backsplashes, and stove rims",
+        "Restorative bathroom descaling lifting well-water mineral spots off glass doors, faucets, tubs, and tile seams"
+      ],
+      "localNeighborhoodsNote": "Irvington AL-188 corridor, Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, Half Mile Road, and US-90 homes (ZIP 36544).",
+      "scopingHeading": "Scoping Your Irvington Deep Cleaning Estimate",
+      "scopingFactors": [
+        "Home square footage, bedroom and full or half bathroom count, and extra enclosed utility or Florida-room space",
+        "Accumulated orchard pollen on blinds and vents plus kitchen cabinet grease and bathroom mineral buildup",
+        "Indoor-outdoor pet hair settled along upholstery skirts and floor edges requiring extra HEPA passes",
+        "Optional add-ons like inside-oven baking-rack degreasing, refrigerator shelving, or interior glass wiping"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Irvington, AL",
+          "url": "/irvington-al/"
+        },
+        {
+          "name": "Deep Cleaning",
+          "url": "/irvington-al/deep-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can we book a one-time spring deep clean in Irvington without recurring maid service?",
+          "answer": "Yes. Standalone seasonal, pre-holiday, and first-time deep resets across 36544 are completely contract-free with zero ongoing commitment."
+        },
+        {
+          "question": "Does your deep clean tackle well-water mineral spots in rural Irvington bathrooms?",
+          "answer": "Yes. We apply surface-appropriate descaling cleansers and gentle polishing pads to clear mineral film off clear shower glass, porcelain basins, and chrome fittings."
+        },
+        {
+          "question": "Are wooden kitchen cabinet fronts and stove hoods hand-degreased during a deep clean?",
+          "answer": "Yes. Hand-wiping greasy range hoods, backsplash tile grout, and kitchen cabinet doors is a key centerpiece of every deep-clean visit."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "move-out-cleaning",
+      "serviceName": "Move-In & Move-Out Cleaning",
+      "urlPath": "/irvington-al/move-out-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Move-Out Cleaning in Irvington, AL (36544) | Zoiris",
+      "metaDescription": "Empty-home move-out & move-in cleaning in Irvington, AL (36544). Inside cabinets, closets, pantries, ovens, fridges, baths & trim detailed: (251) 220-2515.",
+      "keywords": "move out cleaning Irvington AL, empty house cleaning 36544, closing house cleaners Padgett Switch, move in cleaning Irvington",
+      "heroDesktop": "/images/service-move-out.webp",
+      "heroMobile": "/images/service-move-out-mobile.webp",
+      "ogImage": "/images/service-move-out.webp",
+      "ogAlt": "Immaculate empty family room ready for key handover in Irvington, Alabama",
+      "geo": {
+        "lat": 30.5069,
+        "lng": -88.2339
+      },
+      "eyebrow": "Empty-Home Closings & Turnovers · Irvington 36544",
+      "h1Line1": "Move-In & Move-Out Cleaning",
+      "h1Line2": "in Irvington, Alabama",
+      "heroLead": "Inspection-ready empty-property sanitization covering inside cabinets, pantries, closets, ovens, refrigerators, trim, and floors for Irvington home sales and rentals.",
+      "localHeading": "Walkthrough-Ready Turnovers for Irvington Closings & Country Rentals",
+      "localParagraphs": [
+        "Whether handing over keys to a country brick ranch off Old Pascagoula Road, turning an Irvington rental between tenants along Highway 90, or preparing a newly purchased 36544 homestead ahead of moving trucks, empty walls immediately expose drawer crumbs, oven spills, dusty closet bars, and dull tile.",
+        "Zoiris follows a comprehensive vacant-home reset built for real estate closing inspections and landlord walkthroughs. Crews vacuum and wipe inside all empty kitchen cabinets, drawers, linen closets, and pantries, degrease oven interiors and racks, scrub refrigerator shelves, wash baseboards, and finish empty floors edge to edge.",
+        "Bundle hot-water bedroom carpet extraction with your empty-home move-out clean through one local bilingual team coordinated seamlessly via lockbox or agent handoff."
+      ],
+      "localHighlightsLabel": "Irvington Vacant-Home Turnover Checklist",
+      "localHighlights": [
+        "Complete interior vacuuming and damp sanitizing of empty kitchen cupboards, drawers, pantries, and closets",
+        "Thorough oven cavity and rack degreasing paired with refrigerator shelf, crisper bin, and door-seal cleaning",
+        "Full bathroom sanitization covering tiled tub surrounds, walk-in showers, vanities, mirrors, and vents",
+        "Hand-washed baseboards, window ledges, ceiling-fan blades, and edge-to-edge HEPA vacuuming and neutral mopping"
+      ],
+      "localNeighborhoodsNote": "Irvington AL-188 corridor, Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, Half Mile Road, and US-90 properties (ZIP 36544).",
+      "scopingHeading": "Scoping Your Irvington Move-In or Move-Out Estimate",
+      "scopingFactors": [
+        "Vacant square footage, bedroom and full or half bathroom count, and kitchen pantry or utility cabinetry",
+        "Interior condition of empty oven, refrigerator, horizontal blinds, and bathroom mineral or grout lines",
+        "Optional same-day bundling with hot-water bedroom carpet extraction or concrete porch pressure washing",
+        "Confirmation of active power and running water plus realtor lockbox or rural gate access notes"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Irvington, AL",
+          "url": "/irvington-al/"
+        },
+        {
+          "name": "Move-Out Cleaning",
+          "url": "/irvington-al/move-out-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can we pair empty-home move-out cleaning with hot-water carpet steam extraction in Irvington?",
+          "answer": "Yes. Scheduling interior vacant-home detailing alongside carpet extraction completes closing or lease handover checklists in one coordinated appointment."
+        },
+        {
+          "question": "Are inside the oven, refrigerator, and pantry shelves standard in an Irvington move-out clean?",
+          "answer": "Yes — provided cabinets and appliances are emptied of personal goods and electricity plus water remain active."
+        },
+        {
+          "question": "Can realtors coordinate lockbox entry for rural homes in 36544?",
+          "answer": "Yes. Listing agents and relocating owners routinely provide lockbox access, and our supervisor confirms completion cleanly in English or Español."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "pressure-washing",
+      "serviceName": "Pressure Washing & Soft Washing",
+      "urlPath": "/irvington-al/pressure-washing/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Pressure Washing in Irvington, AL (36544) | Zoiris",
+      "metaDescription": "Gentle house soft washing & concrete driveway pressure washing in Irvington, AL (36544). Clears Gulf mildew, pecan stain & yard clay: (251) 220-2515.",
+      "keywords": "pressure washing Irvington AL, house soft washing 36544, driveway cleaning Padgett Switch, porch washing Irvington Alabama",
+      "heroDesktop": "/images/hero-pressure-washing.webp",
+      "heroMobile": "/images/hero-pressure-washing-mobile.webp",
+      "ogImage": "/images/hero-pressure-washing.webp",
+      "ogAlt": "Freshly brightened concrete porch and brick homestead facade in Irvington, Alabama",
+      "geo": {
+        "lat": 30.5069,
+        "lng": -88.2339
+      },
+      "eyebrow": "Country Soft Wash & Concrete · Irvington 36544",
+      "h1Line1": "Pressure Washing & Soft Washing",
+      "h1Line2": "in Irvington, Alabama",
+      "heroLead": "Gentle low-pressure soft washing for shaded brick ranches, vinyl siding, and porches paired with even rotary concrete cleaning across Irvington driveways and walks.",
+      "localHeading": "Brightening Pecan-Shaded Porches, Siding & Concrete Drives Across 36544",
+      "localParagraphs": [
+        "Tall pecan orchards and humid Gulf air sweeping inland off Mississippi Sound cover shaded Irvington vinyl siding, brick mortar, white porch soffits, and wide concrete driveways in slick dark mildew and rust-tinted yard splash.",
+        "Zoiris protects house siding, eaves, painted columns, and screened porches with gentle low-pressure soft washing that dissolves algae cleanly without peeling paint or forcing water under trim. Across solid concrete driveways, front walks, and barn-adjacent patios, balanced rotary surface cleaners deliver uniform brightness free of wand streaks.",
+        "We thoroughly pre-wet neighboring azaleas, ornamental shrubs, and lawn borders beforehand and rinse greenery cleanly afterward so country yards thrive beside restored masonry."
+      ],
+      "localHighlightsLabel": "Irvington Exterior Soft-Wash & Concrete Focus",
+      "localHighlights": [
+        "Gentle low-pressure soft washing neutralizing algae on brick, vinyl siding, HardiePlank, and porch ceilings",
+        "Even commercial rotary surface cleaning brightening country driveways, concrete porches, walkways, and patios",
+        "Safe removal of pecan-leaf tannin stains, red-clay foundation splash, spider webbing, and soffit mildew",
+        "Thorough plant pre-soaking and post-rinse safeguarding rural flowerbeds, hedges, and porch planters"
+      ],
+      "localNeighborhoodsNote": "Irvington AL-188 corridor, Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, Half Mile Road, and US-90 properties (ZIP 36544).",
+      "scopingHeading": "Scoping Your Irvington Exterior Washing Estimate",
+      "scopingFactors": [
+        "Exterior wall cladding (brick, vinyl, HardiePlank, painted wood, or metal) plus single- versus two-story height",
+        "Total concrete square footage across driveways, wide front porches, walkways, patios, and shop aprons",
+        "Degree of shaded green algae, dark pecan-tannin streaking, or optional fence and outbuilding soft washing",
+        "Accessible exterior hose spigot (including rural well flow), closed windows, and clear vehicle driveway staging"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Irvington, AL",
+          "url": "/irvington-al/"
+        },
+        {
+          "name": "Pressure Washing",
+          "url": "/irvington-al/pressure-washing/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you clear dark pecan-tree stains and green mildew off wide Irvington concrete porches?",
+          "answer": "Yes. Commercial rotary surface cleaning paired with targeted organic pre-treatment brightens shaded concrete porches, steps, and driveways evenly."
+        },
+        {
+          "question": "Is soft washing safe for older vinyl siding and painted eaves on country homes in 36544?",
+          "answer": "Yes. Low-pressure soft washing neutralizes green algae gently without cracking aged vinyl panels or lifting exterior paint."
+        },
+        {
+          "question": "Can you wash our detached barn apron or workshop siding alongside the main home?",
+          "answer": "Yes. Detached outbuildings, concrete pads, and rural driveway sections are easily bundled into your personalized exterior wash scope."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "carpet-cleaning",
+      "serviceName": "Carpet & Upholstery Steam Cleaning",
+      "urlPath": "/irvington-al/carpet-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Carpet Cleaning in Irvington, AL (36544) | Zoiris",
+      "metaDescription": "Deep hot-water carpet & upholstery steam cleaning in Irvington, AL (36544). Lifts nursery soil, red clay, pet odors & worn den traffic lanes: (251) 220-2515.",
+      "keywords": "carpet cleaning Irvington AL, steam carpet extraction 36544, pet stain carpet removal Padgett Switch, upholstery cleaning Irvington",
+      "heroDesktop": "/images/hero-carpet-cleaning.webp",
+      "heroMobile": "/images/hero-carpet-cleaning-mobile.webp",
+      "ogImage": "/images/hero-carpet-cleaning.webp",
+      "ogAlt": "Freshly steam-extracted plush bedroom carpet and clean seating in Irvington, Alabama",
+      "geo": {
+        "lat": 30.5069,
+        "lng": -88.2339
+      },
+      "eyebrow": "Hot-Water Extraction · Irvington 36544",
+      "h1Line1": "Carpet & Upholstery Steam Cleaning",
+      "h1Line2": "in Irvington, Alabama",
+      "heroLead": "Commercial hot-water extraction removing sandy agricultural soil, muddy paw tracks, pet odors, and darkened hallway lanes across Irvington bedrooms, dens, and sofas.",
+      "localHeading": "Pulling Deep Yard Soil & Pet Odor Out of Irvington Family Carpets",
+      "localParagraphs": [
+        "Living surrounded by working nurseries, orchards, and open rural acreage across Irvington means outdoor soil inevitably finds its way onto carpeted hallways, cozy living dens, and bedroom entries — dulling pile texture long before the carpet itself wears out.",
+        "Zoiris restores carpets cleanly without sticky retail-machine soap film. Technicians perform thorough commercial dry vacuuming first, apply enzymatic pre-conditioning across darkened pivot zones and pet spots, and rinse deep pile via balanced heated extraction with strong vacuum recovery suited to humid South Mobile County air.",
+        "Pair bedroom and den carpet extraction with fabric sectional or recliner steam refreshing so the entire country home smells fresh and feels soft underfoot."
+      ],
+      "localHighlightsLabel": "Irvington Carpet & Fabric Extraction Strengths",
+      "localHighlights": [
+        "Thorough dry-soil commercial vacuuming followed by targeted pre-conditioning on darkened hall and door lanes",
+        "Enzymatic spot treatments breaking down indoor pet accidents, muddy yard tracks, and everyday beverage spills",
+        "High-suction hot-water rinsing stripping away crunchy soap residue so carpet pile dries soft and stays cleaner",
+        "Optional upholstery steam detailing reviving water-safe fabric sofas, family recliners, and dining chairs"
+      ],
+      "localNeighborhoodsNote": "Irvington AL-188 corridor, Padgett Switch Road, Old Pascagoula Road, Argyle Road, Pecan Road, Half Mile Road, and US-90 homes (ZIP 36544).",
+      "scopingHeading": "Scoping Your Irvington Carpet Steam Estimate",
+      "scopingFactors": [
+        "Number of carpeted bedrooms, living dens, hallways, walk-in closets, and carpeted stair treads",
+        "Severity of sandy clay darkening, pet urine odor zones, and synthetic versus natural carpet fibers",
+        "Vacant move-out room layout versus occupied bedrooms navigated neatly around existing furniture",
+        "Optional fabric sofa, loveseat, recliner, or woven area-rug extraction included during the same visit"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Irvington, AL",
+          "url": "/irvington-al/"
+        },
+        {
+          "name": "Carpet Cleaning",
+          "url": "/irvington-al/carpet-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can hot-water extraction remove dark nursery-soil tracks from Irvington living-room carpets?",
+          "answer": "Yes. Thorough dry pre-vacuuming followed by soil-releasing pre-spray and heated extraction dramatically brightens heavily walked doorways and den pathways."
+        },
+        {
+          "question": "Do you steam clean upholstered family sofas and recliners in 36544?",
+          "answer": "Yes. We check manufacturer fabric cleaning codes on site and extract everyday body oils, yard dust, and pet odor safely from water-cleanable seating."
+        },
+        {
+          "question": "How should we help newly steamed carpets dry cleanly in humid South Mobile weather?",
+          "answer": "Running central air conditioning and ceiling fans directly after extraction circulates dry indoor air over damp fibers for brisk, fresh-smelling drying."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<section id="top" data-surface="dark" class="relative flex min-h-[72vh] flex-col items-center justify-center overflow-hidden bg-[#131830] px-5 pt-28 pb-16 text-center text-white sm:px-8 sm:pt-32 sm:pb-20">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+    <picture>
+      <source media="(max-width: 767px)" srcset="/images/hero-luxury-interior-mobile.webp" type="image/webp"/>
+      <img src="/images/hero-luxury-interior.webp" alt="Mobile and Baldwin County ZIP code cleaning service coverage directory" width="1344" height="756" fetchpriority="high" decoding="sync" class="h-full w-full object-cover object-center"/>
+    </picture>
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse at center,rgba(14,19,40,0.48) 0%,rgba(14,19,40,0.38) 52%,rgba(14,19,40,0.72) 100%)"></div>
+  </div>
+  <div class="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
+    <nav aria-label="Breadcrumb" class="mb-5">
+      <ol class="flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] tracking-[0.16em] text-slate-300 uppercase sm:text-[11px]">
+        <li class="inline-flex items-center gap-2"><a class="hover:text-[#38BDF8]" href="/">Home</a></li>
+        <li class="inline-flex items-center gap-2"><span aria-hidden="true" class="text-white/35">/</span><a class="hover:text-[#38BDF8]" href="/locations/">Locations</a></li>
+        <li class="inline-flex items-center gap-2"><span aria-hidden="true" class="text-white/35">/</span><span class="text-[#BAE6FD]" aria-current="page">ZIP Codes</span></li>
+      </ol>
+    </nav>
+    <p class="font-mono text-[11px] font-medium tracking-[0.22em] text-[#BAE6FD] uppercase">Mobile County &amp; Baldwin County, Alabama</p>
+    <h1 class="mt-4 max-w-3xl font-display text-[2.15rem] leading-[1.06] font-semibold tracking-[-0.032em] text-white sm:text-5xl">
+      <span class="block">Verified Service ZIP Codes</span> <span class="mt-1 block text-[#BAE6FD]">Across Mobile &amp; Baldwin County</span>
+    </h1>
+    <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-100/95 sm:text-lg">Select your 5-digit Alabama ZIP code below to view exact local neighborhoods, road corridors, satellite geography, and contract-free residential and commercial cleaning options.</p>
+  </div>
+</section>
+
+<section data-surface="light" class="bg-[#F8F7F4] py-20 text-[#0D0F18] sm:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <h2 class="font-display text-3xl font-semibold text-[#090A14]">Mobile County ZIP Codes</h2>
+    <p class="mt-2 text-sm text-[#4C5166]">Active residential, deep cleaning, move-out, vacation rental, commercial, and exterior care across Mobile Metro, North Mobile, West Mobile, South Mobile, and Dauphin Island.</p>
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {{MOBILE_ZIP_CARDS_HTML}}
+    </div>
+
+    <h2 class="mt-16 font-display text-3xl font-semibold text-[#090A14]">Baldwin County ZIP Codes</h2>
+    <p class="mt-2 text-sm text-[#4C5166]">Active coverage spanning the Eastern Shore, Central Baldwin, South Baldwin, and Pleasure Island beach communities.</p>
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {{BALDWIN_ZIP_CARDS_HTML}}
+    </div>
+  </div>
+</section>

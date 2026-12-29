@@ -140,12 +140,20 @@ def extended_checks(dist_dir, content_pages, all_dist_paths):
     cov = {r["published_site_slug"]: r for r in _csv.DictReader(open(os.path.join(REPO, "data", "coverage", "market_coverage_al.csv"), encoding="utf-8")) if r["published_site_slug"]}
     geo_ids = {r["geo_id"] for r in _csv.DictReader(_gzip.open(os.path.join(REPO, "data", "geo", "places.csv.gz"), "rt", encoding="utf-8"))}
     geo_ids |= {r["geo_id"] for r in _csv.DictReader(_gzip.open(os.path.join(REPO, "data", "geo", "communities_al.csv.gz"), "rt", encoding="utf-8"))}
+    zcta_verified = {
+        r["zcta5"] for r in _csv.DictReader(_gzip.open(os.path.join(REPO, "data", "geo", "zctas.csv.gz"), "rt", encoding="utf-8"))
+        if r.get("primary_county_geo_id") in ("C-01097", "C-01003")
+    }
     geo_bad, svc_bad = [], []
     services = {r["landing_service_slug"] for r in _csv.DictReader(open(os.path.join(REPO, "data", "coverage", "services.csv"), encoding="utf-8")) if r["offered_status"] == "VERIFIED_OFFERED"}
     for p in indexable:
         meta = pub.get(p["url_path"], {})
         city = meta.get("city_slug")
-        if meta.get("kind") in ("location_hub", "service_location"):
+        if meta.get("kind") == "zip_page":
+            zc = meta.get("zip_code", "")
+            if zc not in zcta_verified:
+                geo_bad.append(f"{p['url_path']} ZCTA {zc} not in Mobile/Baldwin Census ZCTA DB")
+        elif meta.get("kind") in ("location_hub", "service_location"):
             row = cov.get(city)
             if not row or row["status"] != "VERIFIED_ACTIVE":
                 geo_bad.append(f"{p['url_path']} coverage={row['status'] if row else 'NONE'}")
