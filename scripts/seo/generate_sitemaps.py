@@ -100,7 +100,34 @@ def generate_all_sitemaps(dist_dir: str, built_pages: list) -> dict:
     index_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     index_xml += "".join(f"  <sitemap><loc>{escape(u)}</loc><lastmod>{lm}</lastmod></sitemap>\n" for u, lm, _ in child_meta)
     index_xml += "</sitemapindex>\n"
-    robots_txt = "User-agent: *\nAllow: /\n\n" f"Sitemap: {DOMAIN}/sitemap-index.xml\n" f"Sitemap: {DOMAIN}/sitemap.xml\n"
+
+    crawlers = [
+        "*",
+        "Googlebot",
+        "Googlebot-Image",
+        "Google-Extended",
+        "Bingbot",
+        "OAI-SearchBot",
+        "GPTBot",
+        "ChatGPT-User",
+        "PerplexityBot",
+        "ClaudeBot",
+        "Applebot",
+    ]
+    crawler_blocks = "\n".join(f"User-agent: {ua}\nAllow: /\n" for ua in crawlers)
+    sitemap_lines = [
+        f"Sitemap: {DOMAIN}/sitemap-index.xml",
+        f"Sitemap: {DOMAIN}/sitemap.xml",
+        *(f"Sitemap: {u}" for u, _, _ in child_meta),
+    ]
+    robots_txt = (
+        "# Zoiris Cleaning Services LLC - Mobile & Baldwin County, Alabama\n"
+        f"# Canonical Host: {DOMAIN}/\n"
+        f"# AI & Agentic Discovery: {DOMAIN}/llms.txt\n\n"
+        f"{crawler_blocks}\n"
+        + "\n".join(sitemap_lines)
+        + "\n"
+    )
     for name, content in (("sitemap-index.xml", index_xml), ("sitemap.xml", index_xml), ("robots.txt", robots_txt)):
         p = os.path.join(dist_dir, name)
         with open(p, "w", encoding="utf-8") as f:

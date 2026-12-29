@@ -1,5 +1,5 @@
 # 25-Point Automated SEO Technical Validation Report
-**Last Automated Gate Execution:** `2026-12-29 21:42:44 UTC`
+**Last Automated Gate Execution:** `2026-12-29 23:53:49 UTC`
 **Overall Build Verdict:** **100% PASS (33 / 33 Checks Passed)**
 
 | # | Quality Gate Check | Status | Verified Build Evidence |
@@ -37,18 +37,3 @@
 | 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=24464B; all images sized |
 | 32 | GA4 Delivery Tag Present | **PASS** | BLOCKED_EXTERNAL: no GA4 Measurement ID provided by owner - dataLayer events only (not counted as delivered) |
 | 33 | Analytics PII Safety (event payload keys whitelisted; no form values) | **PASS** | payload keys=['city_slug', 'event', 'organic_landing_page', 'page_path', 'page_type', 'referrer_host', 'service_slug'] extras=['cta_location', 'form_id'] |
-
-## Full Deployment QA Run
-**Run:** `2026-12-29T21:44:10Z` — **Verdict:** **ALL STEPS PASSED**
-
-| Step | Result | Seconds | Summary |
-| :--- | :---: | ---: | :--- |
-| XML sitemap validation | **PASS** | 2.16 | XML SITEMAP VALIDATION PASSED 100%. |
-| SEO QA gate (25 core + extended checks) | **PASS** | 19.23 | ALL SEO QUALITY GATE CHECKS PASSED (25 core + 8 extended). |
-| CSS class coverage (templates vs shipped CSS) | **PASS** | 47.98 | CSS class coverage: PASS (0 missing) |
-| Sitemap segmentation (120k URLs; byte-limit split) | **PASS** | 0 | 3 files, max 50000 URLs, max 5200110 bytes; byte-limit split -> 6 files |
-| Worker unit tests | **PASS** | 0.15 | Worker unit tests: 29/29 passed |
-| R2 publisher tests (SigV4, delta, rollback) | **PASS** | 2.95 | R2 publisher tests: 13/13 passed |
-| Staging publish (local R2-compatible bucket) | **PASS** | 1.16 | {"release_id": "20261229T214336Z", "objects_total": 1625, "upload": 1625, "delete": 0, "unchanged": 0, "seconds": 1.03} |
-| Worker + R2 integration over real build | **PASS** | 1.83 | Worker + R2 integration tests: 11/11 passed |
-| Incremental build dependency tests | **PASS** | 31.28 | Incremental build tests: 7/7 passed |
