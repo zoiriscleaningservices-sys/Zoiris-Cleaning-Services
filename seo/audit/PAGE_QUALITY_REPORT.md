@@ -18,7 +18,7 @@ The shingle metric detects slot-substitution templates (city/service names swapp
 ## Results (437 rendered pages)
 | Page type | Pages | Min score | Mean score | Mean unique-shingle ratio | Mean nearest similarity | Indexable |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| core | 12 | 97.5 | 99.4 | 0.544 | 0.132 | 12 |
+| core | 12 | 97.5 | 99.4 | 0.542 | 0.132 | 12 |
 | guide | 11 | 100.0 | 100.0 | 0.901 | 0.021 | 11 |
 | location_hub | 47 | 100.0 | 100.0 | 0.657 | 0.091 | 47 |
 | master_service | 14 | 100.0 | 100.0 | 0.541 | 0.125 | 14 |

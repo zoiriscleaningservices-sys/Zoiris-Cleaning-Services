@@ -9,8 +9,6 @@
   "telephoneRaw": "251-220-2515",
   "telephoneE164": "+1-251-220-2515",
   "telephoneHref": "tel:+12512202515",
-  "smsHref": "sms:+12512202515",
-  "whatsappHref": "https://wa.me/12512202515",
   "email": "zoiriscleaningservices@gmail.com",
   "emailHref": "mailto:zoiriscleaningservices@gmail.com",
   "primaryMarket": "Mobile, Alabama",
@@ -61,7 +59,9 @@
     "publishDollarPrices": false,
     "publishOperatingHours": false,
     "publishShiftDurations": false,
-    "emitSelfServingAggregateRatingSchema": false
+    "emitSelfServingAggregateRatingSchema": false,
+    "promoteWhatsApp": false,
+    "promoteSmsTexting": false
   },
   "leadConnector": {
     "formName": "Website form",
@@ -74,8 +74,6 @@
     "ga4ConfigNote": "Set G-XXXXXXXXXX here when connecting GA4 stream; dataLayer events fire automatically on all pages.",
     "trackedEvents": [
       "click_to_call",
-      "click_to_text",
-      "whatsapp_click",
       "email_click",
       "form_start",
       "form_submit",

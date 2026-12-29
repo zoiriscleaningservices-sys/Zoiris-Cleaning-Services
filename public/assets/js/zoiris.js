@@ -117,10 +117,6 @@
 
     if (lower.indexOf("tel:") === 0) {
       trackConversion("click_to_call", { cta_location: loc });
-    } else if (lower.indexOf("sms:") === 0) {
-      trackConversion("click_to_text", { cta_location: loc });
-    } else if (lower.indexOf("wa.me") !== -1 || lower.indexOf("whatsapp") !== -1) {
-      trackConversion("whatsapp_click", { cta_location: loc });
     } else if (lower.indexOf("mailto:") === 0) {
       trackConversion("email_click", { cta_location: loc });
     } else if (href.indexOf("#quote") !== -1) {
@@ -296,89 +292,51 @@
     });
   });
 
-  // 7. Auto-Loading Interactive Aerial Satellite Maps (0 KB upfront LCP cost; loads on scroll + interactive tabs)
-  function buildMapIframe(lat, lng, zoom) {
-    var mapIframe = document.createElement("iframe");
-    mapIframe.title = "Interactive Aerial Satellite Map of Service Territory";
-    mapIframe.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&t=k&z=" + (zoom || 13) + "&ie=UTF8&iwloc=&output=embed";
-    mapIframe.style.width = "100%";
-    mapIframe.style.height = "100%";
-    mapIframe.style.border = "0";
-    mapIframe.loading = "lazy";
-    mapIframe.referrerPolicy = "no-referrer-when-downgrade";
-    return mapIframe;
-  }
-
-  function mountCityMap(btn) {
-    if (!btn || btn.getAttribute("data-map-loaded") === "1") return;
-    btn.setAttribute("data-map-loaded", "1");
-    var lat = btn.getAttribute("data-lat") || "30.6954";
-    var lng = btn.getAttribute("data-lng") || "-88.0399";
-    var zoom = btn.getAttribute("data-zoom") || "13";
-    var box = btn.closest(".relative");
-    if (!box) return;
-    box.innerHTML = "";
-    box.appendChild(buildMapIframe(lat, lng, zoom));
+  // 7. Lazy-Loaded 3D Aerial Satellite Maps (0 KB upfront LCP cost; loads on scroll with all Zoiris pins & arcs)
+  var satLoader = null;
+  function loadSatelliteEngine(cb) {
+    if (window.zoirisInitSatellite) { cb(window.zoirisInitSatellite); return; }
+    if (!satLoader) {
+      satLoader = new Promise(function (resolve) {
+        var sc = document.createElement("script");
+        sc.src = "/assets/js/zoiris-satellite.js";
+        sc.async = true;
+        sc.onload = function () { resolve(window.zoirisInitSatellite || null); };
+        sc.onerror = function () { resolve(null); };
+        document.head.appendChild(sc);
+      });
+    }
+    satLoader.then(function (api) { if (api) cb(api); });
   }
 
   document.querySelectorAll("[data-map-trigger]").forEach(function (btn) {
-    btn.addEventListener("click", function () { mountCityMap(btn); });
+    function go() { loadSatelliteEngine(function (api) { api.city(btn); }); }
+    btn.addEventListener("click", go);
     var box = btn.closest(".relative");
     if (box && "IntersectionObserver" in window) {
       var mio = new IntersectionObserver(function (entries) {
-        if (entries[0] && entries[0].isIntersecting) {
-          mio.disconnect();
-          mountCityMap(btn);
-        }
-      }, { rootMargin: "350px 0px" });
+        if (entries[0] && entries[0].isIntersecting) { mio.disconnect(); go(); }
+      }, { rootMargin: "260px 0px" });
       mio.observe(box);
     }
   });
 
-  // 7b. Homepage Interactive Multi-Region Satellite Map Explorer (#areas)
+  // 7b. Homepage Interactive 3D Multi-Region Satellite Map Explorer (#areas)
   var areasSec = document.getElementById("areas");
   var homeMapFrameHost = document.getElementById("z-home-map-stage");
   if (areasSec && homeMapFrameHost) {
-    var homeIframe = null;
-    function setHomeMap(lat, lng, zoom, name, badge, href, coordsText) {
-      var src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&t=k&z=" + (zoom || 11) + "&ie=UTF8&iwloc=&output=embed";
-      if (!homeIframe) {
-        homeIframe = buildMapIframe(lat, lng, zoom || 11);
-        homeMapFrameHost.innerHTML = "";
-        homeMapFrameHost.appendChild(homeIframe);
-      } else {
-        homeIframe.src = src;
-      }
-      var titleEl = document.getElementById("z-map-dest-title");
-      var badgeEl = document.getElementById("z-map-dest-badge");
-      var coordEl = document.getElementById("z-map-dest-coords");
-      var linkEl = document.getElementById("z-map-dest-link");
-      var extEl = document.getElementById("z-map-ext-link");
-      if (titleEl && name) titleEl.textContent = name;
-      if (badgeEl && badge) badgeEl.textContent = badge;
-      if (coordEl && coordsText) coordEl.textContent = "Selected Destination · " + coordsText;
-      if (linkEl && href) linkEl.setAttribute("href", href);
-      if (extEl && name) extEl.setAttribute("href", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name));
+    function mountHomeSat() {
+      loadSatelliteEngine(function (api) { api.home(homeMapFrameHost, areasSec); });
     }
     if ("IntersectionObserver" in window) {
       var hio = new IntersectionObserver(function (entries) {
-        if (entries[0] && entries[0].isIntersecting) {
-          hio.disconnect();
-          setHomeMap("30.6550", "-88.0150", 11);
-        }
-      }, { rootMargin: "400px 0px" });
+        if (entries[0] && entries[0].isIntersecting) { hio.disconnect(); mountHomeSat(); }
+      }, { rootMargin: "260px 0px" });
       hio.observe(homeMapFrameHost);
     }
     var launchHomeBtn = document.getElementById("z-home-map-launch");
-    if (launchHomeBtn) {
-      launchHomeBtn.addEventListener("click", function () { setHomeMap("30.6550", "-88.0150", 11); });
-    }
-    var resetHomeBtn = document.getElementById("z-home-map-reset");
-    if (resetHomeBtn) {
-      resetHomeBtn.addEventListener("click", function () {
-        setHomeMap("30.6550", "-88.0150", 11, "Mobile Bay & Baldwin County", "Confirmed Service Region", "/locations/", "30.6550° N, 88.0150° W");
-      });
-    }
+    if (launchHomeBtn) launchHomeBtn.addEventListener("click", mountHomeSat);
+
     var regionTabs = areasSec.querySelectorAll("[data-map-tab]");
     var regionPanels = areasSec.querySelectorAll("[data-map-panel]");
     regionTabs.forEach(function (tab) {
@@ -394,19 +352,6 @@
         regionPanels.forEach(function (p) {
           p.hidden = p.getAttribute("data-map-panel") !== key;
         });
-      });
-    });
-    areasSec.querySelectorAll("[data-map-dest]").forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        setHomeMap(
-          pill.getAttribute("data-lat"),
-          pill.getAttribute("data-lng"),
-          pill.getAttribute("data-zoom") || 13,
-          pill.getAttribute("data-name"),
-          pill.getAttribute("data-badge") || "Verified Service Area",
-          pill.getAttribute("data-href"),
-          pill.getAttribute("data-coords")
-        );
       });
     });
   }
@@ -439,17 +384,23 @@
     }
   }
 
-  // 8b. Smooth GPU-Composited Scroll Reveal Animations (Zero CLS, Zero Shaking, Below-the-Fold Only)
+  // 8b. Staggered Inner-Content Scroll Choreography (Never hides whole sections; zero CLS, zero shaking)
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
     var vh = window.innerHeight || 800;
     var revealTargets = [];
-    document.querySelectorAll("main > section:not(#home):not(#top)").forEach(function (sec) {
-      var r = sec.getBoundingClientRect();
-      if (r.top > vh * 0.94) {
-        sec.classList.add("z-sr-pending");
-        revealTargets.push(sec);
-      }
+    document.querySelectorAll("main > section:not(#home):not(#top):not([aria-label='Service Highlights'])").forEach(function (sec) {
+      var idx = 0;
+      sec.querySelectorAll("h2, .grid > *, details.z-faq-details").forEach(function (el) {
+        if (el.querySelector("#z-lc-mount, #z-home-map-stage")) return;
+        var r = el.getBoundingClientRect();
+        if (r.top > vh * 0.96 && r.height > 0 && r.height < vh * 1.2) {
+          el.classList.add("z-sr-pending");
+          if (idx % 4) el.classList.add("z-sr-d" + (idx % 4));
+          revealTargets.push(el);
+          idx++;
+        }
+      });
     });
     if (revealTargets.length) {
       var srio = new IntersectionObserver(function (entries) {
@@ -460,7 +411,7 @@
             srio.unobserve(ent.target);
           }
         });
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+      }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
       revealTargets.forEach(function (el) { srio.observe(el); });
     }
   }

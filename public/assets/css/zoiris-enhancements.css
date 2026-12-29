@@ -1,4 +1,4 @@
-/* Zoiris Progressive Enhancements, Bright Rounded Luxury Theme & Smooth Scroll Motion */
+/* Zoiris Unified Seamless Architectural Canvas, Rounded Luxury Theme & Staggered Motion */
 html {
   scroll-behavior: smooth;
 }
@@ -11,35 +11,81 @@ main div.opacity-0 {
 }
 
 /* ------------------------------------------------------------------
-   Modern Soft-Rounded Luxury Overhaul (eliminates harsh square chamfers
-   and lightens heavy pitch-black surfaces for an airy, sunlit feel)
+   1. ONE Unified Continuous Alabaster Canvas (Eliminates stacked boxes
+      & alternating clashing beige/ivory/black slabs site-wide)
    ------------------------------------------------------------------ */
-.z-chamfer-sm {
-  clip-path: none !important;
-  border-radius: 1.25rem !important;
+.z-page-canvas {
+  background-color: #F7F6F2;
 }
-.z-chamfer-frame {
-  clip-path: none !important;
-  border-radius: 1.75rem !important;
-}
-.arch-glass-dark {
-  border-radius: 1.25rem !important;
-  background: rgba(18, 24, 48, 0.86) !important;
+.z-unified-main {
+  background-color: #F7F6F2;
+  background-image:
+    radial-gradient(62% 520px at 14% 16%, rgba(75, 57, 184, 0.045), transparent 72%),
+    radial-gradient(58% 520px at 86% 42%, rgba(56, 189, 248, 0.055), transparent 72%),
+    radial-gradient(64% 560px at 48% 76%, rgba(75, 57, 184, 0.038), transparent 72%);
 }
 
-/* Soften heavy pitch-black sections into refined deep midnight-indigo */
-section[data-surface="dark"]:not(#top):not(#home),
-section#standard,
-section#city-map,
-section#quote,
-footer {
-  background-color: #131830 !important;
+/* All light sections blend seamlessly into the single continuous canvas */
+.z-unified-main > section[data-surface="light"],
+.z-unified-main > article[data-surface="light"],
+.z-unified-main > section#precision,
+.z-unified-main > section#transformation,
+.z-unified-main > section#services,
+.z-unified-main > section#your-space,
+.z-unified-main > section#areas,
+.z-unified-main > section#zip-check,
+.z-unified-main > section#reviews,
+.z-unified-main > section#mobile-al-guide,
+.z-unified-main > section#faq,
+.z-unified-main > section#process-and-boundaries,
+.z-unified-main > section#overview,
+.z-unified-main > section#local-overview,
+.z-unified-main > section#local-services,
+.z-unified-main > section#zip-overview {
+  position: relative;
+  background-color: transparent !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
 }
+
+/* Signature feather-thin centered Zoiris gradient filament between light editorial chapters */
+.z-unified-main > section[data-surface="light"] + section[data-surface="light"]::before,
+.z-unified-main > article[data-surface="light"] + section[data-surface="light"]::before,
+.z-unified-main > section#precision + section::before,
+.z-unified-main > section#transformation + section::before,
+.z-unified-main > section#areas + section::before,
+.z-unified-main > section#zip-check + section::before,
+.z-unified-main > section#reviews + section::before,
+.z-unified-main > section#mobile-al-guide + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(82%, 68rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(75, 57, 184, 0.14) 28%, rgba(56, 189, 248, 0.24) 50%, rgba(75, 57, 184, 0.14) 72%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   2. Sculpted Organic Transitions: Hero Arch, Floating Bridge,
+      Inset Twilight Galleries & Unified Quote-to-Footer Finale
+   ------------------------------------------------------------------ */
 section#home,
 section#top {
   background-color: #141a33 !important;
+  border-radius: 0 0 1.75rem 1.75rem;
+  box-shadow: 0 24px 58px -32px rgba(19, 24, 48, 0.36);
 }
-/* Crisp hero readability on lighter sunlit photography */
+@media (min-width: 768px) {
+  section#home,
+  section#top {
+    border-radius: 0 0 2.75rem 2.75rem;
+  }
+}
+
+/* Crisp hero readability on luminous sunlit photography */
 section#home h1,
 section#top h1 {
   text-shadow: 0 4px 28px rgba(10, 14, 30, 0.55);
@@ -49,7 +95,105 @@ section#top p {
   text-shadow: 0 2px 14px rgba(10, 14, 30, 0.45);
 }
 
-/* Refined rounded card hover glide (smooth elevation, zero shaking) */
+/* Homepage Service Highlights floats organically across the hero curve instead of a hard black bar */
+section[aria-label="Service Highlights"] {
+  position: relative;
+  z-index: 20;
+  width: calc(100% - 1.5rem);
+  max-width: 78rem;
+  margin: -1.75rem auto 0.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: linear-gradient(135deg, rgba(19, 24, 48, 0.95), rgba(30, 38, 76, 0.93)) !important;
+  box-shadow: 0 24px 54px -22px rgba(19, 24, 48, 0.38);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  section[aria-label="Service Highlights"] {
+    width: calc(100% - 3rem);
+    margin: -2.25rem auto 1rem;
+    border-radius: 1.85rem;
+  }
+}
+
+/* Mid-page dark showcases sit as sculpted floating galleries INSIDE the continuous alabaster canvas */
+.z-unified-main > section#standard,
+.z-unified-main > section#city-map,
+.z-unified-main > section[data-surface="dark"]:not(#top):not(#home):not(#quote) {
+  width: calc(100% - 1.5rem);
+  max-width: 82rem;
+  margin: 1.5rem auto;
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #141933 0%, #1c244a 52%, #131830 100%) !important;
+  box-shadow: 0 30px 68px -30px rgba(19, 24, 48, 0.38);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .z-unified-main > section#standard,
+  .z-unified-main > section#city-map,
+  .z-unified-main > section[data-surface="dark"]:not(#top):not(#home):not(#quote) {
+    width: calc(100% - 3rem);
+    margin: 2.25rem auto;
+    border-radius: 2.5rem;
+  }
+}
+
+/* Unified Twilight Finale: Quote rises with a smooth curved arch and flows directly into Footer */
+.z-quote-finale {
+  margin-top: 1.75rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: linear-gradient(180deg, #192042 0%, #131830 42%, #131830 100%) !important;
+  box-shadow: 0 -18px 50px -28px rgba(19, 24, 48, 0.28);
+}
+@media (min-width: 768px) {
+  .z-quote-finale {
+    margin-top: 2.5rem;
+    border-radius: 2.75rem 2.75rem 0 0;
+  }
+}
+.z-unified-footer {
+  background-color: #131830 !important;
+}
+.z-unified-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86%, 72rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.16) 30%, rgba(124, 58, 237, 0.25) 50%, rgba(186, 230, 253, 0.16) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   3. Soft Sculpted Cards (Nestled into canvas — zero harsh wireframe boxes)
+   ------------------------------------------------------------------ */
+.z-chamfer-sm {
+  clip-path: none !important;
+  border-radius: 1.35rem !important;
+}
+.z-chamfer-frame {
+  clip-path: none !important;
+  border-radius: 1.85rem !important;
+}
+.arch-glass-dark {
+  border-radius: 1.35rem !important;
+  background: rgba(18, 24, 48, 0.86) !important;
+}
+
+/* Whisper-soft depth on light cards instead of sharp high-contrast borders */
+.z-unified-main section[data-surface="light"] .bg-white,
+.z-unified-main section#precision .bg-white,
+.z-unified-main section#services .bg-white,
+.z-unified-main section#your-space .bg-white,
+.z-unified-main section#areas .bg-white,
+.z-unified-main section#reviews .bg-white,
+.z-unified-main section#mobile-al-guide .bg-white,
+.z-unified-main section#faq .bg-white {
+  border-color: rgba(19, 24, 48, 0.07);
+  box-shadow: 0 12px 30px -20px rgba(19, 24, 48, 0.14);
+}
 .z-chamfer-sm,
 .z-card-lift {
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -65,23 +209,23 @@ section#top p {
 }
 
 /* ------------------------------------------------------------------
-   Smooth GPU-Composited Scroll Reveal Animations (Zero CLS, Zero Shaking)
-   Only applied by JS to elements strictly below the initial viewport.
+   4. Staggered Inner-Content Scroll Choreography (Zero CLS, Zero Box Pop-Ins)
+   Applied ONLY to inner below-the-fold typography & cards, never whole sections.
    ------------------------------------------------------------------ */
 .z-sr-pending {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 14px, 0);
   will-change: opacity, transform;
 }
 .z-sr-in {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.z-sr-d1 { transition-delay: 60ms; }
-.z-sr-d2 { transition-delay: 120ms; }
-.z-sr-d3 { transition-delay: 180ms; }
+.z-sr-d1 { transition-delay: 45ms; }
+.z-sr-d2 { transition-delay: 90ms; }
+.z-sr-d3 { transition-delay: 135ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .z-sr-pending,
@@ -142,6 +286,45 @@ section#top p {
   color-scheme: light;
   background-color: #ffffff;
 }
+
+/* 3D Aerial Satellite Map Controls & Attribution Polish */
+.z-map-ctrls {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.z-map-ctrls button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(19, 24, 48, 0.84);
+  color: #ffffff;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.z-map-ctrls button:hover {
+  background: #4B39B8;
+  border-color: #38BDF8;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(19, 24, 48, 0.72) !important;
+  color: #cbd5e1 !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  margin: 0 8px 8px 0 !important;
+}
+.maplibregl-ctrl-attrib a { color: #bae6fd !important; }
 
 /* ------------------------------------------------------------------
    Utility shim: Tailwind utilities used by Zoiris components that are not

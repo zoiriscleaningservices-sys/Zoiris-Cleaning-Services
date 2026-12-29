@@ -249,7 +249,7 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
         re.IGNORECASE,
     )
     bad_claim_re = re.compile(
-        r"\b(?:licensed|bonded|w-2|240\+|4\.9\s*stars?|hospital[- ]grade)\b",
+        r"\b(?:licensed|bonded|w-2|240\+|4\.9\s*stars?|hospital[- ]grade|whatsapp|click\s+to\s+text|call\s+or\s+text|call\s*/\s*text|text\s+sms|send\s+text|texting)\b",
         re.IGNORECASE,
     )
 
@@ -441,15 +441,16 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     js_path = os.path.join(dist_dir, "assets", "js", "zoiris.js")
     js_txt = open(js_path, "r", encoding="utf-8").read() if os.path.exists(js_path) else ""
     js_size_kb = round(len(js_txt.encode("utf-8")) / 1024, 2)
-    req_events = ["click_to_call", "click_to_text", "whatsapp_click", "email_click", "form_start", "form_submit", "quote_request"]
+    req_events = ["click_to_call", "email_click", "form_start", "form_submit", "quote_request"]
     missing_events = [ev for ev in req_events if ev not in js_txt]
-    js_bad_claims = [c for c in ("240+", "4.9", "w-2") if c in js_txt.lower()]
+    js_bad_claims = [c for c in ("240+", "4.9", "w-2", "whatsapp", "wa.me", "sms:") if c in js_txt.lower()]
 
-    # Contact & Form check across commercial pages
+    # Contact & Form check across commercial pages (Call + Email + Quote Form ONLY; zero WhatsApp/SMS links!)
     commercial_pages = [p for p in indexable_pages if p["url_path"] not in ("/privacy/", "/terms/")]
     missing_contact = [
         p["url_path"] for p in commercial_pages
-        if not all(tok in p["raw"] for tok in ("tel:+12512202515", "sms:+12512202515", "wa.me/12512202515", "mailto:zoiriscleaningservices@gmail.com"))
+        if not all(tok in p["raw"] for tok in ("tel:+12512202515", "mailto:zoiriscleaningservices@gmail.com"))
+        or any(bad in p["raw"].lower() for bad in ("wa.me/", "sms:+12512202515", "whatsapp"))
     ]
     missing_form = [
         p["url_path"] for p in commercial_pages
@@ -481,9 +482,9 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     record(19, "Hub-and-Spoke Internal Linking", len(orphans) == 0 and min(inbound_links[p["url_path"]] for p in indexable_pages if p["url_path"] != "/") >= 1, f"All {len(indexable_pages)} indexable pages linked in logical hierarchy")
     record(20, "Accidental Orphan Pages", len(orphans) == 0, "0 orphan indexable pages" if not orphans else str(orphans))
     record(21, "Redirect Integrity (1-Hop, 0 Chains, 0 Dead Targets)", len(bad_redirects) == 0, f"All {len(redirect_pages)} curated legacy redirects resolve in 1 hop to live HTTP-200 pages" if not bad_redirects else str(bad_redirects[:5]))
-    record(22, "Contact Link Functionality (Call, SMS, WhatsApp, Email)", len(missing_contact) == 0, f"100% of {len(commercial_pages)} commercial pages expose tel:, sms:, wa.me, and mailto:" if not missing_contact else str(missing_contact[:5]))
+    record(22, "Contact Link Functionality (Call & Email Only; Zero WhatsApp/SMS)", len(missing_contact) == 0, f"100% of {len(commercial_pages)} commercial pages expose tel: and mailto: with 0 WhatsApp/SMS promos" if not missing_contact else str(missing_contact[:5]))
     record(23, "LeadConnector Quote Form Integrity", len(missing_form) == 0, f"LeadConnector form m3o0woPsEENXRbsLsiGM verified on all {len(commercial_pages)} commercial pages" if not missing_form else str(missing_form[:5]))
-    record(24, "GA4 / dataLayer Conversion Event Tracking", len(missing_events) == 0, f"All 7 zero-PII conversion events verified in zoiris.js ({', '.join(req_events)})" if not missing_events else str(missing_events))
+    record(24, "GA4 / dataLayer Conversion Event Tracking", len(missing_events) == 0, f"All 5 zero-PII conversion events verified in zoiris.js ({', '.join(req_events)})" if not missing_events else str(missing_events))
     record(25, "Business Fact, Zero-Price & Zero-Hours Gate", len(price_violations) == 0 and len(hours_violations) == 0 and len(claim_violations) == 0 and len(nap_errors) == 0 and len(js_bad_claims) == 0, "0 prices ($), 0 operating hours/windows, 0 unverified claims, 100% NAP consistency" if not (price_violations or hours_violations or claim_violations or nap_errors or js_bad_claims) else f"prices={price_violations[:2]} hours={hours_violations[:2]} claims={claim_violations[:2]} nap={nap_errors[:2]} js={js_bad_claims}")
 
     # Update /seo/audit/TECHNICAL_VALIDATION.md with live verified run results!

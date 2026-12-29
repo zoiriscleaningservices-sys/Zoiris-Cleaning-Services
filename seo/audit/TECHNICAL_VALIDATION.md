@@ -1,5 +1,5 @@
 # 25-Point Automated SEO Technical Validation Report
-**Last Automated Gate Execution:** `2026-12-29 19:24:08 UTC`
+**Last Automated Gate Execution:** `2026-12-29 19:40:13 UTC`
 **Overall Build Verdict:** **100% PASS (33 / 33 Checks Passed)**
 
 | # | Quality Gate Check | Status | Verified Build Evidence |
@@ -21,33 +21,33 @@
 | 15 | Robots.txt Configuration | **PASS** | Allows public site, declares /sitemap-index.xml, does not advertise private paths |
 | 16 | Mobile Usability & Viewport | **PASS** | 100% responsive viewport + mobile drawer + thumb CTA bar |
 | 17 | Image Optimization & Alt Attributes | **PASS** | 100% valid WebP/asset paths & alt attributes |
-| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 24.46 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
+| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 22.2 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
 | 19 | Hub-and-Spoke Internal Linking | **PASS** | All 437 indexable pages linked in logical hierarchy |
 | 20 | Accidental Orphan Pages | **PASS** | 0 orphan indexable pages |
 | 21 | Redirect Integrity (1-Hop, 0 Chains, 0 Dead Targets) | **PASS** | All 179 curated legacy redirects resolve in 1 hop to live HTTP-200 pages |
-| 22 | Contact Link Functionality (Call, SMS, WhatsApp, Email) | **PASS** | 100% of 435 commercial pages expose tel:, sms:, wa.me, and mailto: |
+| 22 | Contact Link Functionality (Call & Email Only; Zero WhatsApp/SMS) | **PASS** | 100% of 435 commercial pages expose tel: and mailto: with 0 WhatsApp/SMS promos |
 | 23 | LeadConnector Quote Form Integrity | **PASS** | LeadConnector form m3o0woPsEENXRbsLsiGM verified on all 435 commercial pages |
-| 24 | GA4 / dataLayer Conversion Event Tracking | **PASS** | All 7 zero-PII conversion events verified in zoiris.js (click_to_call, click_to_text, whatsapp_click, email_click, form_start, form_submit, quote_request) |
+| 24 | GA4 / dataLayer Conversion Event Tracking | **PASS** | All 5 zero-PII conversion events verified in zoiris.js (click_to_call, email_click, form_start, form_submit, quote_request) |
 | 25 | Business Fact, Zero-Price & Zero-Hours Gate | **PASS** | 0 prices ($), 0 operating hours/windows, 0 unverified claims, 100% NAP consistency |
 | 26 | Publication Quality Gate (indexable pages score >= 85 or owner-approved) | **PASS** | 437 indexable pages all >= 85; 0 live pages held noindex pending review |
 | 27 | Geographic Accuracy (every indexable location page = VERIFIED_ACTIVE market present in Census/GNIS DB) | **PASS** | All indexable location pages map to verified coverage + official geography |
 | 28 | Service Eligibility (every indexable service page uses a VERIFIED_OFFERED service) | **PASS** | All service pages map to verified services |
 | 29 | Keyword Cannibalization (one indexable page per intent key) | **PASS** | 0 indexable pages share an intent key |
 | 30 | DOM Integrity (no duplicate element IDs, single quote section & form mount) | **PASS** | 437 pages clean |
-| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=25048B; all images sized |
+| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=22730B; all images sized |
 | 32 | GA4 Delivery Tag Present | **PASS** | BLOCKED_EXTERNAL: no GA4 Measurement ID provided by owner - dataLayer events only (not counted as delivered) |
 | 33 | Analytics PII Safety (event payload keys whitelisted; no form values) | **PASS** | payload keys=['city_slug', 'event', 'organic_landing_page', 'page_path', 'page_type', 'referrer_host', 'service_slug'] extras=['cta_location', 'form_id'] |
 
 ## Full Deployment QA Run
-**Run:** `2026-12-29T19:24:25Z` — **Verdict:** **ALL STEPS PASSED**
+**Run:** `2026-12-29T19:40:34Z` — **Verdict:** **ALL STEPS PASSED**
 
 | Step | Result | Seconds | Summary |
 | :--- | :---: | ---: | :--- |
-| XML sitemap validation | **PASS** | 0.7 | XML SITEMAP VALIDATION PASSED 100%. |
-| SEO QA gate (25 core + extended checks) | **PASS** | 5.36 | ALL SEO QUALITY GATE CHECKS PASSED (25 core + 8 extended). |
-| CSS class coverage (templates vs shipped CSS) | **PASS** | 13.38 | CSS class coverage: PASS (0 missing) |
+| XML sitemap validation | **PASS** | 0.91 | XML SITEMAP VALIDATION PASSED 100%. |
+| SEO QA gate (25 core + extended checks) | **PASS** | 7.58 | ALL SEO QUALITY GATE CHECKS PASSED (25 core + 8 extended). |
+| CSS class coverage (templates vs shipped CSS) | **PASS** | 14.78 | CSS class coverage: PASS (0 missing) |
 | Sitemap segmentation (120k URLs; byte-limit split) | **PASS** | 0 | 3 files, max 50000 URLs, max 5200110 bytes; byte-limit split -> 6 files |
-| Worker unit tests | **PASS** | 0.14 | Worker unit tests: 29/29 passed |
-| R2 publisher tests (SigV4, delta, rollback) | **PASS** | 1.92 | R2 publisher tests: 13/13 passed |
-| Staging publish (local R2-compatible bucket) | **PASS** | 0.75 | {"release_id": "20261229T192424Z", "objects_total": 737, "upload": 737, "delete": 0, "unchanged": 0, "seconds": 0.6} |
-| Worker + R2 integration over real build | **PASS** | 1.02 | Worker + R2 integration tests: 11/11 passed |
+| Worker unit tests | **PASS** | 0.32 | Worker unit tests: 29/29 passed |
+| R2 publisher tests (SigV4, delta, rollback) | **PASS** | 3.19 | R2 publisher tests: 13/13 passed |
+| Staging publish (local R2-compatible bucket) | **PASS** | 0.97 | {"release_id": "20261229T194032Z", "objects_total": 738, "upload": 738, "delete": 0, "unchanged": 0, "seconds": 0.68} |
+| Worker + R2 integration over real build | **PASS** | 1.52 | Worker + R2 integration tests: 11/11 passed |

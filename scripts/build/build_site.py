@@ -46,7 +46,7 @@ SHARED_DEP_FILES = [
 
 # Shared assets referenced with a content-hash query (?v=) so a deploy can never be paired with a stale
 # browser/CDN-cached stylesheet or script (GitHub Pages serves assets with max-age=600 under a fixed name).
-VERSIONED_ASSETS = ["/assets/css/base.css", "/assets/css/zoiris-enhancements.css", "/assets/js/zoiris.js"]
+VERSIONED_ASSETS = ["/assets/css/base.css", "/assets/css/zoiris-enhancements.css", "/assets/js/zoiris.js", "/assets/js/zoiris-satellite.js"]
 SHARED_DEP_FILES += [os.path.join(PUBLIC_DIR, *a.strip("/").split("/")) for a in VERSIONED_ASSETS]
 
 
@@ -416,11 +416,10 @@ def build_llms_files(dist_dir: str, business: dict, services: dict, locations: l
         "## Verified Business Identity",
         f"- Legal Business Name: {business['legalName']}",
         f"- Website: {business['websiteUrl']}",
-        f"- Telephone / SMS: {business['telephoneDisplay']} ({business['telephoneHref']})",
-        f"- WhatsApp: {business['whatsappHref']}",
+        f"- Telephone: {business['telephoneDisplay']} ({business['telephoneHref']})",
         f"- Email: {business['email']}",
         f"- Business Model: {business['businessModel']}",
-        "- Pricing & Scheduling Policy: Personalized room-by-room cleaning estimates with contract-free scheduling (request an estimate via website form, phone, SMS, or WhatsApp).",
+        "- Pricing & Scheduling Policy: Personalized room-by-room cleaning estimates with contract-free scheduling (request an estimate via website form, phone, or email).",
         f"- Verified Google Business Profile Rating: {business['verifiedGoogleReviewsSummary']['ratingValue']} stars across {business['verifiedGoogleReviewsSummary']['reviewCount']} Google reviews",
         "",
         "## Core Cleaning Services",
