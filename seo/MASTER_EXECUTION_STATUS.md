@@ -52,6 +52,7 @@ _Last updated: 2026-12-29. Resume from **"Next exact action"** at the bottom._
 5. 27 empty `id=""` attributes → stripped at build.
 6. Mobile CTA bar broken in production (47 utility classes missing from purged CSS) → utility shim + CSS coverage QA check.
 7. Sitemap byte-limit arithmetic, orchestrator KeyError, GNIS BOM, Census API key → fixed.
+8. Stale cached CSS after deploy (unversioned asset names, max-age=600) → content-hash `?v=` cache-busting on shared CSS/JS. Verified in production (CI run #6): mobile CTA bar 65 px single row.
 
 ## External blockers (owner action required)
 | Blocker | What is needed |
@@ -67,10 +68,10 @@ _Last updated: 2026-12-29. Resume from **"Next exact action"** at the bottom._
 | Field Core Web Vitals | Lighthouse/CrUX not measured in this environment |
 
 ## Deployment status
-- GitHub Pages production: commits `17bb79c`, `8047f4e` deployed and verified; this ledger's commit deploys the CTA/CSS fix.
+- GitHub Pages production: commits `17bb79c`, `8047f4e`, `db8ae55`, `6bd7071` deployed (CI runs #3–#6 all green) and verified in browser.
 - Cloudflare: package ready and tested locally, not deployed (no credentials / DNS authorization).
 
 ## Next exact action
-1. Confirm the CI run for the latest commit succeeds; re-verify the mobile CTA bar at 390×844 in production.
+1. (Done) CI green and mobile CTA verified in production.
 2. When owner supplies any blocker above, run the matching step: `cloudflare-deploy.yml` dispatch, set GA4 ID in `data/business.json`, add review overrides then `python scripts/quality/score_pages.py --write-decisions; python scripts/build/build_site.py --force; python scripts/validation/run_full_qa.py --with-incremental`.
 3. Re-export Search Console in ~28 days and run `python scripts/gsc/gsc_report.py` to measure impact.

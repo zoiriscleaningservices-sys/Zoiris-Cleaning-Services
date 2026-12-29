@@ -63,3 +63,13 @@ Per Phase 6 requirements, we evaluated GitHub Pages against commercial static ed
 ### Not verifiable in this environment
 - GA4 delivery (no Measurement ID configured: `data/business.json → ga4MeasurementId` is empty).
 - Cloudflare R2/Worker production (no credentials, no DNS authorization) — fully tested against a local R2-compatible bucket instead.
+
+### Re-verification after fixes (commits `db8ae55`, `6bd7071`)
+| Check | Result |
+|---|---|
+| CI run #5 (`db8ae55`) | build-and-validate ✅ 47 s, deploy ✅ |
+| CI run #6 (`6bd7071`) | build-and-validate ✅ 48 s, deploy ✅ |
+| First mobile re-check | Still stacked — cause: browser reused cached `zoiris-enhancements.css` (GitHub Pages `max-age=600`, unversioned name). Fix: build now appends content-hash `?v=` to shared CSS/JS. |
+| Mobile CTA bar 390×844, `/` and `/mobile-al/house-cleaning/` | **Fixed**: 375×65 px, 4 buttons in one row (each 81.75×44 px), solid dark background, readable text, no overflow |
+| Stylesheet links | `/assets/css/base.css?v=d553ad4dcd`, `/assets/css/zoiris-enhancements.css?v=6c5fd4a35c` |
+| "Dark box" over quote form | **Not a site defect** — the verification browser masks every cross-origin iframe (LeadConnector, Google Maps, YouTube on w3schools all render as the same navy box). The form URL loaded directly renders correctly (Name, Phone, Email, Turnstile, consent, Submit). A light canvas behind the iframe was added defensively. |
