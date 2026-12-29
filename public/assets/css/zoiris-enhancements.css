@@ -55,6 +55,13 @@ main div.opacity-0 {
   min-height: 680px;
   border: 0 !important;
 }
+/* The LeadConnector form is a light (#FFF) design with a transparent body: force a light canvas so it can never
+   be painted over a dark backdrop (dark-mode UAs / color-scheme mismatch render transparent iframes dark). */
+.z-lc-frame-wrap,
+.z-lc-frame-wrap iframe {
+  color-scheme: light;
+  background-color: #ffffff;
+}
 
 /* ------------------------------------------------------------------
    Utility shim: Tailwind utilities used by Zoiris components that are not

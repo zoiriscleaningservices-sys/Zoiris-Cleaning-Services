@@ -42,6 +42,20 @@ SHARED_DEP_FILES = [
     os.path.abspath(__file__),
 ]
 
+# Shared assets referenced with a content-hash query (?v=) so a deploy can never be paired with a stale
+# browser/CDN-cached stylesheet or script (GitHub Pages serves assets with max-age=600 under a fixed name).
+VERSIONED_ASSETS = ["/assets/css/base.css", "/assets/css/zoiris-enhancements.css", "/assets/js/zoiris.js"]
+SHARED_DEP_FILES += [os.path.join(PUBLIC_DIR, *a.strip("/").split("/")) for a in VERSIONED_ASSETS]
+
+
+def version_asset_refs(html: str) -> str:
+    for a in VERSIONED_ASSETS:
+        p = os.path.join(PUBLIC_DIR, *a.strip("/").split("/"))
+        if os.path.exists(p):
+            v = file_sha256(p)[:10]
+            html = html.replace(f'"{a}"', f'"{a}?v={v}"')
+    return html
+
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
@@ -456,10 +470,10 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             guides.append(json.loads(read_text(os.path.join(CONTENT_DIR, "resources", fn))))
 
     # Load components & templates
-    base_tpl = read_text(os.path.join(SRC_DIR, "templates", "base.html"))
+    base_tpl = version_asset_refs(read_text(os.path.join(SRC_DIR, "templates", "base.html")))
     hub_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_city_hub.html"))
     spoke_tpl = read_text(os.path.join(SRC_DIR, "templates", "generated_service_location.html"))
-    tpl_404 = read_text(os.path.join(SRC_DIR, "templates", "404.html"))
+    tpl_404 = version_asset_refs(read_text(os.path.join(SRC_DIR, "templates", "404.html")))
     tpl_redirect = read_text(os.path.join(SRC_DIR, "templates", "redirect.html"))
 
     header_comp = read_text(os.path.join(SRC_DIR, "components", "header.html"))
