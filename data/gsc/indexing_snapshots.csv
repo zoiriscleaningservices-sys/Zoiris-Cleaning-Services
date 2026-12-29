@@ -1,0 +1,15 @@
+snapshot_date,scope,metric,value,source,notes
+2026-12-24,all_known_pages,indexed,7624,Search Console Page Indexing UI (inspected 2026-12-29),Legacy programmatic footprint still in Google's index
+2026-12-24,all_known_pages,not_indexed,10746,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,not_found_404,7450,Search Console Page Indexing UI (inspected 2026-12-29),Mostly unserved legacy Alabama city URLs (expected to age out)
+2026-12-24,all_known_pages,crawled_not_indexed,2962,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,alternate_canonical,128,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,page_with_redirect,98,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,duplicate_google_chose_different_canonical,61,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,discovered_not_indexed,30,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,all_known_pages,excluded_noindex,17,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-24,submitted_pages,indexed,107,Search Console Page Indexing UI (inspected 2026-12-29),Of 145 URLs in the Dec 22 sitemap
+2026-12-24,submitted_pages,not_indexed,38,Search Console Page Indexing UI (inspected 2026-12-29),
+2026-12-29,sitemap,sitemap-index.xml_discovered,27,Search Console Sitemaps UI,Submitted 2026-12-29; child sitemaps still processing at time of check
+2026-12-29,sitemap,sitemap.xml_discovered,145,Search Console Sitemaps UI,Last read 2026-12-28 (before reconstruction)
+2026-12-29,url_inspection,indexing_requested,5,Search Console URL Inspection,/ ; /mobile-al/house-cleaning/ ; /contact/ ; /services/carpet-cleaning/ ; /grand-bay-al/

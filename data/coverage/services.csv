@@ -1,0 +1,21 @@
+opportunity_service_id,display_name,keyword_phrase,landing_service_slug,offered_status,evidence,property_categories,min_place_population,geo_levels,intents,notes
+house-cleaning,House Cleaning,house cleaning,house-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,houses;apartments;condominiums;rental properties,1000,place;county;community;zcta,transactional;commercial,
+maid-service,Maid Service,maid service,house-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 (maid service),houses;apartments;condominiums,1000,place;county;community,transactional;commercial,Same intent family as house cleaning -> shares landing page (prevents cannibalization)
+recurring-cleaning,Recurring Cleaning,recurring cleaning service,house-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 (recurring housekeeping),houses;apartments;condominiums,2500,place,transactional,Shares house-cleaning landing page
+deep-cleaning,Deep Cleaning,deep cleaning,deep-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,houses;apartments;condominiums;rental properties,1000,place;county;community,transactional;commercial,
+move-out-cleaning,Move-Out Cleaning,move out cleaning,move-out-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,houses;apartments;condominiums;rental properties,1000,place;county;community,transactional,
+move-in-cleaning,Move-In Cleaning,move in cleaning,move-out-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 (move-in/move-out),houses;apartments;condominiums;rental properties,2500,place,transactional,Shares move-out landing page (one page covers move-in + move-out)
+apartment-cleaning,Apartment Cleaning,apartment cleaning,house-cleaning,VERIFIED_OFFERED,Property category served by residential cleaning (owner brief),apartments,10000,place,transactional,Property-category variant -> house-cleaning landing page
+airbnb-cleaning,Airbnb Cleaning,airbnb cleaning,vacation-rental-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 (Airbnb turnovers),vacation rentals,5000,place,transactional,Shares vacation-rental landing page
+vacation-rental-cleaning,Vacation Rental Cleaning,vacation rental cleaning,vacation-rental-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,vacation rentals;condominiums,5000,place,transactional,
+commercial-cleaning,Commercial Cleaning,commercial cleaning,commercial-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,commercial properties;offices,5000,place;county,transactional;commercial,
+office-cleaning,Office Cleaning,office cleaning,commercial-cleaning,VERIFIED_OFFERED,Owner brief 2026-12-29 (office cleaning),offices,5000,place,transactional,Shares commercial landing page
+janitorial-services,Janitorial Services,janitorial services,janitorial-cleaning-services,VERIFIED_OFFERED,Published service page,commercial properties;offices,10000,place,transactional,
+post-construction-cleaning,Post-Construction Cleaning,post construction cleaning,post-construction-cleanup,VERIFIED_OFFERED,Owner brief 2026-12-29 + published service page,houses;commercial properties,10000,place,transactional,
+carpet-cleaning,Carpet Cleaning,carpet cleaning,carpet-cleaning,VERIFIED_OFFERED,Published service page,houses;apartments;offices,5000,place,transactional,
+window-cleaning,Window Cleaning,window cleaning,window-cleaning,VERIFIED_OFFERED,Published service page,houses;commercial properties,5000,place,transactional,
+pressure-washing,Pressure Washing,pressure washing,pressure-washing,VERIFIED_OFFERED,Published service page,houses;commercial properties,5000,place,transactional,
+gutter-cleaning,Gutter Cleaning,gutter cleaning,gutter-cleaning,VERIFIED_OFFERED,Published service page,houses,5000,place,transactional,
+medical-office-cleaning,Medical Office Cleaning,medical office cleaning,medical-dental-facility-cleaning,VERIFIED_OFFERED,Published service page,offices;commercial properties,25000,place,transactional,
+floor-stripping-waxing,Floor Stripping & Waxing,floor stripping and waxing,floor-stripping-waxing,VERIFIED_OFFERED,Published service page,commercial properties,25000,place,transactional,
+luxury-home-cleaning,Luxury Home Cleaning,luxury home cleaning,luxury-estate-cleaning,VERIFIED_OFFERED,Published service page,houses,25000,place,transactional,

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+from collections import defaultdict
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
@@ -9,94 +10,104 @@ DATA_DIR = os.path.join(REPO, "data")
 DOMAIN = "https://www.zoiriscleaningservices.com"
 LEDGER_PATH = os.path.join(DATA_DIR, "sitemap_lastmod_ledger.json")
 
+MAX_URLS_PER_SITEMAP = 50_000            # sitemaps.org / Google limit
+MAX_BYTES_PER_SITEMAP = 50 * 1024 * 1024  # 50 MB uncompressed limit
+STATE_SLUGS = {"AL": "alabama"}
+CATEGORY_FILE = {
+    "pages": "pages",
+    "services": "services",
+    "locations": "locations",
+    "service-locations": "service-locations",
+    "resources": "resources",
+}
+
+_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+_TAIL = "</urlset>\n"
+
+
+def url_entry(loc, lastmod):
+    return f"  <url><loc>{escape(loc)}</loc><lastmod>{lastmod}</lastmod></url>\n"
+
+
+def chunk_entries(entries, max_urls=MAX_URLS_PER_SITEMAP, max_bytes=MAX_BYTES_PER_SITEMAP):
+    """Split (loc, lastmod) entries into sitemap bodies respecting both URL-count and byte limits."""
+    chunks, cur, size = [], [], len(_HEAD) + len(_TAIL)
+    for loc, lm in entries:
+        e = url_entry(loc, lm)
+        eb = len(e.encode("utf-8"))
+        if cur and (len(cur) >= max_urls or size + eb > max_bytes):
+            chunks.append(cur)
+            cur, size = [], len(_HEAD) + len(_TAIL)
+        cur.append((loc, lm, e))
+        size += eb
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def segment_name(state, category, n):
+    if category == "resources":
+        return f"resources-{n:03d}.xml"
+    return f"{STATE_SLUGS.get(state, state.lower())}-{CATEGORY_FILE[category]}-{n:03d}.xml"
+
 
 def generate_all_sitemaps(dist_dir: str, built_pages: list) -> dict:
     """
-    Generate categorized XML sitemaps in dist/sitemaps/*.xml + dist/sitemap-index.xml + dist/sitemap.xml.
-    Only includes intended indexable (robots='index, follow'), self-canonical HTTP-200 pages.
+    Segmented XML sitemaps:
+      /sitemap-index.xml (+ /sitemap.xml alias for the existing Search Console registration)
+      /sitemaps/<state>-<category>-NNN.xml, /sitemaps/resources-NNN.xml
+    Only indexable, self-canonical pages are included. <lastmod> changes only when the page's semantic content hash changes.
     """
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     old_ledger = {}
     if os.path.exists(LEDGER_PATH):
         try:
-            with open(LEDGER_PATH, "r", encoding="utf-8") as f:
-                old_ledger = json.load(f)
+            old_ledger = json.load(open(LEDGER_PATH, encoding="utf-8"))
         except Exception:
             old_ledger = {}
 
     new_ledger = {}
-    buckets = {
-        "sitemap-pages.xml": [],
-        "sitemap-services.xml": [],
-        "sitemap-locations.xml": [],
-        "sitemap-service-locations.xml": [],
-        "sitemap-resources.xml": [],
-    }
-
+    groups = defaultdict(list)
     for pg in sorted(built_pages, key=lambda x: x["url_path"]):
         if not pg.get("indexable"):
             continue
         up = pg["url_path"]
-        full_url = DOMAIN + up
         content_hash = hashlib.sha256(pg["semantic_fingerprint"].encode("utf-8")).hexdigest()[:16]
         prev = old_ledger.get(up)
-        if prev and prev.get("hash") == content_hash:
-            lastmod = prev["lastmod"]
-        else:
-            lastmod = today
+        lastmod = prev["lastmod"] if prev and prev.get("hash") == content_hash else today
         new_ledger[up] = {"hash": content_hash, "lastmod": lastmod}
-
-        cat = pg["sitemap_category"]
-        buckets[f"sitemap-{cat}.xml"].append((full_url, lastmod))
+        groups[(pg.get("state", "AL"), pg["sitemap_category"])].append((DOMAIN + up, lastmod))
 
     with open(LEDGER_PATH, "w", encoding="utf-8") as f:
         json.dump(new_ledger, f, indent=2, sort_keys=True)
 
     sitemaps_dir = os.path.join(dist_dir, "sitemaps")
     os.makedirs(sitemaps_dir, exist_ok=True)
+    files, child_meta = [], []
+    order = ["pages", "services", "locations", "service-locations", "resources"]
+    for (state, cat) in sorted(groups, key=lambda k: (k[0], order.index(k[1]) if k[1] in order else 99)):
+        for i, chunk in enumerate(chunk_entries(groups[(state, cat)]), start=1):
+            name = segment_name(state, cat, i)
+            body = _HEAD + "".join(e for _, _, e in chunk) + _TAIL
+            path = os.path.join(sitemaps_dir, name)
+            if not os.path.exists(path) or open(path, encoding="utf-8").read() != body:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(body)
+            files.append(path)
+            child_meta.append((f"{DOMAIN}/sitemaps/{name}", max(lm for _, lm, _ in chunk), len(chunk)))
 
-    child_meta = []
-    for fname, items in buckets.items():
-        if not items:
-            continue
-        lines = [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ]
-        latest_mod = max(lm for _, lm in items)
-        for loc, lm in items:
-            lines.append(f"  <url><loc>{escape(loc)}</loc><lastmod>{lm}</lastmod></url>")
-        lines.append("</urlset>")
-        with open(os.path.join(sitemaps_dir, fname), "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        child_meta.append((f"{DOMAIN}/sitemaps/{fname}", latest_mod, len(items)))
-
-    index_lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ]
-    for sloc, slm, _ in child_meta:
-        index_lines.append(f"  <sitemap><loc>{escape(sloc)}</loc><lastmod>{slm}</lastmod></sitemap>")
-    index_lines.append("</sitemapindex>")
-    index_xml = "\n".join(index_lines) + "\n"
-
-    # Write both /sitemap-index.xml (primary) and /sitemap.xml (compatibility alias for existing GSC registration)
-    with open(os.path.join(dist_dir, "sitemap-index.xml"), "w", encoding="utf-8") as f:
-        f.write(index_xml)
-    with open(os.path.join(dist_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(index_xml)
-
-    # Write clean robots.txt disallowing private SERP Command Center & referencing sitemap-index.xml
-    robots_txt = (
-        "User-agent: *\n"
-        "Allow: /\n\n"
-        f"Sitemap: {DOMAIN}/sitemap-index.xml\n"
-        f"Sitemap: {DOMAIN}/sitemap.xml\n"
-    )
-    with open(os.path.join(dist_dir, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(robots_txt)
+    index_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    index_xml += "".join(f"  <sitemap><loc>{escape(u)}</loc><lastmod>{lm}</lastmod></sitemap>\n" for u, lm, _ in child_meta)
+    index_xml += "</sitemapindex>\n"
+    robots_txt = "User-agent: *\nAllow: /\n\n" f"Sitemap: {DOMAIN}/sitemap-index.xml\n" f"Sitemap: {DOMAIN}/sitemap.xml\n"
+    for name, content in (("sitemap-index.xml", index_xml), ("sitemap.xml", index_xml), ("robots.txt", robots_txt)):
+        p = os.path.join(dist_dir, name)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(content)
+        files.append(p)
 
     return {
         "total_indexable_urls": sum(c for _, _, c in child_meta),
         "children": [{"url": u, "lastmod": lm, "count": c} for u, lm, c in child_meta],
+        "files": files,
     }

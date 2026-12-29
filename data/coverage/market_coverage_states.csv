@@ -1,0 +1,52 @@
+geo_id,name,status,verified_active_markets,note
+US-AL,Alabama,VERIFIED_ACTIVE (partial: Mobile & Baldwin counties only),21,All other Alabama geographies are UNVERIFIED/INACTIVE research records
+US-AK,Alaska,NOT_SERVED,0,National research market only - no service claims may be published
+US-AZ,Arizona,NOT_SERVED,0,National research market only - no service claims may be published
+US-AR,Arkansas,NOT_SERVED,0,National research market only - no service claims may be published
+US-CA,California,NOT_SERVED,0,National research market only - no service claims may be published
+US-CO,Colorado,NOT_SERVED,0,National research market only - no service claims may be published
+US-CT,Connecticut,NOT_SERVED,0,National research market only - no service claims may be published
+US-DE,Delaware,NOT_SERVED,0,National research market only - no service claims may be published
+US-DC,District of Columbia,NOT_SERVED,0,National research market only - no service claims may be published
+US-FL,Florida,NOT_SERVED,0,National research market only - no service claims may be published
+US-GA,Georgia,NOT_SERVED,0,National research market only - no service claims may be published
+US-HI,Hawaii,NOT_SERVED,0,National research market only - no service claims may be published
+US-ID,Idaho,NOT_SERVED,0,National research market only - no service claims may be published
+US-IL,Illinois,NOT_SERVED,0,National research market only - no service claims may be published
+US-IN,Indiana,NOT_SERVED,0,National research market only - no service claims may be published
+US-IA,Iowa,NOT_SERVED,0,National research market only - no service claims may be published
+US-KS,Kansas,NOT_SERVED,0,National research market only - no service claims may be published
+US-KY,Kentucky,NOT_SERVED,0,National research market only - no service claims may be published
+US-LA,Louisiana,NOT_SERVED,0,National research market only - no service claims may be published
+US-ME,Maine,NOT_SERVED,0,National research market only - no service claims may be published
+US-MD,Maryland,NOT_SERVED,0,National research market only - no service claims may be published
+US-MA,Massachusetts,NOT_SERVED,0,National research market only - no service claims may be published
+US-MI,Michigan,NOT_SERVED,0,National research market only - no service claims may be published
+US-MN,Minnesota,NOT_SERVED,0,National research market only - no service claims may be published
+US-MS,Mississippi,NOT_SERVED,0,National research market only - no service claims may be published
+US-MO,Missouri,NOT_SERVED,0,National research market only - no service claims may be published
+US-MT,Montana,NOT_SERVED,0,National research market only - no service claims may be published
+US-NE,Nebraska,NOT_SERVED,0,National research market only - no service claims may be published
+US-NV,Nevada,NOT_SERVED,0,National research market only - no service claims may be published
+US-NH,New Hampshire,NOT_SERVED,0,National research market only - no service claims may be published
+US-NJ,New Jersey,NOT_SERVED,0,National research market only - no service claims may be published
+US-NM,New Mexico,NOT_SERVED,0,National research market only - no service claims may be published
+US-NY,New York,NOT_SERVED,0,National research market only - no service claims may be published
+US-NC,North Carolina,NOT_SERVED,0,National research market only - no service claims may be published
+US-ND,North Dakota,NOT_SERVED,0,National research market only - no service claims may be published
+US-OH,Ohio,NOT_SERVED,0,National research market only - no service claims may be published
+US-OK,Oklahoma,NOT_SERVED,0,National research market only - no service claims may be published
+US-OR,Oregon,NOT_SERVED,0,National research market only - no service claims may be published
+US-PA,Pennsylvania,NOT_SERVED,0,National research market only - no service claims may be published
+US-RI,Rhode Island,NOT_SERVED,0,National research market only - no service claims may be published
+US-SC,South Carolina,NOT_SERVED,0,National research market only - no service claims may be published
+US-SD,South Dakota,NOT_SERVED,0,National research market only - no service claims may be published
+US-TN,Tennessee,NOT_SERVED,0,National research market only - no service claims may be published
+US-TX,Texas,NOT_SERVED,0,National research market only - no service claims may be published
+US-UT,Utah,NOT_SERVED,0,National research market only - no service claims may be published
+US-VT,Vermont,NOT_SERVED,0,National research market only - no service claims may be published
+US-VA,Virginia,NOT_SERVED,0,National research market only - no service claims may be published
+US-WA,Washington,NOT_SERVED,0,National research market only - no service claims may be published
+US-WV,West Virginia,NOT_SERVED,0,National research market only - no service claims may be published
+US-WI,Wisconsin,NOT_SERVED,0,National research market only - no service claims may be published
+US-WY,Wyoming,NOT_SERVED,0,National research market only - no service claims may be published

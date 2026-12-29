@@ -19,7 +19,7 @@ jobs:
   build-and-validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout clean source repository
+      - name: Checkout source repository
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
@@ -27,16 +27,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate complete static website & sitemaps into /dist
-        run: python scripts/build/build_site.py
+      - name: Set up Node 20 (Worker tests)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-      - name: Run automated XML sitemap validator
-        run: python scripts/validation/validate_sitemaps.py
+      - name: Build verified coverage database
+        run: python scripts/coverage/build_coverage.py
 
-      - name: Run 25-point SEO & content quality gate (fails build on regression)
-        run: python scripts/validation/seo_qa_gate.py
+      - name: Build opportunity graph (private, not deployed publicly)
+        run: python scripts/opportunities/build_opportunity_graph.py
 
-      - name: Upload static deployment artifact
+      - name: Roll SERP observations into snapshots
+        run: python scripts/serp/serp_engine.py snapshot
+
+      - name: Generate static site (public dist) + private dashboard (dist-private)
+        run: python scripts/build/build_site.py --force
+
+      - name: Full QA (sitemaps, 33-check SEO gate, Worker auth/routing, R2 staging + rollback, incremental deps)
+        run: python scripts/validation/run_full_qa.py --with-incremental
+
+      - name: Upload PUBLIC static artifact only (dist-private is never uploaded to Pages)
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
@@ -48,6 +59,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-and-validate
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages (current production host until owner authorizes Cloudflare migration)
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+name = "zoiris-site-router"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Production route (activate ONLY after owner authorizes moving DNS for zoiriscleaningservices.com to Cloudflare):
+# routes = [
+#   { pattern = "www.zoiriscleaningservices.com/*", zone_name = "zoiriscleaningservices.com" },
+#   { pattern = "zoiriscleaningservices.com/*", zone_name = "zoiriscleaningservices.com" }
+# ]
+
+[vars]
+CANONICAL_HOST = "www.zoiriscleaningservices.com"
+# Cloudflare Access (Zero Trust) — fill in after creating the Access application for /serp-command-center/* and /private-data/*
+# ACCESS_TEAM_DOMAIN = "https://<your-team>.cloudflareaccess.com"
+# ACCESS_AUD = "<Application Audience (AUD) tag>"
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "zoiris-site-production"
+preview_bucket_name = "zoiris-site-staging"
+
+[env.staging]
+name = "zoiris-site-router-staging"
+[env.staging.vars]
+CANONICAL_HOST = "zoiris-site-router-staging.workers.dev"
+ALLOW_NONCANONICAL_HOST = "1"
+[[env.staging.r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "zoiris-site-staging"

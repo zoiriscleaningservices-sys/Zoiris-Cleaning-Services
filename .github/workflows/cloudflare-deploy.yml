@@ -1,0 +1,63 @@
+name: Cloudflare R2 + Worker Deployment (manual, owner-authorized)
+
+# Disabled until the owner provides Cloudflare credentials as repository secrets:
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+# and repository variables: R2_BUCKET_STAGING, R2_BUCKET_PRODUCTION, ACCESS_TEAM_DOMAIN, ACCESS_AUD.
+# DNS for zoiriscleaningservices.com must NOT be moved without explicit owner authorization.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "staging or production"
+        required: true
+        default: "staging"
+      rollback_release:
+        description: "Optional release id to roll back to (skips build)"
+        required: false
+
+jobs:
+  deploy-cloudflare:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build + full QA (blocks deployment on any failure)
+        if: ${{ github.event.inputs.rollback_release == '' }}
+        run: |
+          python scripts/coverage/build_coverage.py
+          python scripts/opportunities/build_opportunity_graph.py
+          python scripts/serp/serp_engine.py snapshot
+          python scripts/build/build_site.py --force
+          python scripts/validation/run_full_qa.py --with-incremental
+      - name: Publish changed objects to R2 (delta upload with backups)
+        if: ${{ github.event.inputs.rollback_release == '' }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ github.event.inputs.environment == 'production' && vars.R2_BUCKET_PRODUCTION || vars.R2_BUCKET_STAGING }}
+        run: python scripts/deploy/r2_publish.py --target r2
+      - name: Roll back a release
+        if: ${{ github.event.inputs.rollback_release != '' }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ github.event.inputs.environment == 'production' && vars.R2_BUCKET_PRODUCTION || vars.R2_BUCKET_STAGING }}
+        run: python scripts/deploy/r2_publish.py --target r2 --rollback "${{ github.event.inputs.rollback_release }}"
+      - name: Deploy Worker
+        if: ${{ github.event.inputs.rollback_release == '' }}
+        working-directory: workers/site-router
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 deploy ${{ github.event.inputs.environment == 'staging' && '--env staging' || '' }} \
+            --var ACCESS_TEAM_DOMAIN:${{ vars.ACCESS_TEAM_DOMAIN }} --var ACCESS_AUD:${{ vars.ACCESS_AUD }}

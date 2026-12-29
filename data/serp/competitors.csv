@@ -1,0 +1,12 @@
+competitor,domain,markets,type,gbp_rating,gbp_reviews,observed_word_count,json_ld_on_landing,landing_url,first_observed,source
+Mandy's Cleaning Service LLC,mandysclean.com,Mobile;Saraland;Theodore;Semmes,local_independent,4.9,174,215,none,https://www.mandysclean.com/,2026-12-29,manual_browser_google_us + DOM inspection
+Simply Spotless Cleaning Service,simplyspotlessmobile.com,Mobile,local_independent,5.0,45,,,https://simplyspotlessmobile.com/,2026-12-29,manual_browser_google_us
+The Maids of Mobile,maids.com,Mobile;Fairhope,national_franchise,,,1218,LocalBusiness;ProfessionalService;AggregateRating,https://www.maids.com/7/,2026-12-29,manual_browser_google_us + DOM inspection
+Merry Maids of Mobile,merrymaids.com,Mobile;Daphne;Spanish Fort;Fairhope;Grand Bay,national_franchise,4.8,202,515,LocalBusiness;FAQPage,https://merrymaids.com/home-cleaners-mobile-al,2026-12-29,manual_browser_google_us + DOM inspection
+Two Maids (Daphne),twomaidscleaning.com,Daphne;Fairhope;Spanish Fort;Foley;Gulf Shores,national_franchise,,,352,none,https://twomaidscleaning.com/daphne/,2026-12-29,manual_browser_google_us + DOM inspection
+Hope Cleaning Co.,hopecleaning.co,Fairhope;Daphne;Spanish Fort;Foley,local_independent,4.9,251,134,WebPage;Organization,https://hopecleaning.co/,2026-12-29,manual_browser_google_us + DOM inspection
+Sweet Home Cleaning Service,sweethomecleaningservice.com,Fairhope;Daphne;Spanish Fort;Gulf Shores,local_independent,4.9,340,,,https://sweethomecleaningservice.com/,2026-12-29,manual_browser_google_us
+Two Mamas Professional Cleaning Services,twomamascleaning.com,Spanish Fort;Daphne;Fairhope,local_independent,5.0,146,,,https://twomamascleaning.com/,2026-12-29,manual_browser_google_us
+The Cleaning Mermaids,thecleaningmermaids.com,Orange Beach;Gulf Shores,str_specialist,4.9,30,1153,HouseCleaning;OfferCatalog;Service,https://thecleaningmermaids.com/,2026-12-29,manual_browser_google_us + DOM inspection
+Premier Cleaning & Janitorial LLC,,Mobile,commercial_local,5.0,43,,,,2026-12-29,manual_browser_google_us
+Jani-King,janiking.com,Mobile,commercial_franchise,,,,,https://www.janiking.com/commercial-cleaning/mobile/,2026-12-29,manual_browser_google_us

@@ -1,9 +1,11 @@
+import hashlib
 import html
 import json
 import os
 import re
 import shutil
 import sys
+import time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATA_DIR = os.path.join(REPO, "data")
@@ -25,8 +27,172 @@ def read_text(path: str) -> str:
         return f.read()
 
 
+BUILD_CACHE = os.path.join(REPO, ".build-cache")
+MANIFEST_PATH = os.path.join(BUILD_CACHE, "build_manifest.json")
+SHARED_DEP_FILES = [
+    os.path.join(SRC_DIR, "templates", "base.html"),
+    os.path.join(SRC_DIR, "templates", "generated_city_hub.html"),
+    os.path.join(SRC_DIR, "templates", "generated_service_location.html"),
+    os.path.join(SRC_DIR, "components", "header.html"),
+    os.path.join(SRC_DIR, "components", "footer.html"),
+    os.path.join(SRC_DIR, "components", "quote_section.html"),
+    os.path.join(SRC_DIR, "components", "mobile_cta_bar.html"),
+    os.path.join(SRC_DIR, "components", "service_standards_block.html"),
+    os.path.join(DATA_DIR, "business.json"),
+    os.path.abspath(__file__),
+]
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+class IncrementalWriter:
+    """Content-hash incremental output writer with dependency fingerprints and stale-file cleanup.
+
+    * Pages whose input fingerprint (page data + shared template/component/business deps) is unchanged and whose
+      output file still matches the recorded hash are NOT re-rendered.
+    * Files are only written when their bytes change (preserves mtimes; minimizes uploads).
+    * Files left in dist that the current build did not produce are deleted (no stale routes).
+    """
+
+    def __init__(self, dist_dir: str, force: bool = False):
+        self.dist = dist_dir
+        os.makedirs(dist_dir, exist_ok=True)
+        self.old = {}
+        if os.path.exists(MANIFEST_PATH) and not force:
+            try:
+                self.old = json.load(open(MANIFEST_PATH, encoding="utf-8")).get("files", {})
+            except Exception:
+                self.old = {}
+        self.new = {}
+        self.stats = {"rendered": 0, "skipped_unchanged_inputs": 0, "written": 0, "unchanged_output": 0, "deleted_stale": 0}
+        self.deps_hash = sha256_bytes(b"".join(open(p, "rb").read() for p in SHARED_DEP_FILES if os.path.exists(p)))
+
+    def rel(self, path: str) -> str:
+        return os.path.relpath(path, self.dist).replace(os.sep, "/")
+
+    def page_fingerprint(self, payload: dict) -> str:
+        return sha256_bytes((self.deps_hash + json.dumps(payload, sort_keys=True, default=str)).encode("utf-8"))
+
+    def can_skip(self, path: str, fingerprint: str) -> bool:
+        rec = self.old.get(self.rel(path))
+        # Cheap check (fingerprint + existence + size). Full content verification happens in QA (manifest hash audit).
+        if rec and rec.get("fingerprint") == fingerprint and os.path.exists(path) and os.path.getsize(path) == rec.get("size"):
+            self.new[self.rel(path)] = rec
+            self.stats["skipped_unchanged_inputs"] += 1
+            return True
+        return False
+
+    def write(self, path: str, data, fingerprint: str = "", meta: dict = None):
+        b = data.encode("utf-8") if isinstance(data, str) else data
+        digest = sha256_bytes(b)
+        prev = self.old.get(self.rel(path))
+        if os.path.exists(path) and os.path.getsize(path) == len(b) and ((prev and prev.get("sha256") == digest) or file_sha256(path) == digest):
+            self.stats["unchanged_output"] += 1
+        else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "wb") as f:
+                f.write(b)
+            self.stats["written"] += 1
+        rec = {"sha256": digest, "size": len(b)}
+        if fingerprint:
+            rec["fingerprint"] = fingerprint
+        if meta:
+            rec.update(meta)
+        self.new[self.rel(path)] = rec
+
+    def claim(self, path: str, meta: dict = None):
+        """Register a file written by another generator (sitemaps, robots.txt ...)."""
+        with open(path, "rb") as f:
+            b = f.read()
+        rec = {"sha256": sha256_bytes(b), "size": len(b)}
+        if meta:
+            rec.update(meta)
+        self.new[self.rel(path)] = rec
+
+    def sync_tree(self, src_root: str):
+        for root, _, files in os.walk(src_root):
+            for fn in files:
+                sp = os.path.join(root, fn)
+                dp = os.path.join(self.dist, os.path.relpath(sp, src_root))
+                st = os.stat(sp)
+                prev = self.old.get(self.rel(dp))
+                if prev and prev.get("src_mtime") == st.st_mtime_ns and prev.get("size") == st.st_size and os.path.exists(dp) and os.path.getsize(dp) == st.st_size:
+                    self.new[self.rel(dp)] = prev
+                    self.stats["unchanged_output"] += 1
+                    continue
+                self.write(dp, open(sp, "rb").read(), meta={"kind": "asset", "src_mtime": st.st_mtime_ns})
+
+    def finish(self, stats_extra: dict = None) -> dict:
+        for root, _, files in os.walk(self.dist):
+            for fn in files:
+                p = os.path.join(root, fn)
+                if self.rel(p) not in self.new:
+                    os.remove(p)
+                    self.stats["deleted_stale"] += 1
+        for root, dirs, files in os.walk(self.dist, topdown=False):
+            if root != self.dist and not os.listdir(root):
+                os.rmdir(root)
+        os.makedirs(BUILD_CACHE, exist_ok=True)
+        with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+            json.dump({"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "deps_hash": self.deps_hash, "files": self.new}, f, indent=0, sort_keys=True)
+        out = dict(self.stats)
+        if stats_extra:
+            out.update(stats_extra)
+        with open(os.path.join(BUILD_CACHE, "last_build_stats.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=2)
+        return out
+
+
+def load_coverage_status():
+    """Coverage-driven publication: {site_slug or county slug: status}."""
+    path = os.path.join(DATA_DIR, "coverage", "market_coverage_al.csv")
+    status = {}
+    if os.path.exists(path):
+        import csv as _csv
+        with open(path, encoding="utf-8") as f:
+            for r in _csv.DictReader(f):
+                if r["published_site_slug"]:
+                    status[r["published_site_slug"]] = r["status"]
+                if r["geo_type"] == "county":
+                    status["county:" + r["slug"]] = r["status"]
+    return status
+
+
 def esc(s: str) -> str:
     return html.escape(str(s or ""), quote=True)
+
+
+_SVG_BLOCK = re.compile(r"<svg\b.*?</svg>", re.S)
+_ID_ATTR = re.compile(r'\sid="([^"]+)"')
+
+
+def dedupe_svg_ids(doc: str) -> str:
+    """Reused inline SVG dividers repeat gradient ids (invalid HTML). Rename repeats per <svg> block, updating url(#id)/href refs."""
+    seen = set(_ID_ATTR.findall(_SVG_BLOCK.sub("", doc)))  # ids outside SVGs are authoritative
+    counter = {}
+
+    def fix(m):
+        block = m.group(0)
+        for i in _ID_ATTR.findall(block):
+            if i in seen:
+                counter[i] = counter.get(i, 1) + 1
+                new = f"{i}-{counter[i]}"
+                block = block.replace(f'id="{i}"', f'id="{new}"').replace(f"url(#{i})", f"url(#{new})").replace(f'href="#{i}"', f'href="#{new}"')
+            else:
+                seen.add(i)
+        return block
+
+    return _SVG_BLOCK.sub(fix, doc)
 
 
 def url_path_to_dist_file(dist_dir: str, url_path: str) -> str:
@@ -259,10 +425,15 @@ def build_llms_files(dist_dir: str, business: dict, services: dict, locations: l
         f.write(txt)
 
 
-def build_site(dist_dir: str = DIST_DIR) -> dict:
-    if os.path.exists(dist_dir):
-        shutil.rmtree(dist_dir)
-    shutil.copytree(PUBLIC_DIR, dist_dir)
+def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
+    t_start = time.perf_counter()
+    writer = IncrementalWriter(dist_dir, force=force)
+    writer.sync_tree(PUBLIC_DIR)
+    coverage_status = load_coverage_status()
+    unpublished = []
+    gated_noindex = []
+    qd_path = os.path.join(DATA_DIR, "quality", "publication_decisions.json")
+    quality_decisions = json.load(open(qd_path, encoding="utf-8"))["pages"] if os.path.exists(qd_path) else {}
 
     business = json.loads(read_text(os.path.join(DATA_DIR, "business.json")))
     pages_db = json.loads(read_text(os.path.join(DATA_DIR, "pages.json")))
@@ -312,6 +483,35 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
                    og_img: str = "/images/precision-cleaning-detail.jpg", og_alt: str = "Zoiris Cleaning Services in Mobile and Baldwin County, Alabama",
                    hero_desk: str = "", hero_mob: str = "", geo_place: str = "Mobile, Alabama", geo_lat: float = 30.6954, geo_lng: float = -88.0399,
                    breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = ""):
+        out_f = url_path_to_dist_file(dist_dir, url_path)
+        # Publication gate: pages that have not passed the quality rubric (or owner review) stay live for users but are not indexable.
+        gate = quality_decisions.get(url_path)
+        if gate and not gate["indexable"] and "noindex" not in robots.lower():
+            robots = "noindex, follow"
+            gated_noindex.append(url_path)
+        indexable = ("noindex" not in robots.lower())
+        page_meta = {"kind": page_type, "url": url_path, "indexable": indexable, "sitemap_category": sitemap_cat, "state": "AL"}
+        # Fingerprint only the inputs this page actually renders (city/service objects reduced to the fields used).
+        fp = writer.page_fingerprint({
+            "url": url_path, "title": title, "desc": desc, "robots": robots, "main": main_html, "type": page_type,
+            "og": [og_img, og_alt], "hero": [hero_desk, hero_mob], "geo": [geo_place, geo_lat, geo_lng],
+            "bc": breadcrumbs, "faqs": faqs, "quote": include_quote, "standards": standards_html, "ga4": ga4_script,
+            "svc": {k: service_obj.get(k) for k in ("slug", "name", "kicker")} if service_obj else None,
+            "city": {k: city_obj.get(k) for k in ("slug", "name", "county", "geo", "verifiedOperationalCoverage")} if city_obj else None,
+        })
+        built_pages.append({
+            "url_path": url_path,
+            "dist_file": out_f,
+            "indexable": indexable,
+            "sitemap_category": sitemap_cat,
+            "state": "AL",
+            "kind": page_type,
+            "fingerprint": fp,
+            "semantic_fingerprint": f"{title}|{desc}|{sha256_bytes(main_html.encode('utf-8'))[:16]}|{sha256_bytes(standards_html.encode('utf-8'))[:16]}",
+        })
+        if writer.can_skip(out_f, fp):
+            return
+        writer.stats["rendered"] += 1
         is_home = (url_path == "/")
         lang_toggle = (
             '<div role="group" aria-label="Language switcher" class="hidden items-center rounded-full border border-white/18 bg-white/[0.06] p-0.5 text-[11px] font-semibold text-white/85 lg:inline-flex">'
@@ -358,23 +558,15 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
         )
 
-        out_f = url_path_to_dist_file(dist_dir, url_path)
-        os.makedirs(os.path.dirname(out_f), exist_ok=True)
-        with open(out_f, "w", encoding="utf-8") as f:
-            f.write(doc)
-
-        indexable = ("noindex" not in robots.lower())
-        built_pages.append({
-            "url_path": url_path,
-            "dist_file": out_f,
-            "indexable": indexable,
-            "sitemap_category": sitemap_cat,
-            "semantic_fingerprint": f"{title}|{desc}|{len(main_html)}|{len(standards_html)}",
-        })
+        writer.write(out_f, dedupe_svg_ids(doc), fingerprint=fp, meta=page_meta)
 
     # 1. Build Core & County Pages (from /data/pages.json)
     for url_p, rec in sorted(pages_db.items()):
         if url_p.startswith("/counties/") and url_p != "/counties/":
+            cslug = url_p.strip("/").split("/")[-1]
+            if coverage_status.get("county:" + cslug) != "VERIFIED_ACTIVE":
+                unpublished.append((url_p, coverage_status.get("county:" + cslug, "UNKNOWN")))
+                continue
             scat = "locations"
             ptype = "county_hub"
         elif url_p == "/guides/":
@@ -426,6 +618,11 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
 
     # 3. Build 20 Location Hubs & All City × Service Spokes (from /data/locations/*.json)
     for loc in sorted(locations, key=lambda x: x["slug"]):
+        if coverage_status.get(loc["slug"]) != "VERIFIED_ACTIVE":
+            # Coverage-driven publication: no pages for UNVERIFIED / NOT_SERVED / INACTIVE geographies.
+            unpublished.append((loc["urlPath"], coverage_status.get(loc["slug"], "NO_COVERAGE_ROW")))
+            unpublished.extend((sp["urlPath"], "parent_unverified") for sp in loc["spokes"])
+            continue
         c_place = f"{loc['name']}, Alabama"
         if loc.get("isGeneratedHub"):
             # Render from generated_city_hub.html template (e.g. Grand Bay, AL)
@@ -603,24 +800,21 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
     # 5. Build Clean 404.html (NO canonical tag, single title, strict noindex, nofollow!)
     hdr_plain = header_comp.replace("{{LANG_TOGGLE_HTML}}", "")
     html_404 = tpl_404.replace("{{HEADER_HTML}}", hdr_plain).replace("{{FOOTER_HTML}}", footer_comp)
-    with open(os.path.join(dist_dir, "404.html"), "w", encoding="utf-8") as f:
-        f.write(html_404)
+    writer.write(os.path.join(dist_dir, "404.html"), html_404, meta={"kind": "404"})
 
-    # 6. Build Curated 1-Hop Equity Recovery Redirects (Static Fallbacks + Edge _redirects)
+    # 6. Build Curated 1-Hop Equity Recovery Redirects (Static Fallbacks + Edge _redirects + Worker map)
     live_url_set = {p["url_path"] for p in built_pages}
     edge_redirect_lines = [
         "# Zoiris Cleaning Services LLC - Verified 1-Hop HTTP 301 Redirects (Cloudflare Pages / Netlify Ready)",
     ]
+    worker_redirects = {}
     written_redirects = 0
     for r in redirects:
         src = r["source"].strip()
         dst = r["destination"].strip()
-        if src in live_url_set or dst not in live_url_set:
+        if src in live_url_set or dst not in live_url_set or src in worker_redirects:
             continue
         out_f = url_path_to_dist_file(dist_dir, src)
-        if os.path.exists(out_f):
-            continue
-        os.makedirs(os.path.dirname(out_f), exist_ok=True)
         dst_abs = domain + dst
         rdoc = (
             tpl_redirect
@@ -628,15 +822,17 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
             .replace("{{DEST_ABS_URL}}", esc(dst_abs))
             .replace("{{DEST_URL_JSON}}", json.dumps(dst))
         )
-        with open(out_f, "w", encoding="utf-8") as f:
-            f.write(rdoc)
+        writer.write(out_f, rdoc, meta={"kind": "redirect", "url": src, "destination": dst})
+        worker_redirects[src] = dst
         edge_redirect_lines.append(f"{src} {dst} 301")
         if src.endswith("/") and len(src) > 1:
             edge_redirect_lines.append(f"{src.rstrip('/')} {dst} 301")
         written_redirects += 1
 
-    with open(os.path.join(dist_dir, "_redirects"), "w", encoding="utf-8") as f:
-        f.write("\n".join(edge_redirect_lines) + "\n")
+    writer.write(os.path.join(dist_dir, "_redirects"), "\n".join(edge_redirect_lines) + "\n", meta={"kind": "edge_config"})
+    os.makedirs(BUILD_CACHE, exist_ok=True)
+    with open(os.path.join(BUILD_CACHE, "worker_redirects.json"), "w", encoding="utf-8") as f:
+        json.dump(worker_redirects, f, indent=0, sort_keys=True)
 
     # 7. Write Edge Security, Cache & X-Robots-Tag _headers file
     headers_txt = (
@@ -644,27 +840,31 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
         "  Cache-Control: public, max-age=31536000, immutable\n"
         "/images/*\n"
         "  Cache-Control: public, max-age=31536000, immutable\n"
-        "/serp-command-center/*\n"
-        "  X-Robots-Tag: noindex, nofollow, noarchive\n"
-        "/huntsville-al/*\n"
-        "  X-Robots-Tag: noindex, follow\n"
-        "/counties/madison-county-al/*\n"
-        "  X-Robots-Tag: noindex, follow\n"
+        "/404.html\n"
+        "  X-Robots-Tag: noindex\n"
     )
-    with open(os.path.join(dist_dir, "_headers"), "w", encoding="utf-8") as f:
-        f.write(headers_txt)
+    writer.write(os.path.join(dist_dir, "_headers"), headers_txt, meta={"kind": "edge_config"})
 
     # 8. Build Categorized XML Sitemaps + Clean robots.txt + llms.txt + Private SERP Command Center
     sitemap_summary = generate_all_sitemaps(dist_dir, built_pages)
-    build_llms_files(dist_dir, business, services, locations)
+    for sp in sitemap_summary["files"]:
+        writer.claim(sp, meta={"kind": "sitemap"})
+    published_locations = [l for l in locations if coverage_status.get(l["slug"]) == "VERIFIED_ACTIVE"]
+    build_llms_files(dist_dir, business, services, published_locations)
+    for fn in ("llms.txt", "llms-full.txt"):
+        writer.claim(os.path.join(dist_dir, fn), meta={"kind": "root_file"})
     dashboard_path = generate_serp_command_center(PRIVATE_DIST_DIR)
 
+    stats = writer.finish({"seconds": round(time.perf_counter() - t_start, 3), "pages": len(built_pages)})
     summary = {
         "total_content_pages_built": len(built_pages),
         "indexable_canonical_pages": sitemap_summary["total_indexable_urls"],
         "noindex_content_pages": sum(1 for p in built_pages if not p["indexable"]),
         "curated_1hop_redirects": written_redirects,
+        "unpublished_by_coverage_gate": unpublished,
+        "noindex_by_quality_gate": len(gated_noindex),
         "sitemaps": sitemap_summary["children"],
+        "incremental_stats": stats,
         "serp_command_center": dashboard_path,
     }
     print(json.dumps(summary, indent=2))
@@ -672,4 +872,4 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
 
 
 if __name__ == "__main__":
-    build_site()
+    build_site(force="--force" in sys.argv)

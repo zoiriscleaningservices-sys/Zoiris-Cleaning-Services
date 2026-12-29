@@ -1,314 +1,197 @@
+"""
+Private SEO Command Center generator (output: dist-private/, NEVER the public dist).
+
+  dist-private/serp-command-center/index.html          app shell (vanilla JS, no data embedded)
+  dist-private/private-data/summary.json               GSC report, indexing snapshot, coverage + quality summaries, alerts
+  dist-private/private-data/opportunities/states.json  per-state counts (nationwide research overview)
+  dist-private/private-data/opportunities/<ST>/page-NNNN.json   paginated opportunity shards (1,000 rows each)
+  dist-private/private-data/quality.json, serp.json, competitors.json, coverage.json
+
+Both prefixes are served only by the Cloudflare Worker after Cloudflare Access JWT verification.
+The browser never receives the national dataset at once: it loads one state's shards on demand.
+"""
 import csv
-import html
 import json
 import os
+import sqlite3
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DATA_DIR = os.path.join(REPO, "data")
-AUDIT_DIR = os.path.join(REPO, "seo", "audit")
+CACHE = os.path.join(REPO, ".cache")
+PAGE_SIZE = 1000
+SLIM = ["opportunity_id", "geo_name", "geo_type", "county_geo_id", "service_id", "intent", "primary_keyword", "potential_url",
+        "existing_landing_page", "coverage_status", "service_eligibility", "publication_status", "priority_score", "gsc_impressions", "gsc_position"]
 
 
-def esc(v) -> str:
-    return html.escape(str(v if v is not None else "—"))
+def _load_json(path, default):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return default
 
 
-def generate_serp_command_center(dist_dir: str) -> str:
-    """
-    Build the Private Static SERP Command Center at /dist/serp-command-center/index.html.
-    Strictly marked noindex, nofollow, excluded from sitemaps, and disallowed in robots.txt.
-    """
-    with open(os.path.join(DATA_DIR, "serp", "snapshots.json"), "r", encoding="utf-8") as f:
-        snap = json.load(f)
+def _read_csv(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
-    comp_rows = []
-    comp_csv = os.path.join(AUDIT_DIR, "COMPETITOR_ANALYSIS.csv")
-    if os.path.exists(comp_csv):
-        with open(comp_csv, "r", encoding="utf-8") as f:
-            comp_rows = list(csv.DictReader(f))
 
-    kw_rows = []
-    kw_csv = os.path.join(AUDIT_DIR, "KEYWORD_MAP.csv")
-    if os.path.exists(kw_csv):
-        with open(kw_csv, "r", encoding="utf-8") as f:
-            kw_rows = list(csv.DictReader(f))
+def _write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    data = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
+    if os.path.exists(path) and open(path, encoding="utf-8").read() == data:
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(data)
+    return True
 
-    obs_tr = []
-    for o in snap["serpObservations"]:
-        pos = f"#{o['zoirisPosition']}" if o["zoirisPosition"] is not None else "Outside Top 20 / Pack"
-        badge_cls = "bg-emerald-500/20 text-emerald-300 border-emerald-400/30" if (o["zoirisPosition"] and o["zoirisPosition"] <= 10) else ("bg-amber-500/20 text-amber-200 border-amber-400/30" if o["zoirisPosition"] else "bg-slate-800 text-slate-300 border-slate-700")
-        obs_tr.append(
-            f"<tr data-loc='{esc(o['location'])}' data-surface='{esc(o['surface'])}' class='border-b border-white/10 hover:bg-white/[0.03]'>"
-            f"<td class='p-3 font-semibold text-white'>{esc(o['keyword'])}</td>"
-            f"<td class='p-3 font-mono text-xs text-[#BAE6FD]'>{esc(o['location'])}</td>"
-            f"<td class='p-3 text-xs text-slate-300'>{esc(o['device'])}</td>"
-            f"<td class='p-3 text-xs'>{esc(o['surface'])}</td>"
-            f"<td class='p-3'><span class='inline-block rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold {badge_cls}'>{esc(pos)}</span></td>"
-            f"<td class='p-3 font-mono text-xs text-slate-300'>{esc(o['zoirisLandingPage'])}</td>"
-            f"<td class='p-3 text-xs text-slate-300'>{esc(o['topCompetitor'])}</td>"
-            f"<td class='p-3 font-mono text-[11px] text-slate-400'>{esc(o['observedAt'])}<br/>{esc(o['dataSource'])}</td>"
-            f"</tr>"
-        )
 
-    comp_tr = []
-    for c in comp_rows:
-        comp_tr.append(
-            f"<tr class='border-b border-white/10 hover:bg-white/[0.03]'>"
-            f"<td class='p-3 font-semibold text-white'>{esc(c['competitor_name'])}<br/><span class='font-mono text-[11px] text-[#38BDF8]'>{esc(c['domain'])}</span></td>"
-            f"<td class='p-3 text-xs text-slate-300'>{esc(c['primary_markets'])}</td>"
-            f"<td class='p-3 font-mono text-xs text-amber-300'>{esc(c['gbp_rating'])}★ ({esc(c['gbp_reviews'])})</td>"
-            f"<td class='p-3 text-xs text-emerald-200'>{esc(c['local_pack_positions_observed'])}</td>"
-            f"<td class='p-3 text-xs text-slate-200'>{esc(c['organic_positions_observed'])}</td>"
-            f"<td class='p-3 font-mono text-xs text-slate-300'>{esc(c['visible_word_count'])}w · {esc(c['sitemap_url_count'])}</td>"
-            f"<td class='p-3 text-xs text-slate-300'>{esc(c['weaknesses_and_gaps'])}</td>"
-            f"</tr>"
-        )
+def generate_serp_command_center(private_dir: str) -> str:
+    pdata = os.path.join(private_dir, "private-data")
+    produced = set()
 
-    ctr_cards = "".join(
-        f"<div class='rounded-2xl border border-amber-400/25 bg-amber-500/[0.07] p-4'>"
-        f"<p class='font-mono text-[11px] uppercase text-amber-300'>High-Imp / Low-CTR · Pos {esc(x['position'])}</p>"
-        f"<p class='mt-1 font-display text-base font-semibold text-white'>{esc(x['query'])}</p>"
-        f"<p class='mt-1 font-mono text-xs text-slate-300'>{esc(x['impressions28d'])} imp · {esc(x['clicks28d'])} clicks · Target: {esc(x['targetUrl'])}</p>"
-        f"<p class='mt-2 text-xs text-slate-200'><strong>Action:</strong> {esc(x['actionTaken'])}</p></div>"
-        for x in snap["alerts"]["highImpLowCtr"]
-    )
+    def w(rel, obj):
+        p = os.path.join(pdata, *rel.split("/"))
+        _write(p, obj)
+        produced.add(os.path.abspath(p))
 
-    recov_tr = "".join(
-        f"<tr class='border-b border-white/10'>"
-        f"<td class='p-2.5 font-mono text-xs text-rose-300'>{esc(r['legacyUrl'])}</td>"
-        f"<td class='p-2.5 font-mono text-xs text-white'>{esc(r['clicks'])} clicks / {esc(r['impressions'])} imp</td>"
-        f"<td class='p-2.5 text-xs text-slate-400'>{esc(r['prevStatus'])}</td>"
-        f"<td class='p-2.5 font-mono text-xs text-emerald-300'>{esc(r['newStatus'])}</td></tr>"
-        for r in snap["alerts"]["lostEquityRecovered"]
-    )
+    # --- Opportunity shards from SQLite (if the graph has been built) ---
+    states_summary = []
+    county_names = {r["geo_id"]: r["name"] for r in _read_csv(os.path.join(REPO, "data", "geo", "counties.csv"))}
+    dbp = os.path.join(CACHE, "opportunities", "opportunities.sqlite")
+    if os.path.exists(dbp):
+        con = sqlite3.connect(dbp)
+        con.row_factory = sqlite3.Row
+        for (st,) in con.execute("SELECT DISTINCT state_usps FROM opportunities ORDER BY state_usps"):
+            rows = [dict(r) for r in con.execute(
+                f"SELECT {','.join(SLIM)} FROM opportunities WHERE state_usps=? ORDER BY CAST(priority_score AS INTEGER) DESC, geo_name, service_id", (st,))]
+            for r in rows:
+                r["county"] = county_names.get(r.pop("county_geo_id"), "")
+            pages = max(1, (len(rows) + PAGE_SIZE - 1) // PAGE_SIZE)
+            for i in range(pages):
+                w(f"opportunities/{st}/page-{i + 1:04d}.json", {"state": st, "page": i + 1, "pages": pages, "rows": rows[i * PAGE_SIZE:(i + 1) * PAGE_SIZE]})
+            c = Counter(r["publication_status"] for r in rows)
+            states_summary.append({"state": st, "total": len(rows), "pages": pages, "published": c["PUBLISHED"],
+                                   "eligible_needs_content": c["ELIGIBLE_NEEDS_CONTENT"], "research_only": c["RESEARCH_ONLY"]})
+        con.close()
+    w("opportunities/states.json", states_summary)
 
-    zero_cards = "".join(
-        f"<div class='rounded-xl border border-white/12 bg-white/[0.03] p-4'>"
-        f"<p class='font-mono text-[11px] text-[#38BDF8] uppercase'>{esc(z['gscBucket'])}</p>"
-        f"<p class='mt-1 font-mono text-xs font-semibold text-white'>{esc(z['url'])}</p>"
-        f"<p class='mt-1.5 text-xs text-slate-300'>{esc(z['action'])}</p></div>"
-        for z in snap["alerts"]["zeroImpressionWatchlist"]
-    )
+    # --- Quality, SERP, competitors, coverage ---
+    scores = _load_json(os.path.join(CACHE, "quality", "page_scores.json"), {})
+    decisions = _load_json(os.path.join(REPO, "data", "quality", "publication_decisions.json"), {}).get("pages", {})
+    quality = [{"url": u, "kind": s["kind"], "score": s["score"], "gate": s["decision"],
+                "final": decisions.get(u, {}).get("final", ""), "unique_ratio": s["unique_shingle_ratio"],
+                "nearest_similarity": s["nearest_similarity"], "nearest_url": s["nearest_url"], "reasons": s["reasons"]}
+               for u, s in sorted(scores.items(), key=lambda kv: kv[1]["score"])]
+    w("quality.json", quality)
+    w("serp.json", {"observations": _read_csv(os.path.join(REPO, "data", "serp", "observations.csv")),
+                    "report": _load_json(os.path.join(CACHE, "serp", "serp_report.json"), {})})
+    w("competitors.json", _read_csv(os.path.join(REPO, "data", "serp", "competitors.csv")))
+    cov = _read_csv(os.path.join(REPO, "data", "coverage", "market_coverage_al.csv"))
+    w("coverage.json", [r for r in cov if r["status"] in ("VERIFIED_ACTIVE", "PLANNED_EXPANSION")] + [
+        {"name": "Other Alabama geographies", "status": "UNVERIFIED/INACTIVE", "count": sum(1 for r in cov if r["status"] in ("UNVERIFIED", "INACTIVE"))}])
 
-    kw_tr = "".join(
-        f"<tr data-kw-city='{esc(k['city'])}' class='border-b border-white/10 hover:bg-white/[0.03]'>"
-        f"<td class='p-2.5 font-semibold text-white'>{esc(k['primary_keyword'])}</td>"
-        f"<td class='p-2.5 text-xs text-[#BAE6FD]'>{esc(k['city'])}</td>"
-        f"<td class='p-2.5 text-xs text-slate-300'>{esc(k['service_category'])}</td>"
-        f"<td class='p-2.5 text-xs text-slate-300'>{esc(k['search_intent'])}</td>"
-        f"<td class='p-2.5 font-mono text-xs text-amber-200'>{esc(k['gsc_current_position'] or 'New/Track')}</td>"
-        f"<td class='p-2.5 font-mono text-xs text-emerald-300'>{esc(k['target_landing_page'])}</td>"
-        f"<td class='p-2.5 text-xs text-slate-300'>{esc(k['cannibalization_and_optimization_strategy'])}</td></tr>"
-        for k in kw_rows
-    )
+    gsc = _load_json(os.path.join(CACHE, "gsc", "gsc_report.json"), {})
+    alerts_by_type = Counter(a["type"] for a in gsc.get("alerts", []))
+    summary = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "gsc": {k: gsc.get(k) for k in ("source_export", "totals_16_month_export", "branded", "non_branded", "trend", "service_queries", "verified_location_queries", "limitations")},
+        "gsc_alert_counts": dict(alerts_by_type),
+        "gsc_alerts_sample": [a for a in gsc.get("alerts", []) if a["type"] != "HIGH_IMPRESSIONS_LOW_CTR"][:40] + [a for a in gsc.get("alerts", []) if a["type"] == "HIGH_IMPRESSIONS_LOW_CTR"][:40],
+        "top_non_branded_queries": gsc.get("top_non_branded_queries", [])[:50],
+        "published_without_impressions": gsc.get("published_pages_without_impressions_in_export", []),
+        "indexing_snapshots": _read_csv(os.path.join(REPO, "data", "gsc", "indexing_snapshots.csv")),
+        "coverage_counts": dict(Counter(r["status"] for r in cov)),
+        "quality_counts": dict(Counter(q["final"] or q["gate"] for q in quality)),
+        "opportunity_totals": {"states": len(states_summary), "records": sum(s["total"] for s in states_summary),
+                               "eligible_needs_content": sum(s["eligible_needs_content"] for s in states_summary),
+                               "published": sum(s["published"] for s in states_summary)},
+        "leads": {"status": "NOT_CONNECTED", "detail": "No GA4 Measurement ID or GA4 Data API credentials configured. Conversion events fire into window.dataLayer; lead counts per landing page appear here once GA4 is connected."},
+    }
+    w("summary.json", summary)
 
-    b = snap["gscBaseline"]
-    html_doc = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Private SERP Command Center | Zoiris SEO Intelligence</title>
-  <meta name="robots" content="noindex, nofollow, noarchive"/>
-  <meta name="googlebot" content="noindex, nofollow, noarchive"/>
-  <link rel="icon" href="/favicon.ico" sizes="any"/>
-  <link rel="stylesheet" href="/assets/css/base.css"/>
-</head>
-<body class="min-h-screen bg-[#090A14] text-slate-200 antialiased">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 md:flex-row md:items-center">
-      <div>
-        <span class="inline-block rounded-full border border-rose-400/40 bg-rose-500/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-rose-200">Private Internal Dashboard · Noindex / Disallowed in robots.txt</span>
-        <h1 class="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">Zoiris Static SERP Command Center</h1>
-        <p class="mt-1 text-xs text-slate-400">Snapshot Generated: {esc(snap['generatedAt'])} · {esc(snap['dataSourceDisclosure'])}</p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <a href="/" class="rounded-full border border-white/20 px-4 py-2 font-mono text-xs text-white hover:border-[#38BDF8]">← Live Site</a>
-      </div>
-    </div>
+    # remove stale shards (e.g., a state whose page count shrank)
+    for root, _, files in os.walk(pdata):
+        for fn in files:
+            p = os.path.abspath(os.path.join(root, fn))
+            if p not in produced:
+                os.remove(p)
 
-    <!-- 1. GSC Visibility Trend Snapshot -->
-    <section class="mt-8">
-      <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">01 · Verified Search Console Visibility Trajectory</h2>
-      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
-          <p class="font-mono text-[11px] text-slate-400 uppercase">Last 7 Days ({esc(b['last7Days']['period'])})</p>
-          <p class="mt-2 font-display text-2xl font-semibold text-white">{b['last7Days']['clicks']} Clicks · {b['last7Days']['impressions']} Imp</p>
-          <p class="mt-1 font-mono text-xs text-emerald-300">CTR {esc(b['last7Days']['ctr'])} · Avg Pos {b['last7Days']['avgPosition']}</p>
-        </div>
-        <div class="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
-          <p class="font-mono text-[11px] text-slate-400 uppercase">Last 28 Days (vs Prior 28d)</p>
-          <p class="mt-2 font-display text-2xl font-semibold text-white">{b['last28Days']['clicks']} Clicks <span class="text-xs text-emerald-300">(vs {b['last28Days']['prevClicks']})</span></p>
-          <p class="mt-1 font-mono text-xs text-[#BAE6FD]">{b['last28Days']['impressions']} Imp · CTR {esc(b['last28Days']['ctr'])} (vs {esc(b['last28Days']['prevCtr'])})</p>
-        </div>
-        <div class="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
-          <p class="font-mono text-[11px] text-slate-400 uppercase">16-Month Historical Baseline</p>
-          <p class="mt-2 font-display text-2xl font-semibold text-white">{b['last16Months']['clicks']} Clicks</p>
-          <p class="mt-1 font-mono text-xs text-slate-300">{b['last16Months']['impressions']} Imp · Avg Pos {b['last16Months']['avgPosition']}</p>
-        </div>
-        <div class="rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.07] p-5">
-          <p class="font-mono text-[11px] text-emerald-300 uppercase">Canonical Sitemap Reconstruction</p>
-          <p class="mt-2 font-display text-2xl font-semibold text-white">{b['indexing']['submittedSitemapUrls']} Verified URLs</p>
-          <p class="mt-1 font-mono text-xs text-emerald-200">107 already indexed · 87,033 dead stubs purged</p>
-        </div>
-      </div>
-    </section>
+    app_dir = os.path.join(private_dir, "serp-command-center")
+    os.makedirs(app_dir, exist_ok=True)
+    out = os.path.join(app_dir, "index.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(APP_HTML)
+    return out
 
-    <!-- 2. Per-Location & Per-Surface (Organic vs Local Pack) SERP Matrix -->
-    <section class="mt-10">
-      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">02 · Independent Location × Surface SERP Observations (Organic vs Local Pack)</h2>
-          <p class="mt-1 text-xs text-slate-400">Filter observations by verified service location or search surface. National rankings are never substituted for local Mobile/Baldwin markets.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <select id="loc-filter" aria-label="Filter by location" class="rounded-xl border border-white/20 bg-[#0D1120] px-3 py-2 font-mono text-xs text-white">
-            <option value="ALL">All Locations</option>
-            <option value="Mobile, AL">Mobile, AL</option>
-            <option value="Daphne, AL">Daphne, AL</option>
-            <option value="Fairhope, AL">Fairhope, AL</option>
-            <option value="Spanish Fort, AL">Spanish Fort, AL</option>
-            <option value="Gulf Shores, AL">Gulf Shores, AL</option>
-          </select>
-          <select id="surf-filter" aria-label="Filter by surface" class="rounded-xl border border-white/20 bg-[#0D1120] px-3 py-2 font-mono text-xs text-white">
-            <option value="ALL">All Surfaces (Organic + Maps)</option>
-            <option value="Local Pack">Google Local Pack Only</option>
-            <option value="Organic">Google Organic Only</option>
-          </select>
-        </div>
-      </div>
-      <div class="mt-4 overflow-x-auto rounded-2xl border border-white/12 bg-white/[0.02]">
-        <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/15 bg-white/[0.04] font-mono text-[11px] uppercase text-slate-300">
-            <tr>
-              <th class="p-3">Exact Keyword</th>
-              <th class="p-3">Location</th>
-              <th class="p-3">Device</th>
-              <th class="p-3">Search Surface</th>
-              <th class="p-3">Zoiris Pos</th>
-              <th class="p-3">Landing Page</th>
-              <th class="p-3">Observed Leader / Competitor</th>
-              <th class="p-3">Timestamp &amp; Source</th>
-            </tr>
-          </thead>
-          <tbody id="serp-obs-body">{''.join(obs_tr)}</tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- 3. Alerts: High-Imp/Low-CTR, Cannibalization & Legacy Equity Recovery -->
-    <section class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase">03 · High-Impression / Low-CTR &amp; Page-2 Striking Distance</h2>
-        <div class="mt-4 space-y-3">{ctr_cards}</div>
-      </div>
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-emerald-300 uppercase">04 · Cannibalization &amp; Historical 404 Equity Recovery</h2>
-        <div class="mt-4 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-4 text-xs">
-          <p class="font-mono uppercase text-emerald-300">Cannibalization Alert Resolved</p>
-          <p class="mt-1 text-white"><strong>Query:</strong> cleaning services mobile al — Homepage <code>/</code> retains primary commercial Mobile title/H1 while <code>/mobile-al/</code> is now differentiated as <em>Mobile, AL Service Areas &amp; Neighborhood Cleaning Hub</em>.</p>
-        </div>
-        <div class="mt-4 overflow-x-auto rounded-2xl border border-white/12 bg-white/[0.02]">
-          <table class="w-full text-left text-xs">
-            <thead class="border-b border-white/15 bg-white/[0.04] font-mono text-[10px] uppercase text-slate-300">
-              <tr><th class="p-2.5">Legacy URL</th><th class="p-2.5">GSC History</th><th class="p-2.5">Prior State</th><th class="p-2.5">Resolution</th></tr>
-            </thead>
-            <tbody>{recov_tr}</tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Zero-Impression Crawl Watchlist & Conversion Attribution Status -->
-    <section class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">05 · Zero-Impression &amp; Stale-Crawl Watchlist</h2>
-        <div class="mt-4 space-y-3">{zero_cards}</div>
-      </div>
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-purple-300 uppercase">06 · Conversion &amp; Lead Attribution Readiness</h2>
-        <div class="mt-4 rounded-2xl border border-white/12 bg-white/[0.03] p-5 text-xs leading-relaxed text-slate-300">
-          <p class="text-sm font-semibold text-white">Active Zero-PII GA4 / dataLayer Events Instrumented Sitewide:</p>
-          <ul class="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] text-[#BAE6FD]">
-            <li>✓ click_to_call</li>
-            <li>✓ click_to_text (SMS)</li>
-            <li>✓ whatsapp_click</li>
-            <li>✓ email_click</li>
-            <li>✓ quote_request</li>
-            <li>✓ form_start</li>
-            <li>✓ form_submit (LeadConnector)</li>
-            <li>✓ sessionStorage Organic Landing Path</li>
-          </ul>
-          <p class="mt-4 text-slate-300"><strong>Recommended Next Action:</strong> Paste your GA4 stream ID (<code>G-XXXXXXXXXX</code>) into <code>/data/business.json</code> &rarr; <code>analytics.ga4MeasurementId</code> to stream live clicks-to-leads conversion rates per landing page.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Competitor Intelligence Benchmark -->
-    <section class="mt-10">
-      <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">07 · Mobile &amp; Baldwin Competitor Intelligence Matrix</h2>
-      <div class="mt-4 overflow-x-auto rounded-2xl border border-white/12 bg-white/[0.02]">
-        <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/15 bg-white/[0.04] font-mono text-[11px] uppercase text-slate-300">
-            <tr>
-              <th class="p-3">Competitor</th>
-              <th class="p-3">Markets</th>
-              <th class="p-3">GBP Rating</th>
-              <th class="p-3">Local Pack</th>
-              <th class="p-3">Organic</th>
-              <th class="p-3">Depth &amp; Sitemap</th>
-              <th class="p-3">Observed Gap Zoiris Exploits</th>
-            </tr>
-          </thead>
-          <tbody>{''.join(comp_tr)}</tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 6. Full Service × Location Keyword Map -->
-    <section class="mt-10">
-      <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">08 · Master Keyword &amp; Intent Assignment Map ({len(kw_rows)} Core Clusters)</h2>
-      <div class="mt-4 overflow-x-auto rounded-2xl border border-white/12 bg-white/[0.02]">
-        <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/15 bg-white/[0.04] font-mono text-[11px] uppercase text-slate-300">
-            <tr>
-              <th class="p-2.5">Primary Keyword</th>
-              <th class="p-2.5">City</th>
-              <th class="p-2.5">Service</th>
-              <th class="p-2.5">Intent</th>
-              <th class="p-2.5">GSC Pos</th>
-              <th class="p-2.5">Assigned Canonical URL</th>
-              <th class="p-2.5">Strategy</th>
-            </tr>
-          </thead>
-          <tbody>{kw_tr}</tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    (function(){{
-      var lf = document.getElementById("loc-filter");
-      var sf = document.getElementById("surf-filter");
-      function filterRows(){{
-        var lv = lf.value;
-        var sv = sf.value;
-        document.querySelectorAll("#serp-obs-body tr").forEach(function(tr){{
-          var okL = (lv === "ALL" || tr.getAttribute("data-loc") === lv);
-          var okS = (sv === "ALL" || (tr.getAttribute("data-surface") || "").indexOf(sv) !== -1);
-          tr.style.display = (okL && okS) ? "" : "none";
-        }});
-      }}
-      lf.addEventListener("change", filterRows);
-      sf.addEventListener("change", filterRows);
-    }})();
-  </script>
-</body>
-</html>
+APP_HTML = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Private SERP Command Center | Zoiris SEO Intelligence</title>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<style>
+:root{--bg:#090A14;--panel:#11142a;--line:#262a4a;--txt:#e5e7f2;--mute:#9aa0c0;--acc:#38BDF8;--pur:#4B39B8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.badge{font:600 11px ui-monospace,monospace;padding:3px 8px;border-radius:99px;border:1px solid #f8717188;color:#fecaca}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;border-bottom:1px solid var(--line)}
+nav button{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+main{padding:20px 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.k{font:600 11px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.v{font-size:22px;font-weight:650;margin-top:4px}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--panel)}.tw{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}select,input{background:#0d1022;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px}.pager button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mute{color:var(--mute)}code{font-size:12px;color:#bae6fd}
+</style></head><body>
+<header><div><span class="badge">PRIVATE · Cloudflare Access protected</span><h1>Zoiris SEO Command Center</h1><div class="mute" id="gen"></div></div></header>
+<nav id="tabs"></nav><main id="view">Loading…</main>
+<script>
+const D="/private-data/";const S={};const tabs=["Overview","Opportunities","Quality","SERP","Competitors","Coverage","Leads"];
+const $=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const esc=(s)=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function J(p){if(S[p])return S[p];const r=await fetch(D+p,{credentials:"same-origin"});if(!r.ok)throw new Error(p+" "+r.status);return S[p]=await r.json()}
+function table(cols,rows){return `<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function pager(state,total,render){const pages=Math.max(1,Math.ceil(total/state.size));return `<div class="pager"><button data-p="-1">◀</button><span>Page ${state.page} / ${pages} · ${total} rows</span><button data-p="1">▶</button></div>`}
+function bindPager(el,state,total,rerender){el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const pages=Math.max(1,Math.ceil(total/state.size));state.page=Math.min(pages,Math.max(1,state.page+ +b.dataset.p));rerender()})}
+const V={};
+V.Overview=async(el)=>{const s=await J("summary.json");document.getElementById("gen").textContent="Data generated "+s.generated_at;const t=s.gsc.trend||{};
+el.innerHTML=`<div class="grid">
+<div class="card"><div class="k">Last 28 days (GSC)</div><div class="v">${t.last28_clicks??"—"} clicks · ${t.last28_impressions??"—"} imp</div><div class="mute">prev 28d: ${t.prev28_clicks??"—"} / ${t.prev28_impressions??"—"}</div></div>
+<div class="card"><div class="k">16-month export</div><div class="v">${s.gsc.totals_16_month_export?.clicks??"—"} clicks</div><div class="mute">${s.gsc.totals_16_month_export?.impressions??"—"} impressions · branded ${s.gsc.branded?.clicks??"—"} clicks</div></div>
+<div class="card"><div class="k">Opportunity graph</div><div class="v">${s.opportunity_totals.records.toLocaleString()}</div><div class="mute">${s.opportunity_totals.states} states · ${s.opportunity_totals.eligible_needs_content} eligible need content</div></div>
+<div class="card"><div class="k">Quality gate</div><div class="v">${Object.entries(s.quality_counts).map(([k,v])=>k+": "+v).join(" · ")}</div></div>
+<div class="card"><div class="k">Coverage (Alabama)</div><div class="v">${Object.entries(s.coverage_counts).map(([k,v])=>k.replace("_"," ")+": "+v).join(" · ")}</div></div>
+<div class="card"><div class="k">Leads</div><div class="v warn">${s.leads.status}</div><div class="mute">${esc(s.leads.detail)}</div></div></div>
+<h3>Indexing snapshots (Search Console UI)</h3>${table([["Date",r=>esc(r.snapshot_date)],["Scope",r=>esc(r.scope)],["Metric",r=>esc(r.metric)],["Value",r=>esc(r.value)],["Notes",r=>esc(r.notes)]],s.indexing_snapshots)}
+<h3>Priority alerts</h3><div class="mute">${Object.entries(s.gsc_alert_counts).map(([k,v])=>k+": "+v).join(" · ")}</div>${table([["Type",r=>esc(r.type)],["Query / URL",r=>esc(r.query||r.url||"")],["Impr.",r=>esc(r.impressions??"")],["Pos.",r=>esc(r.position??"")],["Detail",r=>esc(r.detail?JSON.stringify(r.detail):(r.ctr!==undefined?"CTR "+r.ctr+"%":""))]],s.gsc_alerts_sample)}
+<h3>Limitations</h3><ul>${(s.gsc.limitations||[]).map(l=>`<li class="mute">${esc(l)}</li>`).join("")}</ul>`};
+V.Opportunities=async(el)=>{const states=await J("opportunities/states.json");const st={state:"AL",page:1,size:50,svc:"",status:"",q:"",county:""};
+el.innerHTML=`<div class="grid">${states.slice().sort((a,b)=>b.total-a.total).slice(0,8).map(s=>`<div class="card"><div class="k">${s.state}</div><div class="v">${s.total.toLocaleString()}</div><div class="mute">published ${s.published} · eligible ${s.eligible_needs_content}</div></div>`).join("")}</div>
+<div class="filters"><select id="fs">${states.map(s=>`<option ${s.state==="AL"?"selected":""}>${s.state}</option>`).join("")}</select>
+<select id="fstatus"><option value="">All statuses</option><option>PUBLISHED</option><option>ELIGIBLE_NEEDS_CONTENT</option><option>RESEARCH_ONLY</option></select>
+<input id="fsvc" placeholder="service id"/><input id="fcounty" placeholder="county"/><input id="fq" placeholder="city / keyword contains"/></div><div id="ot">Loading state…</div>`;
+let rows=[];async function load(){rows=[];const first=await J(`opportunities/${st.state}/page-0001.json`);rows=first.rows.slice();for(let p=2;p<=first.pages;p++){rows=rows.concat((await J(`opportunities/${st.state}/page-${String(p).padStart(4,"0")}.json`)).rows)}render()}
+function render(){const f=rows.filter(r=>(!st.status||r.publication_status===st.status)&&(!st.svc||r.service_id.includes(st.svc))&&(!st.county||(r.county||"").toLowerCase().includes(st.county))&&(!st.q||(r.geo_name+" "+r.primary_keyword).toLowerCase().includes(st.q)));
+const page=f.slice((st.page-1)*st.size,st.page*st.size);const ot=el.querySelector("#ot");ot.innerHTML=table([["Keyword",r=>esc(r.primary_keyword)],["Geo",r=>esc(r.geo_name)+" <span class=mute>("+esc(r.geo_type)+")</span>"],["County",r=>esc(r.county)],["Service",r=>esc(r.service_id)],["Intent",r=>esc(r.intent)],["Eligibility",r=>`<span class="${r.service_eligibility==="ELIGIBLE"?"ok":"mute"}">${esc(r.service_eligibility)}</span>`],["Status",r=>esc(r.publication_status)],["Landing",r=>esc(r.existing_landing_page||r.potential_url)],["GSC",r=>esc(r.gsc_impressions?r.gsc_impressions+" imp @"+r.gsc_position:"")],["Priority",r=>esc(r.priority_score)]],page)+pager(st,f.length);bindPager(ot,st,f.length,render)}
+el.querySelector("#fs").onchange=e=>{st.state=e.target.value;st.page=1;load()};el.querySelector("#fstatus").onchange=e=>{st.status=e.target.value;st.page=1;render()};
+el.querySelector("#fsvc").oninput=e=>{st.svc=e.target.value.trim().toLowerCase();st.page=1;render()};el.querySelector("#fcounty").oninput=e=>{st.county=e.target.value.trim().toLowerCase();st.page=1;render()};el.querySelector("#fq").oninput=e=>{st.q=e.target.value.trim().toLowerCase();st.page=1;render()};load()};
+V.Quality=async(el)=>{const q=await J("quality.json");const st={page:1,size:50,f:""};el.innerHTML=`<div class="filters"><select id="qf"><option value="">All decisions</option><option>PUBLISH</option><option>NEEDS_REVIEW</option><option>DO_NOT_PUBLISH</option></select></div><div id="qt"></div>`;
+function render(){const f=q.filter(r=>!st.f||r.gate===st.f);const page=f.slice((st.page-1)*st.size,st.page*st.size);const qt=el.querySelector("#qt");qt.innerHTML=table([["Score",r=>`<b class="${r.score>=85?"ok":r.score>=70?"warn":"bad"}">${r.score}</b>`],["URL",r=>esc(r.url)],["Kind",r=>esc(r.kind)],["Final",r=>esc(r.final)],["Unique",r=>esc(r.unique_ratio)],["Nearest sim.",r=>esc(r.nearest_similarity)+" <span class=mute>"+esc(r.nearest_url)+"</span>"],["Reasons",r=>esc((r.reasons||[]).join("; "))]],page)+pager(st,f.length);bindPager(qt,st,f.length,render)}
+el.querySelector("#qf").onchange=e=>{st.f=e.target.value;st.page=1;render()};render()};
+V.SERP=async(el)=>{const s=await J("serp.json");const obs=s.observations;const st={page:1,size:50,city:"",surface:"",kw:"",comp:""};const cities=[...new Set(obs.map(o=>o.city))];const kws=[...new Set(obs.map(o=>o.keyword))];
+el.innerHTML=`<p class="mute">${esc(s.report.limitations||"")}</p><div class="filters"><select id="sc"><option value="">All cities</option>${cities.map(c=>`<option>${esc(c)}</option>`).join("")}</select><select id="ss"><option value="">Organic + Local Pack</option><option value="organic">Organic</option><option value="local_pack">Local Pack</option></select><select id="sk"><option value="">All keywords</option>${kws.map(k=>`<option>${esc(k)}</option>`).join("")}</select><input id="sco" placeholder="competitor contains"/></div><div id="st"></div><h3>SERP alerts</h3>${table([["Type",a=>esc(a.type)],["Keyword",a=>esc(a.keyword)],["City",a=>esc(a.city)],["Detail",a=>esc(a.detail)]],s.report.alerts||[])}`;
+function render(){const f=obs.filter(o=>(!st.city||o.city===st.city)&&(!st.surface||o.surface===st.surface)&&(!st.kw||o.keyword===st.kw)&&(!st.comp||o.competitor.toLowerCase().includes(st.comp)));const page=f.slice((st.page-1)*st.size,st.page*st.size);const t=el.querySelector("#st");
+t.innerHTML=table([["Keyword",o=>esc(o.keyword)],["City",o=>esc(o.city)+", "+esc(o.state)],["Device",o=>esc(o.device)],["Surface",o=>esc(o.surface)],["Pos",o=>o.position?`<b class="${o.is_zoiris==="1"?"ok":""}">#${esc(o.position)}</b>`:'<span class="mute">not ranked</span>'],["Competitor",o=>(o.is_zoiris==="1"?"<b class=ok>":"")+esc(o.competitor)+(o.is_zoiris==="1"?"</b>":"")],["URL",o=>esc(o.ranking_url)],["Observed",o=>esc(o.observed_at)],["Provider / confidence",o=>esc(o.data_provider)+" · "+esc(o.confidence)]],page)+pager(st,f.length);bindPager(t,st,f.length,render)}
+el.querySelector("#sc").onchange=e=>{st.city=e.target.value;st.page=1;render()};el.querySelector("#ss").onchange=e=>{st.surface=e.target.value;st.page=1;render()};el.querySelector("#sk").onchange=e=>{st.kw=e.target.value;st.page=1;render()};el.querySelector("#sco").oninput=e=>{st.comp=e.target.value.toLowerCase();st.page=1;render()};render()};
+V.Competitors=async(el)=>{const c=await J("competitors.json");el.innerHTML=table([["Competitor",r=>esc(r.competitor)+"<br><span class=mute>"+esc(r.domain)+"</span>"],["Markets",r=>esc(r.markets)],["Type",r=>esc(r.type)],["GBP",r=>esc(r.gbp_rating?r.gbp_rating+"★ / "+r.gbp_reviews:"")],["Words on landing",r=>esc(r.observed_word_count)],["JSON-LD",r=>esc(r.json_ld_on_landing)],["Source",r=>esc(r.source)+" "+esc(r.first_observed)]],c)};
+V.Coverage=async(el)=>{const c=await J("coverage.json");el.innerHTML=table([["Market",r=>esc(r.name)],["Status",r=>`<b class="${r.status==="VERIFIED_ACTIVE"?"ok":"mute"}">${esc(r.status)}</b>`],["Type",r=>esc(r.geo_type||"")],["Evidence",r=>esc(r.coverage_evidence||(r.count?r.count+" research records":""))],["Limitations",r=>esc(r.geographic_limitations||"")],["Verified",r=>esc(r.last_verified||"")],["Owner sign-off",r=>esc(r.owner_signoff||"")]],c)};
+V.Leads=async(el)=>{const s=await J("summary.json");el.innerHTML=`<div class="card"><div class="k">Lead attribution</div><div class="v warn">${s.leads.status}</div><p class="mute">${esc(s.leads.detail)}</p><p>Instrumented events: <code>click_to_call</code> <code>click_to_text</code> <code>whatsapp_click</code> <code>email_click</code> <code>quote_request</code> <code>form_start</code> <code>form_submit</code></p></div>`};
+const nav=document.getElementById("tabs");tabs.forEach(t=>{const b=$(`<button role="tab" aria-selected="false">${t}</button>`);b.onclick=()=>show(t);nav.appendChild(b)});
+async function show(t){nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.textContent===t));const el=document.getElementById("view");el.textContent="Loading…";try{await V[t](el)}catch(e){el.innerHTML=`<p class="bad">Could not load data (${esc(e.message)}). Access requires Cloudflare Access authentication.</p>`}}
+show("Overview");
+</script></body></html>
 """
-    out_dir = os.path.join(dist_dir, "serp-command-center")
-    os.makedirs(out_dir, exist_ok=True)
-    out_file = os.path.join(out_dir, "index.html")
-    with open(out_file, "w", encoding="utf-8") as f:
-        f.write(html_doc)
-    return out_file
