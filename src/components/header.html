@@ -1,0 +1,70 @@
+<div id="z-scroll-progress" aria-hidden="true" style="transform:scaleX(0)" class="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2.5px] origin-left bg-gradient-to-r from-[#4B39B8] via-[#7C3AED] to-[#38BDF8] shadow-[0_0_10px_rgba(56,189,248,0.65)] will-change-transform"></div>
+<header id="z-site-header" class="fixed inset-x-0 top-0 z-[60] transition-[padding] duration-300 py-4 sm:py-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav id="z-primary-nav" aria-label="Primary Navigation" class="flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-transparent bg-transparent px-1 py-1 text-white sm:px-2">
+      <a class="group flex min-w-0 shrink items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] sm:shrink-0" href="/">
+        <div class="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 sm:size-10 ring-1 ring-white/25">
+          <img src="/images/zoiris-logo-96.webp" alt="Zoiris Cleaning Services corporate logo" width="36" height="36" decoding="async" class="h-full w-full object-contain"/>
+        </div>
+        <div class="flex min-w-0 flex-col leading-none">
+          <span class="flex items-center gap-1 font-display text-sm font-semibold tracking-[0.12em] text-white sm:text-base">ZOIRIS<svg viewBox="0 0 24 24" fill="currentColor" class="size-2.5 shrink-0 text-[#38BDF8]" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg></span>
+          <span class="hidden font-mono text-[9px] tracking-[0.18em] uppercase text-slate-200 sm:block">Cleaning Services</span>
+        </div>
+      </a>
+      <div class="hidden items-center gap-1 lg:flex">
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/">Home</a>
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/services/">Services</a>
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/locations/">Locations</a>
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/guides/">Guides</a>
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/about/">About</a>
+        <a class="relative rounded-full px-3.5 py-2 text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white" href="/contact/">Contact</a>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        {{LANG_TOGGLE_HTML}}
+        <a href="tel:+12512202515" data-cta-loc="header_phone" class="hidden min-w-[140px] items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-2 font-mono text-xs font-medium text-white/95 transition-colors hover:border-[#38BDF8]/65 hover:text-white xl:inline-flex">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+          <span>(251) 220-2515</span>
+        </a>
+        <a href="#quote" data-cta-loc="header_quote" class="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#4B39B8] px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(75,57,184,0.7)] transition-colors hover:bg-[#5E49D6] lg:inline-flex">
+          <span>Request Estimate</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+        </a>
+        <button id="z-mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="z-mobile-drawer" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur-md lg:hidden">
+          <span>Menu</span>
+          <span class="flex flex-col gap-1" aria-hidden="true">
+            <span class="block h-[1.5px] w-3.5 bg-white"></span>
+            <span class="block h-[1.5px] w-2.5 self-end bg-[#38BDF8]"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div id="z-mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation" class="fixed inset-0 z-[80] bg-[#090A14]/96 px-6 pt-6 pb-10 text-white backdrop-blur-xl lg:hidden">
+  <div class="mx-auto flex max-w-lg flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/12 pb-4">
+        <span class="font-display text-base font-semibold tracking-[0.12em] text-white">ZOIRIS CLEANING SERVICES</span>
+        <button id="z-mobile-close-btn" type="button" aria-label="Close navigation menu" class="rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-xs uppercase text-slate-200 hover:text-white">Close ✕</button>
+      </div>
+      <nav aria-label="Mobile Menu Links" class="mt-6 flex flex-col space-y-3">
+        <a href="/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">Home</a>
+        <a href="/services/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">All Cleaning Services</a>
+        <a href="/locations/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">Mobile &amp; Baldwin Locations</a>
+        <a href="/guides/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">Cleaning Guides &amp; Checklists</a>
+        <a href="/Gallery/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">Visual Showcase</a>
+        <a href="/about/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">About Zoiris</a>
+        <a href="/contact/" class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-display text-base font-semibold text-white">Contact &amp; Estimate</a>
+      </nav>
+    </div>
+    <div class="mt-6 space-y-3 border-t border-white/12 pt-5">
+      <a href="#quote" data-cta-loc="drawer_quote" class="flex w-full items-center justify-center gap-2 rounded-full bg-[#4B39B8] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase">Request Custom Estimate</a>
+      <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
+        <a href="tel:+12512202515" data-cta-loc="drawer_call" class="rounded-xl border border-white/15 bg-white/[0.05] py-2.5 text-white">Call</a>
+        <a href="sms:+12512202515" data-cta-loc="drawer_sms" class="rounded-xl border border-white/15 bg-white/[0.05] py-2.5 text-[#BAE6FD]">Text SMS</a>
+        <a href="https://wa.me/12512202515" target="_blank" rel="noopener noreferrer" data-cta-loc="drawer_whatsapp" class="rounded-xl border border-white/15 bg-white/[0.05] py-2.5 text-emerald-300">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+/* Zoiris Progressive Enhancements & Zero-JS Visibility Guarantees */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Guarantee zero SSR content remains hidden without React hydration */
+main [data-reveal],
+main svg.opacity-0,
+main div.opacity-0 {
+  opacity: 1 !important;
+}
+
+/* Native & progressive FAQ disclosure styling */
+.z-faq-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+.z-faq-details summary::-webkit-details-marker {
+  display: none;
+}
+.z-faq-details[open] .z-faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Mobile drawer transitions */
+#z-mobile-drawer {
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+#z-mobile-drawer[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#z-mobile-drawer[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Thumb-friendly sticky mobile conversion bar safe clearance */
+@media (max-width: 1023px) {
+  body.has-mobile-cta-bar {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* LeadConnector form responsive clamping */
+.z-lc-frame-wrap {
+  width: 100%;
+  min-height: 680px;
+  overflow: hidden;
+}
+.z-lc-frame-wrap iframe {
+  width: 100% !important;
+  min-height: 680px;
+  border: 0 !important;
+}

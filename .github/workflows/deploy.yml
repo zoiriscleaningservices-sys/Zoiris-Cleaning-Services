@@ -1,0 +1,53 @@
+name: Build, Validate & Deploy Static SEO Platform
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout clean source repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate complete static website & sitemaps into /dist
+        run: python scripts/build/build_site.py
+
+      - name: Run automated XML sitemap validator
+        run: python scripts/validation/validate_sitemaps.py
+
+      - name: Run 25-point SEO & content quality gate (fails build on regression)
+        run: python scripts/validation/seo_qa_gate.py
+
+      - name: Upload static deployment artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-validate
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

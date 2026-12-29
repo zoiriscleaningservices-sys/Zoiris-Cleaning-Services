@@ -1,0 +1,122 @@
+{
+  "legalName": "Zoiris Cleaning Services LLC",
+  "brandName": "Zoiris Cleaning Services",
+  "gbpProfileName": "Zoiris Cleaning Services Mobile AL",
+  "gbpPlaceId": "ChIJR5jf2yzGu2ERC0sQqI2xXkI",
+  "websiteUrl": "https://www.zoiriscleaningservices.com/",
+  "canonicalHost": "https://www.zoiriscleaningservices.com",
+  "telephoneDisplay": "(251) 220-2515",
+  "telephoneRaw": "251-220-2515",
+  "telephoneE164": "+1-251-220-2515",
+  "telephoneHref": "tel:+12512202515",
+  "smsHref": "sms:+12512202515",
+  "whatsappHref": "https://wa.me/12512202515",
+  "email": "zoiriscleaningservices@gmail.com",
+  "emailHref": "mailto:zoiriscleaningservices@gmail.com",
+  "primaryMarket": "Mobile, Alabama",
+  "secondaryMarket": "Baldwin County, Alabama",
+  "businessModel": "Service-Area Business (mobile crews travel directly to residential and commercial client properties; no walk-in storefront)",
+  "serviceAreaReference": {
+    "locality": "Mobile",
+    "region": "AL",
+    "postalCode": "36602",
+    "country": "US",
+    "latitude": 30.6954,
+    "longitude": -88.0399,
+    "serviceRadiusMeters": 48000,
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Downtown+Mobile,+AL+36602"
+  },
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "verifiedCharacteristics": [
+    "English and Spanish communication",
+    "Contract-free cleaning services",
+    "Personalized cleaning estimates",
+    "Residential cleaning & recurring housekeeping",
+    "Top-to-bottom deep cleaning",
+    "Move-in and move-out cleaning",
+    "Airbnb and vacation rental turnovers",
+    "Commercial and office cleaning",
+    "Post-construction cleanup",
+    "Exterior soft washing, window, carpet & gutter care"
+  ],
+  "verifiedGoogleReviewsSummary": {
+    "ratingValue": "5.0",
+    "reviewCount": 9,
+    "writtenReviewCount": 6,
+    "verifiedDate": "2026-12-29",
+    "usagePolicy": "VISIBLE_TRUST_COPY_ONLY_NO_SELF_SERVING_LOCALBUSINESS_SCHEMA",
+    "googleReviewWriteUrl": "https://www.google.com/search?hl=en-US&gl=us&q=Zoiris+Cleaning+Services+Mobile+AL&ludocid=4782455076282190603#lrd=0x61bbc62cdbdf9847:0x425eb18da8104b0b,3"
+  },
+  "credentialsRequiringVerification": {
+    "generalLiabilityInsurance": "REQUIRES_VERIFICATION",
+    "bondingStatus": "REQUIRES_VERIFICATION",
+    "workerClassification": "REQUIRES_VERIFICATION",
+    "businessLicenseNumber": "REQUIRES_VERIFICATION",
+    "physicalStreetAddressForPublicDisplay": "SERVICE_AREA_BUSINESS_HIDDEN_PER_GBP"
+  },
+  "publicContentGuardrails": {
+    "publishDollarPrices": false,
+    "publishOperatingHours": false,
+    "publishShiftDurations": false,
+    "emitSelfServingAggregateRatingSchema": false
+  },
+  "leadConnector": {
+    "formName": "Website form",
+    "formId": "m3o0woPsEENXRbsLsiGM",
+    "iframeSrc": "https://api.leadconnectorhq.com/widget/form/m3o0woPsEENXRbsLsiGM",
+    "scriptSrc": "https://link.msgsndr.com/js/form_embed.js"
+  },
+  "analytics": {
+    "ga4MeasurementId": "",
+    "ga4ConfigNote": "Set G-XXXXXXXXXX here when connecting GA4 stream; dataLayer events fire automatically on all pages.",
+    "trackedEvents": [
+      "click_to_call",
+      "click_to_text",
+      "whatsapp_click",
+      "email_click",
+      "form_start",
+      "form_submit",
+      "quote_request"
+    ]
+  },
+  "socialProfiles": [
+    {
+      "name": "Instagram",
+      "handle": "@zoiriscleaningservices",
+      "url": "https://www.instagram.com/zoiriscleaningservices/"
+    },
+    {
+      "name": "TikTok",
+      "handle": "@zoiriscleaningservices",
+      "url": "https://www.tiktok.com/@zoiriscleaningservices"
+    },
+    {
+      "name": "YouTube",
+      "handle": "Zoiris Cleaning Services",
+      "url": "https://www.youtube.com/channel/UCTewa53AZduD2H9J04RogCw"
+    },
+    {
+      "name": "X",
+      "handle": "@zoiriscleaning",
+      "url": "https://x.com/zoiriscleaning"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "Zoiris Cleaning Services",
+      "url": "https://www.linkedin.com/in/zoiriscleaning-services-b5b0b2381/"
+    },
+    {
+      "name": "Yelp",
+      "handle": "Zoiris Cleaning Services",
+      "url": "https://www.yelp.com/user_details?userid=7SDy8Urgj43gfYxrR5o2eQ"
+    },
+    {
+      "name": "Pinterest",
+      "handle": "Zoiris Cleaning",
+      "url": "https://www.pinterest.com/zoiriolysh/_profile/"
+    }
+  ]
+}

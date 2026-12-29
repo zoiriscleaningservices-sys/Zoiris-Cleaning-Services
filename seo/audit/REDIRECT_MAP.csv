@@ -1,0 +1,205 @@
+source_path,destination_path,redirect_type,reason,historical_clicks,historical_impressions,hops
+/daphne/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Baldwin city URL without -al suffix (9 clicks, 4,743 imp)",9,4743,1
+/airbnb-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"High-impression legacy root service URL (7 clicks, 4,170 imp)",7,4170,1
+/fairhope/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Baldwin city URL without -al suffix (6 clicks, 4,012 imp)",6,4012,1
+/blog/,/guides/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy blog index consolidated into Cleaning Guides & Checklists hub (6 clicks, 194 imp)",6,194,1
+/downtown-mobile/,/downtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Downtown Mobile URL (5 clicks, pos 4.86)",5,128,1
+/west-mobile.html,/west-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy West Mobile .html URL (5 clicks, 104 imp)",5,104,1
+/midtown-mobile/,/midtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Midtown Mobile URL (4 clicks, 2,939 imp)",4,2939,1
+/commercial-cleaning/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"High-impression legacy root service URL (4 clicks, 2,545 imp)",4,2545,1
+/foley/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Baldwin city URL without -al suffix (4 clicks, 608 imp)",4,608,1
+/apply/,/contact/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy contact/application URL (4 clicks, 301 imp)",4,301,1
+/dauphin-island/,/dauphin-island-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Legacy Dauphin Island URL (4 clicks, pos 9.43)",4,75,1
+/house-cleaning/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root house cleaning URL,3,3072,1
+/mobile-al/industrial-warehouse-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 1487 imp)",3,1487,1
+/west-mobile/,/west-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy West Mobile URL,3,922,1
+/post-construction-cleanup/,/mobile-al/post-construction-cleanup/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root post-construction URL,3,493,1
+/mobile-al/church-worship-center-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 293 imp)",3,293,1
+/house-cleaning.html,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 279 imp)",3,279,1
+/downtown-mobile.html,/downtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 108 imp)",3,108,1
+/fairhope-al/home-watch-services/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (3 clicks, 24 imp)",3,24,1
+/orange-beach/,/orange-beach-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,3,22,1
+/deep-cleaning/,/mobile-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root deep cleaning URL,2,2122,1
+/maid-service-mobile-al/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 1037 imp)",2,1037,1
+/mobile-al/airbnb-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Mobile Airbnb alias consolidated into Mobile Vacation Rental Cleaning,2,651,1
+/mobile-al/laundry-services/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 405 imp)",2,405,1
+/mobile-al/contact/,/contact/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 380 imp)",2,380,1
+/mobile-al/luxury-estate-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 373 imp)",2,373,1
+/irvington-al/,/grand-bay-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 287 imp)",2,287,1
+/gulf-shores-al/home-watch-services/,/gulf-shores-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 118 imp)",2,118,1
+/robertsdale/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 90 imp)",2,90,1
+/foley-al/affordable-deep-cleaning/,/foley-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 67 imp)",2,67,1
+/foley/window-cleaning/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 16 imp)",2,16,1
+/dauphin-island/vacation-rental-cleaning/,/dauphin-island-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (2 clicks, 12 imp)",2,12,1
+/robertsdale-al/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent Central/South Baldwin community consolidated into Foley hub,1,1787,1
+/daphne.html,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 716 imp)",1,716,1
+/mobile-al/gutter-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 689 imp)",1,689,1
+/mobile-al/property-management-janitorial/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 634 imp)",1,634,1
+/move-out-cleaning.html,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 453 imp)",1,453,1
+/bay-minette-al/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,North Baldwin inquiry traffic consolidated into Spanish Fort / Baldwin hub,1,415,1
+/semmes/,/semmes-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Semmes URL without -al suffix,1,387,1
+/loxley-al/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent Baldwin community consolidated into Daphne Eastern Shore hub,1,353,1
+/gulf-shores/,/gulf-shores-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,1,334,1
+/foley/deep-cleaning/,/foley-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 229 imp)",1,229,1
+/services/house-cleaning/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,1,218,1
+/elberta-al/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 203 imp)",1,203,1
+/creola-al/,/satsuma-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent Hwy 43 North Mobile community consolidated into Satsuma hub,1,195,1
+/foley-al/top-rated-house-cleaning/,/foley-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 176 imp)",1,176,1
+/robertsdale/house-cleaning/,/foley-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 138 imp)",1,138,1
+/mobile/airbnb-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 134 imp)",1,134,1
+/fairhope-al/airbnb-vacation-rental-management/,/fairhope-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 117 imp)",1,117,1
+/fairhope/house-cleaning/,/fairhope-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 113 imp)",1,113,1
+/bay-minette-al/laundry-services/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 107 imp)",1,107,1
+/fort-morgan/deep-cleaning/,/fort-morgan-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 69 imp)",1,69,1
+/mobile/gym-fitness-center-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 63 imp)",1,63,1
+/orange-beach/vacation-rental-cleaning/,/orange-beach-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 59 imp)",1,59,1
+/spanish-fort.html,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 50 imp)",1,50,1
+/semmes/laundry-services/,/semmes-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 43 imp)",1,43,1
+/mobile-al/school-daycare-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 41 imp)",1,41,1
+/gulf-shores-al/luxury-cleaning/,/gulf-shores-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 34 imp)",1,34,1
+/downtown-mobile/airbnb-cleaning/,/downtown-mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 30 imp)",1,30,1
+/citronelle-al/blog/best-cleaning-tips-for-beach-homes-citronelle-al/,/guides/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 27 imp)",1,27,1
+/daphne-al/post-construction-cleanup/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 20 imp)",1,20,1
+/lillian-al/house-cleaning/,/foley-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 19 imp)",1,19,1
+/silverhill/Detailing-Mobile-AL/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 19 imp)",1,19,1
+/gulf-shores/airbnb-cleaning/,/gulf-shores-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 17 imp)",1,17,1
+/gulf-shores/deep-cleaning/,/gulf-shores-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 17 imp)",1,17,1
+/fairhope/Detailing-Mobile-AL/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",1,15,1
+/foley-al/window-cleaning/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",1,15,1
+/foley/vacation-rental-cleaning/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",1,15,1
+/fort-morgan/post-construction-cleanup/,/fort-morgan-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 15 imp)",1,15,1
+/saraland/deep-cleaning/,/saraland-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 14 imp)",1,14,1
+/foley/detailing/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 13 imp)",1,13,1
+/robertsdale/Detailing-Mobile-AL/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 12 imp)",1,12,1
+/citronelle-al/pressure-washing/,/saraland-al/pressure-washing/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 11 imp)",1,11,1
+/robertsdale-al/affordable-deep-cleaning/,/foley-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 11 imp)",1,11,1
+/creola-al/affordable-airbnb-vacation-rental-management/,/satsuma-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 9 imp)",1,9,1
+/dauphin-island-al/top-rated-house-cleaning/,/dauphin-island-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 9 imp)",1,9,1
+/bay-minette-al/industrial-warehouse-cleaning/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 8 imp)",1,8,1
+/prichard-al/industrial-warehouse-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 8 imp)",1,8,1
+/saraland-al/top-rated-house-cleaning/,/saraland-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 7 imp)",1,7,1
+/stapleton-al/laundry-services/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 7 imp)",1,7,1
+/theodore-al/window-cleaning/,/theodore-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 6 imp)",1,6,1
+/gulf-shores-al/best-house-cleaning/,/gulf-shores-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 5 imp)",1,5,1
+/saraland-al/affordable-laundry-services/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 5 imp)",1,5,1
+/stockton-al/affordable-airbnb-vacation-rental-management/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 5 imp)",1,5,1
+/orange-beach-al/top-rated-janitorial-cleaning-services/,/orange-beach-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",1,4,1
+/saraland-al/best-industrial-warehouse-cleaning/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",1,4,1
+/saraland/carpet-cleaning/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",1,4,1
+/spanish-fort-al/affordable-laundry-services/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",1,4,1
+/spanish-fort-al/best-carpet-cleaning/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 4 imp)",1,4,1
+/citronelle-al/post-construction-cleanup/,/saraland-al/post-construction-cleanup/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/midtown-mobile/laundry-services/,/midtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/prichard-al/best-industrial-warehouse-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/saraland-al/top-rated-office-janitorial-services/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/silverhill-al/best-window-cleaning/,/fairhope-al/window-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/stockton-al/affordable-laundry-services/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 3 imp)",1,3,1
+/gulf-shores-al/property-management-janitorial/,/gulf-shores-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 2 imp)",1,2,1
+/spanish-fort-al/floor-stripping-waxing/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 2 imp)",1,2,1
+/theodore-al/affordable-floor-stripping-waxing/,/theodore-al/floor-stripping-waxing/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 2 imp)",1,2,1
+/grand-bay-al/best-medical-dental-facility-cleaning/,/grand-bay-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",1,1,1
+/grand-bay/deep-cleaning/,/grand-bay-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",1,1,1
+/irvington-al/vacation-rental-cleaning/,/grand-bay-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",1,1,1
+/lillian-al/about/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",1,1,1
+/satsuma/church-worship-center-cleaning/,/satsuma-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (1 clicks, 1 imp)",1,1,1
+/silverhill-al/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent Baldwin community consolidated into Fairhope Eastern Shore hub,0,4449,1
+/vacation-rental-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root service URL,0,3148,1
+/spanish-fort/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,0,2495,1
+/move-out-cleaning/,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root move-out cleaning URL,0,2146,1
+/move-in-cleaning/,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root move-in cleaning URL,0,2129,1
+/mobile-al/gym-fitness-center-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 1559 imp)",0,1559,1
+/mobile-al/medical-dental-facility-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 1130 imp)",0,1130,1
+/carpet-cleaning/,/services/carpet-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root carpet cleaning URL,0,1059,1
+/mobile-al/carpet-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 649 imp)",0,649,1
+/saraland/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Saraland URL without -al suffix,0,394,1
+/mobile-al/move-in-cleaning/,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Mobile Move-In alias consolidated into Mobile Move-In & Move-Out Cleaning,0,378,1
+/theodore/,/theodore-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Theodore URL without -al suffix,0,367,1
+/satsuma/,/satsuma-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Satsuma URL without -al suffix,0,315,1
+/mobile-al/property-maintenance/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 314 imp)",0,314,1
+/services/commercial-cleaning/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,307,1
+/mobile-al/airbnb-vacation-rental-management/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 301 imp)",0,301,1
+/silverhill-al/janitorial-cleaning-services/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 288 imp)",0,288,1
+/summerdale-al/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 279 imp)",0,279,1
+/mobile-al/Detailing-Mobile-AL/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 268 imp)",0,268,1
+/mobile-al/janitorial-cleaning-services/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 262 imp)",0,262,1
+/services/vacation-rental-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,247,1
+/services/airbnb-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,231,1
+/airbnb-cleaning.html,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 209 imp)",0,209,1
+/carpet-cleaning.html,/services/carpet-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 207 imp)",0,207,1
+/vacation-rental-cleaning.html,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 194 imp)",0,194,1
+/daphne/vacation-rental-cleaning/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 187 imp)",0,187,1
+/fairhope.html,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 177 imp)",0,177,1
+/daphne/house-cleaning/,/daphne-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 174 imp)",0,174,1
+/spanish-fort/deep-cleaning/,/spanish-fort-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 167 imp)",0,167,1
+/services/gym-fitness-center-cleaning/,/services/janitorial-cleaning-services/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 164 imp)",0,164,1
+/mobile-al/office-janitorial-services/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 144 imp)",0,144,1
+/daphne/deep-cleaning/,/daphne-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 143 imp)",0,143,1
+/daphne/move-in-out/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 141 imp)",0,141,1
+/lillian-al/move-out-cleaning/,/foley-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 140 imp)",0,140,1
+/pressure-washing/,/services/pressure-washing/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root pressure washing URL,0,140,1
+/mobile-al/solar-panel-cleaning/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 135 imp)",0,135,1
+/foley-al/move-in-cleaning/,/foley-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 131 imp)",0,131,1
+/downtown-mobile/move-in-out/,/downtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 128 imp)",0,128,1
+/fairhope/airbnb-cleaning/,/fairhope-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 127 imp)",0,127,1
+/fairhope/move-in-out/,/fairhope-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 125 imp)",0,125,1
+/fort-morgan/,/fort-morgan-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,0,124,1
+/semmes-al/affordable-laundry-services/,/semmes-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 122 imp)",0,122,1
+/fairhope/vacation-rental-cleaning/,/fairhope-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 114 imp)",0,114,1
+/lillian-al/pressure-washing/,/foley-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 113 imp)",0,113,1
+/prichard-al/pressure-washing/,/mobile-al/pressure-washing/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 112 imp)",0,112,1
+/move-in-cleaning.html,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 110 imp)",0,110,1
+/spanish-fort-al/top-rated-luxury-estate-cleaning/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 110 imp)",0,110,1
+/fairhope/deep-cleaning/,/fairhope-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 107 imp)",0,107,1
+/spanish-fort/move-in-out/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 107 imp)",0,107,1
+/stapleton-al/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 107 imp)",0,107,1
+/daphne-al/property-management-janitorial/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 101 imp)",0,101,1
+/daphne/commercial-cleaning/,/daphne-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 99 imp)",0,99,1
+/fairhope-al/blog/how-to-prepare-for-move-out-cleaning-fairhope-al/,/guides/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 97 imp)",0,97,1
+/fairhope/airbnb-vacation-rental-management/,/fairhope-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 95 imp)",0,95,1
+/spanish-fort/house-cleaning/,/spanish-fort-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 92 imp)",0,92,1
+/prichard-al/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent Mobile metro community consolidated into Mobile hub,0,91,1
+/bay-minette-al/airbnb-vacation-rental-management/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 89 imp)",0,89,1
+/chunchula-al/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"North Mobile County community (9,056 legacy internal links in GSC) consolidated into Saraland hub",0,87,1
+/tillmans-corner-al/gym-fitness-center-cleaning/,/theodore-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 87 imp)",0,87,1
+/midtown-mobile.html,/midtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 82 imp)",0,82,1
+/prichard-al/house-cleaning/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 82 imp)",0,82,1
+/daphne-al/vacation-rental-cleaning/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 79 imp)",0,79,1
+/west-mobile-al/gym-fitness-center-cleaning/,/west-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 78 imp)",0,78,1
+/midtown-mobile-al/gym-fitness-center-cleaning/,/midtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 73 imp)",0,73,1
+/daphne-al/blog/how-to-prepare-for-move-out-cleaning-daphne-al/,/guides/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 71 imp)",0,71,1
+/mobile/vacation-rental-cleaning/,/mobile-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 69 imp)",0,69,1
+/saint-elmo-al/,/grand-bay-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Adjacent SW Mobile County community (9,103 legacy internal links in GSC) consolidated into Grand Bay hub",0,68,1
+/citronelle-al/carpet-cleaning/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 67 imp)",0,67,1
+/daphne-al/best-commercial-cleaning/,/daphne-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 67 imp)",0,67,1
+/fairhope-al/affordable-move-in-cleaning/,/fairhope-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 67 imp)",0,67,1
+/mobile/deep-cleaning/,/mobile-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 66 imp)",0,66,1
+/daphne-al/top-rated-luxury-estate-cleaning/,/daphne-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 65 imp)",0,65,1
+/orange-beach-al/medical-dental-facility-cleaning/,/orange-beach-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 65 imp)",0,65,1
+/bay-minette-al/affordable-medical-dental-facility-cleaning/,/spanish-fort-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 62 imp)",0,62,1
+/gulf-shores/airbnb-vacation-rental-management/,/gulf-shores-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 62 imp)",0,62,1
+/midtown-mobile-al/medical-dental-facility-cleaning/,/midtown-mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 62 imp)",0,62,1
+/gulf-shores/property-maintenance/,/gulf-shores-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,"Historical GSC Mobile/Baldwin/service equity recovery (0 clicks, 61 imp)",0,61,1
+/chickasaw-al/,/saraland-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent North Mobile metro community consolidated into Saraland hub,0,0,1
+/dauphin-island-al/airbnb-cleaning/,/dauphin-island-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Dauphin Island Airbnb alias consolidated into Dauphin Island Vacation Rental Cleaning,0,0,1
+/fairhope-al/airbnb-cleaning/,/fairhope-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Fairhope Airbnb alias consolidated into Fairhope Vacation Rental Cleaning,0,0,1
+/grand-bay/,/grand-bay-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Grand Bay URL without -al suffix,0,0,1
+/gulf-shores-al/airbnb-cleaning/,/gulf-shores-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Gulf Shores Airbnb alias consolidated into Gulf Shores Vacation Rental Cleaning,0,0,1
+/gutter-cleaning/,/services/gutter-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root gutter cleaning URL,0,0,1
+/maid-service/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root maid service URL,0,0,1
+/mobile-al/about/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy city subpage earning impressions in Dec 29 GSC,0,0,1
+/mobile-al/maid-service/,/mobile-al/house-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Mobile Maid Service alias consolidated into Mobile House Cleaning & Maid Service,0,0,1
+/mobile-al/office-cleaning/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Mobile Office Cleaning alias consolidated into Mobile Commercial Cleaning,0,0,1
+/mobile/,/mobile-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Mobile city URL without -al suffix,0,0,1
+/montrose/,/montrose-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,0,0,1
+/office-cleaning/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root office cleaning URL,0,0,1
+/orange-beach-al/airbnb-cleaning/,/orange-beach-al/vacation-rental-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Orange Beach Airbnb alias consolidated into Orange Beach Vacation Rental Cleaning,0,0,1
+/point-clear/,/point-clear-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy Baldwin city URL without -al suffix,0,0,1
+/quote/,/contact/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy quote URL,0,0,1
+/services/deep-cleaning/,/mobile-al/deep-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,0,1
+/services/move-in-cleaning/,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,0,1
+/services/move-out-cleaning/,/mobile-al/move-out-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,0,1
+/services/office-janitorial-services/,/mobile-al/commercial-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,0,1
+/services/post-construction-cleanup/,/mobile-al/post-construction-cleanup/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Short /services/* route consolidated into flagship Mobile service hub,0,0,1
+/site-map/,/locations/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy HTML site-map URL still earning impressions in Dec 29 GSC (pos 5.0),0,0,1
+/tillmans-corner-al/,/theodore-al/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Adjacent I-10 Mobile community consolidated into Theodore hub,0,0,1
+/window-cleaning/,/services/window-cleaning/,301 (Edge _redirects) + Static Meta-Refresh Fallback,Legacy root window cleaning URL,0,0,1

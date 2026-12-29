@@ -1,0 +1,8 @@
+# Generated static build output (built & deployed automatically via CI/CD)
+/dist/
+
+# Python bytecode & local caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
