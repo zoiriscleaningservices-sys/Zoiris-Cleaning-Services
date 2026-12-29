@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zoiris Living Drop — Official 3D Character Turnaround &amp; Pose Reference Sheet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1228;
+      background-image:
+        linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 24px 28px 28px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(186,230,253,0.18);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .sheet-brand { display: flex; align-items: center; gap: 14px; }
+    .sheet-brand img { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 2px; }
+    .sheet-kicker {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+    .sheet-meta {
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(186,230,253,0.18);
+      background: radial-gradient(circle at 50% 42%, rgba(56,189,248,0.14), rgba(19,24,48,0.92) 72%);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.55;
+      box-shadow: 0 20px 44px -22px rgba(0,0,0,0.65);
+    }
+    .panel canvas { width: 100%; height: 100%; display: block; }
+    .panel-label {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      pointer-events: none;
+    }
+    .panel-tag {
+      background: rgba(19,24,48,0.78);
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      color: #7dd3fc;
+    }
+    .hey-pill {
+      position: absolute;
+      top: 18%;
+      left: 16%;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(186,230,253,0.55);
+      backdrop-filter: blur(8px);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(14,165,233,0.35);
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="sheet-head">
+    <div class="sheet-brand">
+      <img src="/images/zoiris-logo.png" alt="Zoiris Cleaning Services" width="42" height="42" />
+      <div>
+        <div class="sheet-kicker">PROJECT: ZOIRIS · OFFICIAL 3D CHARACTER SHEET</div>
+        <h1>The Living Drop — Turnaround, Expressions &amp; Action Poses</h1>
+      </div>
+    </div>
+    <div class="sheet-meta">
+      <div>SOURCE ASSETS: zoiris-living-drop.glb · zoiris-spray-bottle.glb · zoiris-squeegee.glb</div>
+      <div>OPTICS: PBR KHR_materials_transmission · IOR 1.333 · REAL LOGO DECAL · 100% MODEL CONSISTENCY</div>
+    </div>
+  </header>
+
+  <main class="grid" id="sheet-grid"></main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const PANELS = [
+      { id: "front", label: "01 · FRONT VIEW", tag: "ORTHO 0°", setup: (m) => { m.rotation.set(0, 0, 0); } },
+      { id: "side", label: "02 · SIDE VIEW", tag: "PROFILE 90°", setup: (m) => { m.rotation.set(0, Math.PI * 0.5, 0); } },
+      { id: "threeq", label: "03 · THREE-QUARTER VIEW", tag: "3/4 HERO", setup: (m) => { m.rotation.set(-0.06, -0.58, 0.04); } },
+      { id: "back", label: "04 · BACK VIEW", tag: "REAR 180°", setup: (m) => { m.rotation.set(0, Math.PI, 0); } },
+      {
+        id: "expr", label: "05 · FACIAL EXPRESSIONS", tag: "BLINK · GLANCE · EXCITED",
+        multi: true,
+        setup: (m, b, s, extra) => {
+          // 3 bust expressions rendered side-by-side in one frame
+          extra.setupExpressions();
+        }
+      },
+      {
+        id: "wave", label: "06 · WAVE POSE", tag: "ACT A · GREETING", hey: true,
+        setup: (m) => {
+          m.rotation.set(0, -0.18, 0.05);
+          m.getObjectByName("ArmRightShoulder").rotation.set(-0.35, 0, 1.38);
+          m.getObjectByName("ArmRightForearm").rotation.set(0, 0, 0.72);
+          m.getObjectByName("SmileNormal").scale.set(0.5, 0.5, 0.5);
+          m.getObjectByName("SmileExcited").scale.set(0.65, 0.65, 0.65);
+          m.getObjectByName("SmileExcited").visible = true;
+        }
+      },
+      {
+        id: "spray", label: "07 · SPRAY BOTTLE POSE", tag: "REAL ZOIRIS LOGO",
+        setup: (m, b) => {
+          m.position.set(-0.24, -0.05, 0);
+          m.rotation.set(-0.05, -0.10, 0.04);
+          m.getObjectByName("ArmRightShoulder").rotation.set(-0.62, 0, 0.24);
+          m.getObjectByName("ArmRightForearm").rotation.set(0, 0, -0.95);
+          m.getObjectByName("ArmLeftShoulder").rotation.set(-0.68, 0, 0.35);
+          m.getObjectByName("ArmLeftForearm").rotation.set(0, 0, 1.05);
+          m.getObjectByName("SmileNormal").visible = false;
+          m.getObjectByName("SmileExcited").scale.set(1, 1, 1);
+          m.getObjectByName("SmileExcited").visible = true;
+          b.visible = true;
+          b.position.set(0.38, -0.06, 0.88);
+          b.rotation.set(-0.08, -0.16, 0.04);
+          b.scale.setScalar(1.18);
+          b.getObjectByName("SprayTrigger").rotation.x = -0.32;
+        }
+      },
+      {
+        id: "float", label: "08 · FLOATING & SQUEEGEE", tag: "ACT E · WIPE POSE",
+        setup: (m, b, s) => {
+          m.position.set(-0.18, 0.06, 0);
+          m.rotation.set(-0.06, 0.24, -0.12);
+          m.getObjectByName("ArmRightShoulder").rotation.set(-0.78, 0, 0.48);
+          m.getObjectByName("ArmRightForearm").rotation.set(0, 0, -0.55);
+          m.getObjectByName("ArmLeftShoulder").rotation.set(-0.42, 0, 0.20);
+          m.getObjectByName("ArmLeftForearm").rotation.set(0, 0, 0.45);
+          m.getObjectByName("SmileNormal").visible = false;
+          m.getObjectByName("SmileExcited").scale.set(0.95, 0.95, 0.95);
+          m.getObjectByName("SmileExcited").visible = true;
+          s.visible = true;
+          s.position.set(0.30, 0.12, 0.92);
+          s.rotation.set(-0.14, 0.18, -0.34);
+          s.scale.setScalar(1.22);
+        }
+      }
+    ];
+
+    const loader = new GLTFLoader();
+    const loadGLB = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+    const q = "?t=" + Date.now();
+    const [dropG, bottleG, sqG] = await Promise.all([
+      loadGLB("/assets/models/zoiris-living-drop.glb" + q),
+      loadGLB("/assets/models/zoiris-spray-bottle.glb" + q),
+      loadGLB("/assets/models/zoiris-squeegee.glb" + q),
+    ]);
+
+    // Single shared WebGLRenderer -> crisp 2D canvas snapshots (1 WebGL context total, 100% browser-safe!)
+    const sharedRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+    sharedRenderer.setPixelRatio(2);
+    sharedRenderer.setSize(420, 372, false);
+    sharedRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    sharedRenderer.toneMappingExposure = 1.25;
+    const pmrem = new THREE.PMREMGenerator(sharedRenderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const grid = document.getElementById("sheet-grid");
+    for (const p of PANELS) {
+      const card = document.createElement("section");
+      card.className = "panel";
+      const cvs = document.createElement("canvas");
+      cvs.width = 840;
+      cvs.height = 744;
+      card.appendChild(cvs);
+      if (p.hey) {
+        const pill = document.createElement("div");
+        pill.className = "hey-pill";
+        pill.textContent = "HEY!";
+        card.appendChild(pill);
+      }
+      const lbl = document.createElement("div");
+      lbl.className = "panel-label";
+      lbl.innerHTML = `<span>${p.label}</span><span class="panel-tag">${p.tag}</span>`;
+      card.appendChild(lbl);
+      grid.appendChild(card);
+
+      const scene = new THREE.Scene();
+      scene.environment = envTex;
+      scene.environmentIntensity = 1.15;
+
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x161d3d, 1.4));
+      const key = new THREE.DirectionalLight(0xffffff, 2.35);
+      key.position.set(-4, 5.5, 7);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x38bdf8, 3.0);
+      rim.position.set(5, 3.5, -5);
+      scene.add(rim);
+      const fill = new THREE.PointLight(0x5b46e8, 10, 18, 1.5);
+      fill.position.set(-4.5, -2, 4);
+      scene.add(fill);
+
+      const cam = new THREE.PerspectiveCamera(32, 420 / 372, 0.1, 40);
+      cam.position.set(0, 0.12, p.multi ? 7.6 : 5.4);
+
+      const m = dropG.scene.clone(true);
+      const b = bottleG.scene.clone(true);
+      const s = sqG.scene.clone(true);
+      b.visible = false;
+      s.visible = false;
+
+      if (p.multi) {
+        const m1 = dropG.scene.clone(true);
+        m1.position.set(-1.35, -0.05, 0); m1.scale.setScalar(0.56);
+        m1.getObjectByName("EyelidLeft").scale.set(1, 0.96, 1);
+        m1.getObjectByName("EyelidRight").scale.set(1, 0.96, 1);
+
+        const m2 = dropG.scene.clone(true);
+        m2.position.set(0, -0.05, 0.12); m2.scale.setScalar(0.58); m2.rotation.set(0, 0.24, -0.06);
+        m2.getObjectByName("PupilLeft").position.set(0.032, 0.02, 0);
+        m2.getObjectByName("PupilRight").position.set(0.032, 0.02, 0);
+        m2.getObjectByName("BrowRight").position.y = 0.40;
+
+        const m3 = dropG.scene.clone(true);
+        m3.position.set(1.35, 0.05, 0); m3.scale.setScalar(0.56); m3.rotation.set(-0.04, -0.14, 0.04);
+        m3.getObjectByName("SmileNormal").visible = false;
+        m3.getObjectByName("SmileExcited").scale.set(1, 1, 1);
+        m3.getObjectByName("SmileExcited").visible = true;
+        m3.getObjectByName("BrowLeft").position.y = 0.40;
+        m3.getObjectByName("BrowRight").position.y = 0.40;
+        scene.add(m1, m2, m3);
+      } else {
+        scene.add(m, b, s);
+        p.setup(m, b, s);
+      }
+
+      sharedRenderer.clear();
+      sharedRenderer.render(scene, cam);
+      const ctx2d = cvs.getContext("2d");
+      ctx2d.drawImage(sharedRenderer.domElement, 0, 0, 840, 744);
+    }
+    pmrem.dispose();
+    sharedRenderer.dispose();
+    window.__referenceSheetReady = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!-- PROJECT: ZOIRIS — THE LIVING DROP (Homepage Interactive 3D Mascot Experiment ONLY) -->
+<div id="z-living-drop-root" class="z-drop-root" aria-label="Zoiris Living Drop interactive 3D mascot experience">
+  <canvas id="z-drop-water" class="z-drop-layer z-drop-water-canvas" aria-hidden="true"></canvas>
+  <canvas id="z-drop-3d" class="z-drop-layer z-drop-3d-canvas" aria-hidden="true"></canvas>
+
+  <div id="z-drop-bubble" class="z-drop-bubble" aria-hidden="true">
+    <span id="z-drop-bubble-text" class="z-drop-bubble-text">HEY!</span>
+    <span class="z-drop-bubble-tail"></span>
+  </div>
+
+  <button id="z-drop-hitbox" type="button" class="z-drop-hitbox" aria-label="Interact with Zoiris Living Drop mascot (click for reaction or spin)"></button>
+
+  <div id="z-drop-hud" class="z-drop-hud" role="region" aria-label="Living Drop controls">
+    <span class="z-drop-dot" aria-hidden="true"></span>
+    <span id="z-drop-act-label" class="z-drop-act-label">Act 1 · Greeting</span>
+    <button id="z-drop-sound-btn" type="button" class="z-drop-ctrl-btn" aria-pressed="false" data-sound="off" aria-label="Toggle Living Drop sound effects">
+      <span class="z-drop-sound-txt">Sound Off</span>
+    </button>
+    <button id="z-drop-toggle-btn" type="button" class="z-drop-ctrl-btn" aria-pressed="false" aria-label="Hide or show Living Drop mascot">Hide</button>
+  </div>
+
+  <div id="z-drop-fallback" class="z-drop-fallback" aria-hidden="true">
+    <span class="z-drop-fallback-orb"></span>
+    <span>Zoiris Living Drop · Reduced-Motion Mode</span>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+(function(){
+  if (window.__zDropBootScheduled) return;
+  window.__zDropBootScheduled = true;
+  var booted = false;
+  var evs = ["pointermove", "pointerdown", "touchstart", "scroll", "wheel", "keydown"];
+  function boot() {
+    if (booted) return;
+    booted = true;
+    evs.forEach(function (e) { window.removeEventListener(e, boot); });
+    var ver = "{{LIVING_DROP_VERSION}}";
+    import("/assets/js/living-drop-experience.js?v=" + ver)
+      .then(function (m) {
+        if (m && typeof m.mountLivingDropExperience === "function") {
+          m.mountLivingDropExperience({ version: ver });
+        }
+      })
+      .catch(function () {
+        var r = document.getElementById("z-living-drop-root");
+        if (r) r.classList.add("z-drop-reduced");
+      });
+  }
+  evs.forEach(function (e) { window.addEventListener(e, boot, { passive: true, once: true }); });
+  window.addEventListener("load", function () {
+    setTimeout(boot, 4200);
+  }, { once: true });
+})();
+</script>

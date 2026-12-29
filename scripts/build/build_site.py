@@ -41,13 +41,20 @@ SHARED_DEP_FILES = [
     os.path.join(SRC_DIR, "components", "quote_section.html"),
     os.path.join(SRC_DIR, "components", "mobile_cta_bar.html"),
     os.path.join(SRC_DIR, "components", "service_standards_block.html"),
+    os.path.join(SRC_DIR, "components", "living_drop_experience.html"),
     os.path.join(DATA_DIR, "business.json"),
     os.path.abspath(__file__),
 ]
 
 # Shared assets referenced with a content-hash query (?v=) so a deploy can never be paired with a stale
 # browser/CDN-cached stylesheet or script (GitHub Pages serves assets with max-age=600 under a fixed name).
-VERSIONED_ASSETS = ["/assets/css/base.css", "/assets/css/zoiris-enhancements.css", "/assets/js/zoiris.js", "/assets/js/zoiris-satellite.js"]
+VERSIONED_ASSETS = [
+    "/assets/css/base.css",
+    "/assets/css/zoiris-enhancements.css",
+    "/assets/js/zoiris.js",
+    "/assets/js/zoiris-satellite.js",
+    "/assets/js/living-drop-experience.js",
+]
 SHARED_DEP_FILES += [os.path.join(PUBLIC_DIR, *a.strip("/").split("/")) for a in VERSIONED_ASSETS]
 
 
@@ -569,6 +576,14 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     quote_comp = read_text(os.path.join(SRC_DIR, "components", "quote_section.html"))
     mobile_bar_comp = read_text(os.path.join(SRC_DIR, "components", "mobile_cta_bar.html"))
     footer_comp = read_text(os.path.join(SRC_DIR, "components", "footer.html"))
+    living_drop_assets = [
+        os.path.join(PUBLIC_DIR, "assets", "js", "living-drop-experience.js"),
+        os.path.join(PUBLIC_DIR, "assets", "models", "zoiris-living-drop.glb"),
+        os.path.join(PUBLIC_DIR, "assets", "models", "zoiris-spray-bottle.glb"),
+        os.path.join(PUBLIC_DIR, "assets", "models", "zoiris-squeegee.glb"),
+    ]
+    living_drop_ver = sha256_bytes(b"".join(open(p, "rb").read() for p in living_drop_assets if os.path.exists(p)))[:10]
+    living_drop_comp = read_text(os.path.join(SRC_DIR, "components", "living_drop_experience.html")).replace("{{LIVING_DROP_VERSION}}", living_drop_ver)
 
     def render_nav_and_footer(nav_loc, is_home=False):
         lang_toggle = (
@@ -750,6 +765,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             "og": [og_img, og_alt], "hero": [hero_desk, hero_mob], "geo": [geo_place, geo_lat, geo_lng],
             "bc": breadcrumbs, "faqs": faqs, "quote": include_quote, "standards": standards_html, "ga4": ga4_script,
             "nav_loc": nav_loc["slug"] if nav_loc else "", "nav_spokes": len(nav_loc["spokes"]) if nav_loc else len(active_locations),
+            "living_drop_ver": living_drop_ver if url_path == "/" else "",
             "svc": {k: service_obj.get(k) for k in ("slug", "name", "kicker")} if service_obj else None,
             "city": {k: city_obj.get(k) for k in ("slug", "name", "county", "geo", "verifiedOperationalCoverage")} if city_obj else None,
         })
@@ -803,6 +819,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{QUOTE_SECTION_HTML}}", quote_comp if include_quote else "")
             .replace("{{FOOTER_HTML}}", ftr)
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
+            .replace("{{LIVING_DROP_HTML}}", living_drop_comp if url_path == "/" else "")
         )
 
         writer.write(out_f, re.sub(r'\sid=""', "", dedupe_svg_ids(doc)), fingerprint=fp, meta=page_meta)
