@@ -1,6 +1,6 @@
 # MASTER EXECUTION STATUS — Zoiris 100K+ SEO Platform
 
-_Last updated: 2026-12-29 (Final 100% Controllable Engineering Pass). Resume from **"Next exact action"** at the bottom._
+_Last updated: 2026-12-29 (UI Redesign + 437-Page Mobile & Baldwin Hyper-Local Expansion Deployed & Verified). Resume from **"Next exact action"** at the bottom._
 
 ## Phase ledger (Phases 1–20)
 
@@ -11,15 +11,15 @@ _Last updated: 2026-12-29 (Final 100% Controllable Engineering Pass). Resume fro
 | 3 | Secure SEO Command Center | **DONE (GitHub Pages + Worker code)** / BLOCKED (Cloudflare Access app) | Dashboard removed from public build (`dist-private/` only); prod `/serp-command-center/` + `/private-data/*.json` → 404. Worker enforces Cloudflare Access JWT (RS256/JWKS/aud/iss/exp, fail-closed) — 29/29 unit + 11/11 integration tests pass |
 | 4 | Indexing & technical audit | **DONE** | `seo/audit/INDEXING_AUDIT.md`, `MASTER_SEO_AUDIT.md`, `data/gsc/indexing_snapshots.csv` |
 | 5 | 50-state geographic intelligence | **DONE** | `data/geo/` — 51 states/DC, 3,144 counties, 925 metros, 32,041 places, 33,642 ZCTAs, 6,434 AL GNIS communities; official Census/GNIS coordinates synced to all 19 verified communities |
-| 6 | Verified coverage database | **DONE** (owner sign-off pending) | `data/coverage/market_coverage_al.csv` — 21 VERIFIED_ACTIVE, 431 UNVERIFIED, 463 INACTIVE |
-| 7 | 100k+ opportunity graph | **DONE** | 125,058 records (PUBLISHED: 205, ELIGIBLE_NEEDS_CONTENT: 147, RESEARCH_ONLY: 124,706; 0 held noindex); ~17.5 s, 291.7 MB peak |
+| 6 | Verified coverage database | **DONE** (owner sign-off pending) | `data/coverage/market_coverage_al.csv` — **49 VERIFIED_ACTIVE** (2 counties + 47 Mobile & Baldwin communities), 425 UNVERIFIED, 449 INACTIVE |
+| 7 | 100k+ opportunity graph | **DONE** | **125,289 records** (PUBLISHED: 473, ELIGIBLE_NEEDS_CONTENT: 233, RESEARCH_ONLY: 124,583; 0 held noindex); ~17.2 s, 292.3 MB peak |
 | 8 | Competitive / SERP engine | **DONE (controlled manual)** / BLOCKED (paid API) | `scripts/serp/serp_engine.py`, **164 verified observations across 21 commercial keywords, 10 cities, 23 competitors, 43 alerts**; DataForSEO adapter refuses without credentials |
-| 9 | Quality scoring & publication gates | **DONE** | `scripts/quality/score_pages.py` — **149/149 verified pages PASS (`>= 85`, min score `95.3/100`), 0 held noindex** |
-| 10 | Static generation upgrade | **DONE** | `scripts/build/build_site.py` — 149 pages rendered, coverage + quality gates, content-hash `?v=` asset cache-busting, lean structured JSON (`data/locations/*.json` cut from 9.9 MB → 1.9 MB) |
+| 9 | Quality scoring & publication gates | **DONE** | `scripts/quality/score_pages.py` — **437/437 verified pages PASS (`>= 85`, min score `95.2/100`), 0 held noindex** |
+| 10 | Static generation upgrade | **DONE** | `scripts/build/build_site.py` — **437 pages** rendered in ~2.5 s, coverage + quality gates, content-hash `?v=` asset cache-busting, ZIP hub & 40 ZCTA templates, clean modular data |
 | 11 | R2 publishing + Worker routing | **DONE (local/staging)** / BLOCKED (prod creds) | `workers/site-router/` 29/29 unit + 11/11 integration; `scripts/deploy/r2_publish.py` 13/13; `.github/workflows/cloudflare-deploy.yml` ready |
 | 12 | Incremental builds & caching | **DONE** | Manifest + fingerprints; 7/7 dependency tests; no-change pass 0 rendered / 0 written (~0.2 s) |
-| 13 | Segmented sitemaps | **DONE** | 5 child sitemaps, **149 canonical indexable URLs**; 50k-URL/50 MB split tested (120k URLs) |
-| 14 | Mobile & Baldwin page improvements | **DONE** | Migrations 001–003 + **all 89 legacy city×service pages upgraded** into bespoke, hyper-local structured templates (`>= 95.3/100` quality score); 18 broken hub satellite-map buttons wired up; official Census/GNIS coordinates synced |
+| 13 | Segmented sitemaps | **DONE** | **6 child sitemaps** (incl. `alabama-zips-001.xml`), **437 canonical indexable URLs**; 50k-URL/50 MB split tested (120k URLs) |
+| 14 | Mobile & Baldwin page improvements | **DONE** | Migrations 001–004 + light/rounded UI overhaul + auto-loading live satellite maps + sleek compact footer + **28 new Mobile & Baldwin neighborhood/town hubs, 213 new bespoke service×location spokes, 40 Census ZCTA ZIP pages + `/zip/`, and 6 new Gulf Coast guides** |
 | 15 | Expand verified AL markets | BLOCKED (owner) | No new market beyond Mobile & Baldwin has operational coverage evidence; 431 AL markets remain UNVERIFIED research only |
 | 16 | Metadata, schema, internal linking | **DONE** | QA checks #1–33 + CSS coverage across all 149 built pages pass; 0 AggregateRating; breadcrumbs + related guides + hub/spoke links verified |
 | 17 | GA4 & lead attribution | **DONE (code)** / BLOCKED (Measurement ID) | 7 zero-PII `dataLayer`/`gtag` events verified (QA #33); awaits real GA4 Measurement ID in `data/business.json` for live GA4 delivery |
@@ -31,13 +31,13 @@ _Last updated: 2026-12-29 (Final 100% Controllable Engineering Pass). Resume fro
 
 | Suite | Result |
 |---|---|
-| XML sitemap validation (149 indexable URLs across 5 child sitemaps) | **PASS** |
+| XML sitemap validation (437 indexable URLs across 6 child sitemaps) | **PASS** |
 | SEO QA gate (25 core + 8 extended checks) | **PASS** |
-| CSS class coverage (templates + ALL 149 built dist HTML pages vs shipped CSS) | **PASS (0 missing)** |
+| CSS class coverage (templates + ALL 437 built dist HTML pages vs shipped CSS) | **PASS (0 missing)** |
 | Sitemap segmentation (120k URLs, byte-limit split) | **PASS** |
 | Worker unit tests | **29/29 PASS** |
 | R2 publisher tests (SigV4, delta, rollback) | **13/13 PASS** |
-| Staging publish (local R2-compatible bucket) | **PASS (448 objects)** |
+| Staging publish (local R2-compatible bucket) | **PASS (737 objects)** |
 | Worker + R2 integration over real build | **11/11 PASS** |
 | Incremental build dependency tests | **7/7 PASS** |
 | Empty `id=""` attributes in dist | **0** |
@@ -68,10 +68,10 @@ _Last updated: 2026-12-29 (Final 100% Controllable Engineering Pass). Resume fro
 | Optional Paid APIs | DataForSEO/SerpApi credentials for automated weekly SERP tracking; Search Console API service account for query×page automation |
 
 ## Deployment status
-- **GitHub Pages production:** commit `459f0d0` deployed (CI Run `#8` green: 57 s build/QA, 9 s deploy) and fully verified live — 149/149 canonical URLs in sitemaps, 100/100/100/100 Lighthouse scores with `CLS = 0` on Mobile & Desktop across `/`, `/mobile-al/house-cleaning/`, and `/daphne-al/`, wired satellite-map buttons, and Search Console `sitemap-index.xml` refreshed.
+- **GitHub Pages production:** commits `3b89262` & `17a733c` deployed (CI Run `#11` green: 1 m 2 s build/QA, 10 s deploy) and fully verified live — **437/437 canonical URLs** across **6 child sitemaps** (all 6 `Success` in GSC, incl. `alabama-zips-001.xml` with 41 URLs), **100/100/100/100 Lighthouse + 3/3 Agentic Browsing + CLS 0** on Mobile & Desktop across `/` and `/cottage-hill-mobile-al/house-cleaning/`, live auto-loading Google Satellite Maps, light rounded UI with zero hero corner brackets, smooth scroll reveals, and sleek compact footer.
 - **Cloudflare:** complete Worker + R2 publisher + staging workflow verified locally, awaiting owner credentials & DNS authorization.
 
 ## Next exact action
-1. (Done) CI Run `#8` green, live production verified, post-fix PageSpeed Insights confirmed 100/100/100/100 + CLS 0 across Mobile & Desktop, and `sitemap-index.xml` refreshed in Google Search Console.
+1. (Done) CI Run `#11` green, live production verified across Desktop & Mobile, post-expansion PageSpeed Insights confirmed 100/100/100/100 + 3/3 Agentic Browsing + CLS 0, and all 6/6 sitemaps `Success` in Google Search Console.
 2. When the owner supplies the external items listed above (GA4 Measurement ID, Cloudflare credentials/DNS authorization, coverage confirmation, optional paid APIs), execute the matching activation steps (`data/business.json` GA4 ID, `cloudflare-deploy.yml` staging → production dispatch, coverage/repo visibility updates).
-3. Re-export Google Search Console in ~28 days and run `python scripts/gsc/gsc_report.py` to measure organic impression, click, and ranking progress across all 149 canonical URLs.
+3. Re-export Google Search Console in ~28 days and run `python scripts/gsc/gsc_report.py` to measure organic impression, click, and ranking progress across all 437 canonical URLs.

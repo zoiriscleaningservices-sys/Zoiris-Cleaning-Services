@@ -4,8 +4,8 @@
 ## Production build (real site)
 | Metric | Value |
 | :--- | :--- |
-| Pages rendered (clean build) | 437 in ~1.519 s (single process) |
-| No-change incremental rebuild | 11 pages rendered / 11 files written last run; dependency test suite: 0 rendered, 0 written, ~0.2-0.3 s |
+| Pages rendered (clean build) | 437 in ~13.018 s (single process) |
+| No-change incremental rebuild | 437 pages rendered / 1 files written last run; dependency test suite: 0 rendered, 0 written, ~0.2-0.3 s |
 | One city-service page edited | exactly 1 page re-rendered (test) |
 | One service's process data edited | only that service's 17 dependent pages re-rendered (test) |
 | Shared component edited | all pages re-rendered (test) |
@@ -42,5 +42,9 @@
 | 2026-12-29 | `post_cls_a11y_fix` | `/mobile-al/house-cleaning/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0 | 0.3 s |
 | 2026-12-29 | `post_cls_a11y_fix` | `/daphne-al/` | mobile | **100** | **100** | **100** | **100** | 1.1 s | 1.4 s | 0 ms | 0 | 1.1 s |
 | 2026-12-29 | `post_cls_a11y_fix` | `/daphne-al/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0 | 0.3 s |
+| 2026-12-29 | `post_437_ui_overhaul` | `/` | mobile | **100** | **100** | **100** | **100** | 1.1 s | 1.1 s | 0 ms | 0 | 1.2 s |
+| 2026-12-29 | `post_437_ui_overhaul` | `/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 0 ms | 0 | 0.5 s |
+| 2026-12-29 | `post_437_ui_overhaul` | `/cottage-hill-mobile-al/house-cleaning/` | mobile | **100** | **100** | **100** | **100** | 0.9 s | 1.2 s | 0 ms | 0 | 1.1 s |
+| 2026-12-29 | `post_437_ui_overhaul` | `/cottage-hill-mobile-al/house-cleaning/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0 | 0.5 s |
 
 - **Lighthouse defects remediated after baseline run:** (1) Preloaded the 3 `-s.p.woff2` web fonts in `base.html` to eliminate the `0.113–0.129` Mobile font-swap CLS on inner pages; (2) Increased footer contact link touch-target height/spacing (`min-h-[36px]`) across all 149 pages; (3) Fixed the purple-on-dark contrast issue on the `"Expanded Verified Mobile County Coverage"` bar; (4) Eliminated startup forced reflow in `zoiris.js`. Remaining GitHub Pages 10-minute asset cache TTL (`207–269 KiB` savings) is resolved automatically upon Cloudflare R2 + Worker migration.

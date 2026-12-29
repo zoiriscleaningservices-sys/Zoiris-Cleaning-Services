@@ -87,3 +87,17 @@ Per Phase 6 requirements, we evaluated GitHub Pages against commercial static ed
 | Google PageSpeed Insights (`/mobile-al/house-cleaning/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0** (down from 0.113), 3/3 Agentic Browsing |
 | Google PageSpeed Insights (`/daphne-al/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0** (down from 0.129), 3/3 Agentic Browsing |
 | Google Search Console Sitemaps | `sitemap-index.xml` resubmitted (`Success`; async crawl rolling up child `alabama-service-locations-001.xml` from 11 → 99 URLs) |
+
+### Phase II UI Redesign & 437-Page Hyper-Local Expansion (commits `3b89262`, `17a733c`, CI Runs `#10` & `#11`)
+| Check | Result |
+|---|---|
+| CI Run `#10` (`3b89262`) & Run `#11` (`17a733c`) | `build-and-validate` ✅ 1 m 2 s, `deploy` ✅ 10 s (1 m 31 s total) |
+| Segmented XML sitemaps live | **437 canonical URLs** across **6 child sitemaps** (`alabama-pages-001.xml`: 9, `alabama-services-001.xml`: 14, `alabama-locations-001.xml`: **49**, `alabama-service-locations-001.xml`: **312**, `alabama-zips-001.xml`: **41**, `resources-001.xml`: **12**) |
+| Homepage UI overhaul (`/`, Desktop `1280px` & Mobile `390px`) | 0 hero corner-bracket overlays, lighter luminous hero scrims, rounded cards/buttons, GPU-composited scroll reveals (0 shaking, CLS 0), compact 3-column footer (`382.5px` desktop), `0` horizontal mobile overflow (`375px <= 390px`) |
+| Live Google Satellite Map (`#areas` + city/ZIP hubs) | Auto-mounts on scroll (`iframe[src*="maps.google.com"]` count = 1); all 4 ARIA region tabs (`Mobile Metro`, `Eastern Shore`, `Beaches & Islands`, `Neighborhoods`) + destination pills (e.g., `Daphne`, `Fairhope`, `Cottage Hill`) update map `src` and destination card cleanly |
+| ZIP Checker (`#zip-check`) | Entering `36609` confirms `Cottage Hill & West Mobile, AL` with direct link to `/zip/36609/`; all 40 Mobile & Baldwin ZCTAs verified |
+| Legacy GSC Equity Reclamation | **25** prior redirect routes reclaimed as live HTTP `200` canonical community/service pages + **25** legacy redirects upgraded to exact closer pages + **179** clean 1-hop redirects |
+| Quality Gate (`scripts/quality/score_pages.py`) | **437 / 437 PASS** (`min_score = 95.2/100`, `0` pages held `noindex`, `0` missing CSS classes, `33/33` SEO checks) |
+| Google PageSpeed Insights (`/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0**, **TBT = 0 ms**, **Agentic Browsing 3/3** (Mobile LCP `1.1 s`, Desktop LCP `0.3 s`) |
+| Google PageSpeed Insights (`/cottage-hill-mobile-al/house-cleaning/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0**, **TBT = 0 ms**, **Agentic Browsing 3/3** (Mobile LCP `1.2 s`, Desktop LCP `0.4 s`) |
+| Google Search Console Sitemaps | All **6/6** child sitemaps under `sitemap-index.xml` show `Success` (`Dec 29, 2026`), including `alabama-zips-001.xml` (`41` discovered URLs) |

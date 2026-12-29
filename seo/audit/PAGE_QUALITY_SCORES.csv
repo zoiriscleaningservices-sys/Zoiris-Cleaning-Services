@@ -8,7 +8,7 @@ url,kind,score,gate_decision,final_publication,service_availability,distinct_int
 /services/,core,98.2,PUBLISH,PUBLISH,25,15,18.2,10,8,7,10.0,5,0.273,0.32,/about/,
 /spanish-fort-al/move-out-cleaning/,service_location,98.3,PUBLISH,PUBLISH,25,15,18.3,10,8,7.0,10.0,5,0.274,0.34,/grand-bay-al/move-out-cleaning/,
 /orange-beach-al/house-cleaning/,service_location,99.0,PUBLISH,PUBLISH,25,15,19.0,10,8,7.0,10.0,5,0.286,0.31,/grand-bay-al/house-cleaning/,
-/,core,100.0,PUBLISH,PUBLISH,25,15,20.0,10,8,7,10.0,5,0.756,0.132,/about/,
+/,core,100.0,PUBLISH,PUBLISH,25,15,20.0,10,8,7,10.0,5,0.76,0.131,/about/,
 /Gallery/,core,100.0,PUBLISH,PUBLISH,25,15,20.0,10,8,7,10.0,5,0.478,0.031,/,
 /about/,core,100.0,PUBLISH,PUBLISH,25,15,20.0,10,8,7,10.0,5,0.39,0.32,/services/,
 /bay-minette-al/,location_hub,100.0,PUBLISH,PUBLISH,25,15,20.0,10,8,7.0,10.0,5,0.688,0.047,/summerdale-al/,
