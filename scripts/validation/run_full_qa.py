@@ -49,6 +49,7 @@ def main():
     steps = []
     steps.append(run("XML sitemap validation", [PY, "scripts/validation/validate_sitemaps.py"]))
     steps.append(run("SEO QA gate (25 core + extended checks)", [PY, "scripts/validation/seo_qa_gate.py"]))
+    steps.append(run("CSS class coverage (templates vs shipped CSS)", [PY, "scripts/validation/check_css_classes.py"]))
     steps.append(sitemap_chunk_test())
     steps.append(run("Worker unit tests", ["node", "workers/site-router/test/router.test.mjs"]))
     steps.append(run("R2 publisher tests (SigV4, delta, rollback)", [PY, "scripts/validation/test_r2_publisher.py"]))

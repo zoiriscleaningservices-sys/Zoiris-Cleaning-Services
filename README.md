@@ -1,43 +1,38 @@
-# Zoiris Cleaning Services LLC — Modular Static SEO Platform
+# Zoiris Cleaning Services LLC — Repository
 
-Official source repository for **Zoiris Cleaning Services LLC** (`https://www.zoiriscleaningservices.com/`), serving residential, vacation rental, commercial, and post-construction clients across **Mobile County** and **Baldwin County, Alabama**.
+Source repository for https://www.zoiriscleaningservices.com/ (residential & commercial cleaning, Mobile County and Baldwin County, Alabama).
+**This repository is public** — never commit credentials, Search Console exports or private intelligence (see `.gitignore`).
 
-## Architecture Overview
-
-Generated HTML is intentionally kept **out of Git source history** (`/dist/` is gitignored and built deterministically during CI/CD deployment).
-
+## Layout
 ```text
-├── .github/workflows/deploy.yml     # CI/CD: builds /dist, validates sitemaps & runs 25-point SEO QA gate
-├── content/
-│   ├── case-studies/                # Verified Google Review client walkthrough vignettes
-│   └── resources/                   # Structured Gulf Coast cleaning guides & checklists
-├── data/
-│   ├── business.json                # Centralized verified business identity & guardrails
-│   ├── pages.json                   # Core commercial, directory, county & policy pages
-│   ├── redirects.json               # 204 verified 1-hop legacy URL equity-recovery redirects
-│   ├── locations/                   # Structured city & neighborhood databases
-│   ├── services/                    # 14 structured cleaning service definitions
-│   └── serp/snapshots.json          # Per-location Organic & Local Pack intelligence dataset
-├── public/                          # Optimized WebP images, self-hosted Woff2 fonts, CSS & progressive JS
-├── scripts/
-│   ├── build/build_site.py          # Zero-dependency Python 3 static site generator
-│   ├── seo/generate_sitemaps.py     # Categorized XML sitemap & robots.txt generator
-│   ├── seo/generate_serp_dashboard.py # Private Static SERP Command Center generator
-│   └── validation/
-│       ├── validate_sitemaps.py     # Automated XML sitemap bijection & canonical validator
-│       └── seo_qa_gate.py           # 25-point SEO, schema, conversion & business-rule gate
-├── seo/audit/                       # Complete 15-file SEO audit, inventory & SERP research deliverables
-└── src/
-    ├── components/                  # Reusable header, footer, service standards, LeadConnector quote & CTA bar
-    └── templates/                   # Base, city hub, service-location, 404 & 1-hop redirect HTML templates
+.github/workflows/deploy.yml            CI: coverage -> opportunity graph -> build -> full QA -> GitHub Pages (public dist only)
+.github/workflows/cloudflare-deploy.yml Manual, owner-authorized R2 + Worker deployment (staging/production/rollback)
+content/                                guides + verified Google-review case studies
+data/business.json                      verified business identity & content guardrails (no prices / hours / self-serving ratings)
+data/geo/                               50-state + DC research geography (Census Gazetteer 2024, Vintage 2024 estimates, OMB CBSA, ZCTA, USGS GNIS AL)
+data/coverage/                          verified service-coverage database (VERIFIED_ACTIVE / PLANNED_EXPANSION / UNVERIFIED / NOT_SERVED / INACTIVE)
+data/locations/, data/services/, data/pages.json   curated page content
+data/quality/                           publication decisions + owner review overrides
+data/serp/                              SERP observations (organic vs Local Pack) + competitor registry
+data/gsc/                               Search Console indexing snapshots
+scripts/geo|coverage|opportunities|serp|gsc|quality|build|seo|deploy|validation|reports|migrations
+src/templates, src/components           reusable HTML templates/components
+workers/site-router/                    Cloudflare Worker (R2 static serving, redirects, 404, cache, Access-JWT auth) + tests
+seo/audit/, seo/MASTER_EXECUTION_STATUS.md   audits, validation reports, progress ledger
 ```
 
-## Local Build & Quality Assurance
-
-Requires Python 3.10+ (zero external pip packages required):
-
+## Pipeline
 ```bash
+python scripts/coverage/build_coverage.py
+python scripts/opportunities/build_opportunity_graph.py     # 125k+ opportunity records (gitignored output)
+python scripts/serp/serp_engine.py snapshot
+python scripts/gsc/gsc_report.py                            # needs a Search Console export in intel/gsc/
+python scripts/build/build_site.py                          # incremental; --force for a clean build
+python scripts/quality/score_pages.py --write-decisions     # publication gate
 python scripts/build/build_site.py
-python scripts/validation/validate_sitemaps.py
-python scripts/validation/seo_qa_gate.py
+python scripts/validation/run_full_qa.py --with-incremental # blocks deployment on any failure
+python scripts/deploy/r2_publish.py --target local --bucket-dir .cache/r2-staging   # staging bucket
+python scripts/reports/generate_audit_reports.py
 ```
+Worker tests: `node workers/site-router/test/router.test.mjs` and `node workers/site-router/test/integration.test.mjs`.
+Private dashboard preview (local only): `python -m http.server 8080 -d dist-private` → http://localhost:8080/serp-command-center/

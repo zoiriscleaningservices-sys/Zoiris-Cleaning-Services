@@ -37,3 +37,29 @@ Per Phase 6 requirements, we evaluated GitHub Pages against commercial static ed
 ### Engineering Recommendation
 1. **Immediate Zero-Downtime Deployment Today:** Deploy `/dist` seamlessly via **GitHub Actions Pages workflow** (`.github/workflows/deploy.yml`) so `https://www.zoiriscleaningservices.com/` receives every technical, content, schema, sitemap, conversion, and redirect fix immediately without changing DNS records.
 2. **Ready-to-Activate Cloudflare Pages Migration Artifacts Included:** `build_site.py` automatically generates production-ready `/dist/_redirects` (true HTTP `301` rules for all `204` legacy routes) and `/dist/_headers` (immutable asset caching + `X-Robots-Tag: noindex, nofollow` on `/serp-command-center/*` and `/huntsville-al/*`). Connecting the GitHub repo to **Cloudflare Pages** (build command: `python3 scripts/build/build_site.py`, output dir: `dist`) upgrades all redirects to true edge HTTP `301`s and lets you lock `/serp-command-center/` behind Cloudflare Access email authentication at $0/month.
+
+
+---
+
+## 3. 100K-Platform Phase — Production Deployment & Verification (2026-12-29)
+
+| Item | Result |
+|---|---|
+| Security hotfix commit `17bb79c` | Deployed via GitHub Actions (run #3 succeeded) |
+| Platform commit `8047f4e` | Deployed (run #4: build-and-validate 52 s, deploy succeeded) |
+| `/serp-command-center/`, `/private-data/summary.json` | 404 in production (not in public artifact) |
+| `/huntsville-al/*`, Madison County hub | 404 (coverage gate) |
+| `robots.txt` + `sitemap-index.xml` | Correct; 5 child sitemaps, 61 canonical indexable URLs |
+| `/daphne-al/house-cleaning/` (under review) | `noindex, follow`, not in sitemaps |
+| `/`, `/grand-bay-al/` | Indexable, self-canonical |
+| Quote form | 1 LeadConnector iframe (`m3o0woPsEENXRbsLsiGM`) per page; no duplicate IDs |
+| Mobile 390 px | No horizontal overflow |
+| Search Console | `sitemap-index.xml` resubmitted — Success; child sitemaps pending fetch |
+
+### Defect found in production and fixed
+- **Mobile CTA bar** rendered as a stacked, transparent 197 px block because 47 Tailwind utility classes used by new templates were absent from the purged legacy CSS. Fixed with a utility shim in `public/assets/css/zoiris-enhancements.css`; a new QA step (`check_css_classes.py`) now fails the build if any template class is missing from shipped CSS.
+- **27 empty `id=""` attributes** → stripped at build (0 remaining).
+
+### Not verifiable in this environment
+- GA4 delivery (no Measurement ID configured: `data/business.json → ga4MeasurementId` is empty).
+- Cloudflare R2/Worker production (no credentials, no DNS authorization) — fully tested against a local R2-compatible bucket instead.

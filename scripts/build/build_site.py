@@ -558,7 +558,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
         )
 
-        writer.write(out_f, dedupe_svg_ids(doc), fingerprint=fp, meta=page_meta)
+        writer.write(out_f, re.sub(r'\sid=""', "", dedupe_svg_ids(doc)), fingerprint=fp, meta=page_meta)
 
     # 1. Build Core & County Pages (from /data/pages.json)
     for url_p, rec in sorted(pages_db.items()):
