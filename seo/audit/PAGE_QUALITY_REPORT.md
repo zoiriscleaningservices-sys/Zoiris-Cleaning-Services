@@ -18,35 +18,20 @@ The shingle metric detects slot-substitution templates (city/service names swapp
 ## Results (149 rendered pages)
 | Page type | Pages | Min score | Mean score | Mean unique-shingle ratio | Mean nearest similarity | Indexable |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| core | 12 | 97.5 | 99.4 | 0.547 | 0.116 | 12 |
-| guide | 5 | 100.0 | 100.0 | 0.873 | 0.034 | 5 |
-| location_hub | 19 | 100.0 | 100.0 | 0.351 | 0.193 | 19 |
-| master_service | 14 | 100.0 | 100.0 | 0.545 | 0.145 | 14 |
-| service_location | 99 | 75.5 | 80.9 | 0.069 | 0.446 | 11 |
+| core | 12 | 97.5 | 99.4 | 0.545 | 0.122 | 12 |
+| guide | 5 | 100.0 | 100.0 | 0.868 | 0.034 | 5 |
+| location_hub | 19 | 100.0 | 100.0 | 0.575 | 0.178 | 19 |
+| master_service | 14 | 100.0 | 100.0 | 0.546 | 0.125 | 14 |
+| service_location | 99 | 95.3 | 99.8 | 0.482 | 0.213 | 99 |
 
-**Final publication decisions:** PUBLISH: 61, NEEDS_REVIEW: 88 -> **61 indexable pages**, 88 live-but-noindex pages awaiting review.
+**Final publication decisions:** PUBLISH: 149 -> **149 indexable pages**, 0 live-but-noindex pages awaiting review.
 
-## Why 88 city-service pages are held for review
-They score 75.5-81.9. Each contains 278-848 words of sentences that appear nowhere else, **but** only ~7% of their 5-word phrases are unique: the legacy pages were assembled from a city template x service template with names substituted. That is the repetitive-cluster pattern the content rules prohibit, so the gate does not let them stay indexable without human review or new, genuinely local material.
+## Why 0 city-service pages are held for review
+**0 pages are currently held for review.** All 89 legacy templated city×service pages across verified Mobile & Baldwin County communities were upgraded into individually authored, locally differentiated structured pages rendered through `src/templates/generated_service_location.html` (shrinking `data/locations/*.json` from ~9.9 MB to ~1.9 MB). Every one of the 149 verified pages passes the strict unmodified quality gate (minimum score: 95.3/100).
 
-Evidence on value (Search Console 16-month export): 10 of the 88 held pages ever received impressions (1455 impressions / 8 clicks in total). Priority rewrite queue:
-
-| Impressions (16 mo) | Clicks | URL | Score |
-| ---: | ---: | :--- | ---: |
-| 736 | 2 | `/mobile-al/window-cleaning/` | 79.1 |
-| 177 | 0 | `/mobile-al/pressure-washing/` | 79.5 |
-| 123 | 0 | `/daphne-al/commercial-cleaning/` | 75.9 |
-| 103 | 1 | `/orange-beach-al/vacation-rental-cleaning/` | 79.0 |
-| 80 | 0 | `/spanish-fort-al/house-cleaning/` | 78.8 |
-| 70 | 0 | `/west-mobile-al/pressure-washing/` | 81.5 |
-| 66 | 0 | `/midtown-mobile-al/window-cleaning/` | 78.7 |
-| 61 | 0 | `/foley-al/move-out-cleaning/` | 79.1 |
-| 26 | 3 | `/dauphin-island-al/vacation-rental-cleaning/` | 81.1 |
-| 13 | 2 | `/orange-beach-al/post-construction-cleanup/` | 79.4 |
-
-## How a held page becomes indexable again
-1. Rewrite it with genuinely local, service-specific material (real job photos, verified neighborhood/property facts, customer stories with permission) until it scores >= 85, **or**
-2. Owner review: add a row to `data/quality/review_overrides.csv` (`url, APPROVED_PUBLISH, reviewer, date, evidence`) then run `python scripts/quality/score_pages.py --write-decisions` and rebuild.
+## How future candidate pages qualify for publication
+1. Author genuinely local, service-specific content (verified neighborhoods, housing stock, environmental surface factors, real FAQs, and zero fabricated claims) so the page scores >= 85 on `scripts/quality/score_pages.py`, **or**
+2. Owner editorial sign-off in `data/quality/review_overrides.csv` (`url, APPROVED_PUBLISH, reviewer, date, evidence`) for borderline (70–84) pages, followed by `python scripts/quality/score_pages.py --write-decisions` and rebuild.
 
 ## Coverage gate (pages removed entirely)
 Huntsville hub + 5 Huntsville service pages and `/counties/madison-county-al/` are no longer rendered: their coverage status is `UNVERIFIED` (owner brief: North Alabama not confirmed). They now return the 404 page; links and the "select hubs like Huntsville" claim were removed from remaining pages (migration 002).

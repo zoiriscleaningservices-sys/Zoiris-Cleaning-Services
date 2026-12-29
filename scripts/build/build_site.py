@@ -677,6 +677,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 .replace("{{NEARBY_LOCATIONS_HTML}}", near_html)
                 .replace("{{GEO_LAT}}", str(loc["geo"]["lat"]))
                 .replace("{{GEO_LNG}}", str(loc["geo"]["lng"]))
+                .replace("{{GEO_LNG_ABS}}", str(abs(loc["geo"]["lng"])))
                 .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(loc["faqs"]))
             )
         else:
@@ -739,6 +740,30 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     for sname, shref in sibling_links if shref != sp["urlPath"]
                 )
                 paras_html = "".join(f"<p>{esc(p)}</p>" for p in sp["localParagraphs"])
+                hl_items = sp.get("localHighlights") or []
+                hl_html = (
+                    '<div class="mt-7 rounded-2xl border border-[#4B39B8]/25 bg-white p-6">'
+                    f'<p class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">{esc(sp.get("localHighlightsLabel", "Local Property & Surface Priorities"))}</p>'
+                    '<ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#2D3142]">'
+                    + "".join(f"<li>• {esc(x)}</li>" for x in hl_items)
+                    + "</ul></div>"
+                ) if hl_items else ""
+                default_scoping = [
+                    "Total square footage, bedroom/bathroom count, and floor types",
+                    "Current condition, surface materials (marble, quartz, hardwood, LVP, tile), and requested add-ons",
+                    "One-time reset vs. contract-free weekly, bi-weekly, or monthly schedule",
+                    "Direct English & Español coordination with our local supervisors",
+                ]
+                scoping_bullets = "".join(f"<li>• {esc(b)}</li>" for b in (sp.get("scopingFactors") or default_scoping))
+                guide_map = {
+                    "house-cleaning": ("/guides/house-cleaning-cost-guide-alabama/", "Read: Alabama Cleaning Estimate Factors Guide →"),
+                    "deep-cleaning": ("/guides/deep-cleaning-vs-regular-cleaning/", "Read: Deep Cleaning vs. Regular Cleaning Guide →"),
+                    "move-out-cleaning": ("/guides/ultimate-move-out-cleaning-checklist/", "Read: Move-Out Cleaning Checklist →"),
+                    "vacation-rental-cleaning": ("/guides/airbnb-turnover-cleaning-checklist/", "Read: Airbnb & Vacation Rental Turnover Checklist →"),
+                    "pressure-washing": ("/guides/soft-washing-vs-pressure-washing-guide/", "Read: Soft Washing vs. Pressure Washing Guide →"),
+                }
+                gpair = guide_map.get(sp["serviceSlug"])
+                guide_html = f'<p><a href="{esc(gpair[0])}" class="text-[#BAE6FD] underline hover:text-white">{esc(gpair[1])}</a></p>' if gpair else ""
                 sp_main = (
                     spoke_tpl
                     .replace("{{HERO_MOBILE}}", esc(sp["heroMobile"]))
@@ -752,12 +777,16 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     .replace("{{CITY_NAME}}", esc(loc["name"]))
                     .replace("{{LOCAL_HEADING}}", esc(sp["localHeading"]))
                     .replace("{{LOCAL_PARAGRAPHS_HTML}}", paras_html)
+                    .replace("{{LOCAL_HIGHLIGHTS_HTML}}", hl_html)
                     .replace("{{LOCAL_NEIGHBORHOODS_NOTE}}", esc(sp["localNeighborhoodsNote"]))
+                    .replace("{{SCOPING_HEADING}}", esc(sp.get("scopingHeading", "Personalized Scoping — Zero Locked Contracts")))
+                    .replace("{{SCOPING_BULLETS_HTML}}", scoping_bullets)
                     .replace("{{PARENT_SERVICE_URL}}", esc(parent_svc["canonicalUrl"] if parent_svc else "/services/"))
                     .replace("{{SERVICE_NAME}}", esc(sp["serviceName"]))
                     .replace("{{CITY_HUB_URL}}", esc(loc["urlPath"]))
                     .replace("{{COUNTY_URL}}", esc(f"/counties/{loc['countySlug']}/"))
                     .replace("{{COUNTY_NAME}}", esc(loc["county"]))
+                    .replace("{{RELATED_GUIDE_LINK_HTML}}", guide_html)
                     .replace("{{SIBLING_SERVICES_HTML}}", sib_html)
                     .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(sp["faqs"]))
                 )

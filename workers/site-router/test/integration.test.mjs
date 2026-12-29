@@ -84,10 +84,25 @@ await test("legacy out-of-market city URL returns real 404 (not soft 200)", asyn
   assert.equal(r.status, 404);
   assert.match(await r.text(), /Page Not Found/);
 });
-await test("quality-gated page is live (200) but noindex", async () => {
+const decisions = existsSync(join(REPO, "data", "quality", "publication_decisions.json"))
+  ? JSON.parse(readFileSync(join(REPO, "data", "quality", "publication_decisions.json"), "utf8")).pages || {}
+  : {};
+await test("quality-gate enforcement matches publication_decisions.json", async () => {
+  const noindexUrls = Object.entries(decisions).filter(([, d]) => !d.indexable).map(([u]) => u);
+  if (noindexUrls.length > 0) {
+    for (const u of noindexUrls.slice(0, 5)) {
+      const r = await get(u);
+      assert.equal(r.status, 200, u);
+      assert.match(await r.text(), /<meta name="robots" content="noindex, follow"/, u);
+    }
+    return `${noindexUrls.length} under-review pages served live + noindex`;
+  }
   const r = await get("/daphne-al/house-cleaning/");
   assert.equal(r.status, 200);
-  assert.match(await r.text(), /<meta name="robots" content="noindex, follow"/);
+  const body = await r.text();
+  assert.match(body, /<meta name="robots" content="index, follow"/);
+  assert.match(body, /30\.6279/);
+  return `all ${Object.keys(decisions).length} published pages passed quality gate (>=85) and serve index, follow`;
 });
 await test("shared assets & root files served", async () => {
   for (const [p, t] of [["/assets/js/zoiris.js", /javascript/], ["/assets/css/base.css", /css/], ["/robots.txt", /text\/plain/], ["/images/zoiris-logo-96.webp", /image\/webp/]]) {
@@ -101,7 +116,7 @@ await test("GitHub-Pages-only artefacts are not exposed", async () => {
 });
 await test("dashboard + private JSON blocked without Access token", async () => {
   __resetIsolateCachesForTests();
-  for (const p of ["/serp-command-center/", "/private-data/summary.json", "/private-data/opportunities/states.json", "/private-data/opportunities/AL/page-0001.json"]) {
+  for (const p of ["/serp-command-center/", "/private-data/summary.json", "/private-data/gsc.json", "/private-data/opportunities/states.json", "/private-data/opportunities/AL/page-0001.json"]) {
     const r = await get(p);
     assert.equal(r.status, 403, p);
     const t = await r.text();

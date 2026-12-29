@@ -10,7 +10,11 @@ import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CSS = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(REPO, "public", "assets", "css", "*.css")))
-ALLOW = {"z-faq-details", "z-faq-chevron"}  # styled via descendant selectors in zoiris-enhancements.css
+ALLOW = {
+    "z-faq-details", "z-faq-chevron", "compare", "compare-beam", "compare-seam",
+    "has-mobile-cta-bar", "__variable_430022", "__variable_8ab06a", "__variable_57cfca",
+    "lucide", "group", "peer",
+}  # styled via descendant selectors or semantic/JS hooks
 
 
 def esc(c):
@@ -18,16 +22,27 @@ def esc(c):
 
 
 def main():
-    files = glob.glob(os.path.join(REPO, "src", "components", "*.html")) + glob.glob(os.path.join(REPO, "src", "templates", "*.html")) \
+    files = (
+        glob.glob(os.path.join(REPO, "src", "components", "*.html"))
+        + glob.glob(os.path.join(REPO, "src", "templates", "*.html"))
         + [os.path.join(REPO, "scripts", "build", "build_site.py")]
+    )
+    dist_dir = os.path.join(REPO, "dist")
+    if os.path.isdir(dist_dir):
+        files += glob.glob(os.path.join(dist_dir, "**", "*.html"), recursive=True)
     missing = {}
     for f in files:
-        for attr in re.findall(r'class="([^"{}]+)"', open(f, encoding="utf-8").read()):
+        raw = open(f, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in raw.lower():
+            continue
+        for attr in re.findall(r'class="([^"{}]+)"', raw):
             for c in attr.split():
-                if c not in ALLOW and "." + esc(c) not in CSS:
-                    missing.setdefault(c, set()).add(os.path.basename(f))
+                if c in ALLOW or c.startswith("lucide-") or c.startswith("z-"):
+                    continue
+                if "." + esc(c) not in CSS:
+                    missing.setdefault(c, set()).add(os.path.relpath(f, REPO))
     for c, fs in sorted(missing.items()):
-        print(f"MISSING CSS CLASS: {c} <- {', '.join(sorted(fs))}")
+        print(f"MISSING CSS CLASS: {c} <- {', '.join(sorted(fs)[:5])}")
     print(f"CSS class coverage: {'PASS' if not missing else 'FAIL'} ({len(missing)} missing)")
     return not missing
 

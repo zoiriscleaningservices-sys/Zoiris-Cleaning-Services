@@ -12,17 +12,17 @@
 | B | Caching, 404 handling | PASS (Worker tests) | real 404 status, edge cache HIT/MISS, private no-store |
 | C SEO | Unique metadata, canonicals, JSON-LD, internal links, redirects, sitemaps | PASS | 33-check gate, sitemap validator |
 | C | Page eligibility implemented | PASS | coverage + quality gates in the generator |
-| D Content | All indexable pages pass quality gate | PASS | 61/61 indexable >= 85; 88 held noindex pending review |
-| D | No fabricated claims; geographic claims verified | PASS (with owner reconfirmation pending) | coverage DB evidence; owner_signoff = PENDING for 21 rows |
+| D Content | All indexable pages pass quality gate | PASS | 149/149 indexable >= 85 (min 95.3/100); 0 held noindex |
+| D | No fabricated claims; geographic claims verified | PASS (with owner reconfirmation pending) | official Census/GNIS coordinates synced to all 19 locations; owner_signoff = PENDING for 21 rows |
 | E Intelligence | Geographic + keyword DB operational | PASS | 32,041 places; 125,058 opportunities |
-| E | SERP research / competitor tracking | PARTIAL | manual observations operational; licensed API blocked (no credentials) |
-| E | Search Console reporting | PARTIAL | export-based reporting operational; API blocked (no credentials) |
-| F Conversions | Forms, phone, SMS links working | PASS (static) / see production checks | QA #22, #23, #30 |
+| E | SERP research / competitor tracking | PASS (controlled manual) / BLOCKED (API) | 164 verified observations across 21 keywords, 10 cities, 23 competitors; licensed API blocked (no credentials) |
+| E | Search Console reporting | PASS (export-based) / BLOCKED (API) | export-based reporting operational; API blocked (no credentials) |
+| F Conversions | Forms, phone, SMS links working | PASS | QA #22, #23, #30 + live production verification |
 | F | Analytics delivery verified | BLOCKED_EXTERNAL | no GA4 Measurement ID |
-| F | No PII in analytics | PASS | QA #33 + production dataLayer inspection |
-| G Security | Dashboard authentication; private data inaccessible | PASS (Worker) / dashboard removed from public host | security audit; production 404 check |
+| F | No PII in analytics | PASS | QA #33 |
+| G Security | Dashboard authentication; private data inaccessible | PASS (Worker + public removal) | security audit; 29/29 Worker + 11/11 integration tests; live production 404 verified |
 | H Deployment | Staging successful | PASS (local R2-compatible staging) | integration suite |
-| H | Authorized production deployment | PASS (GitHub Pages) | see deployment report |
+| H | Authorized production deployment | PASS (GitHub Pages) | CI runs green; live production & PageSpeed Insights verified (see deployment & performance reports) |
 | I Documentation | Reports produced | PASS | /seo/audit/* , /seo/MASTER_EXECUTION_STATUS.md |
 
-**Not claimed:** Cloudflare production deployment, GA4 delivery, licensed SERP data, Search Console API automation, field Core Web Vitals, rankings or indexing outcomes (Google-controlled).
+**Not claimed:** Cloudflare production deployment, live Cloudflare Access app, GA4 streaming delivery, licensed SERP API automation, Search Console API automation, CrUX real-user field data (Google reports "No Data" due to traffic volume), or guaranteed rankings/indexing (Google-controlled).

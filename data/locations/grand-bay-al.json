@@ -17,8 +17,8 @@
   "ogImage": "/images/hero-city-theodore.webp",
   "ogAlt": "Sunlit brick family residence in Southwest Mobile County, Grand Bay Alabama",
   "geo": {
-    "lat": 30.4766,
-    "lng": -88.3422
+    "lat": 30.4721,
+    "lng": -88.3444
   },
   "zipCodes": [
     "36541",
@@ -107,8 +107,8 @@
       "ogImage": "/images/service-house-cleaning.webp",
       "ogAlt": "Spotless residential living room after house cleaning in Grand Bay, Alabama",
       "geo": {
-        "lat": 30.4766,
-        "lng": -88.3422
+        "lat": 30.4721,
+        "lng": -88.3444
       },
       "eyebrow": "Southwest Mobile County Housekeeping · Grand Bay 36541",
       "h1Line1": "House Cleaning & Maid Service",
@@ -166,8 +166,8 @@
       "ogImage": "/images/service-deep-cleaning-hands.webp",
       "ogAlt": "Detailed hand-cleaning of kitchen stone and fixtures in Grand Bay, Alabama",
       "geo": {
-        "lat": 30.4766,
-        "lng": -88.3422
+        "lat": 30.4721,
+        "lng": -88.3444
       },
       "eyebrow": "Intensive Seasonal & First-Visit Reset · Grand Bay 36541",
       "h1Line1": "Top-to-Bottom Deep Cleaning",
@@ -221,8 +221,8 @@
       "ogImage": "/images/service-move-out.webp",
       "ogAlt": "Immaculate empty home ready for move-in in Grand Bay, Alabama",
       "geo": {
-        "lat": 30.4766,
-        "lng": -88.3422
+        "lat": 30.4721,
+        "lng": -88.3444
       },
       "eyebrow": "Empty-Home Closing & Lease Turnovers · Grand Bay 36541",
       "h1Line1": "Move-In & Move-Out Cleaning",

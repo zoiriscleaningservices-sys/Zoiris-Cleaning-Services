@@ -216,19 +216,29 @@
     }
   });
 
-  // 4. Header Scroll Glassmorphism & Top Progress Bar
+  // 4. Header Scroll Glassmorphism & Top Progress Bar (rAF-throttled, zero startup forced reflow)
   var navPill = document.getElementById("z-primary-nav");
   var headerEl = document.getElementById("z-site-header");
   var progressBar = document.getElementById("z-scroll-progress");
-  function onScroll() {
+  var scrollTicking = false;
+  var headerScrolled = false;
+  function applyScroll() {
+    scrollTicking = false;
     var y = window.scrollY || window.pageYOffset || 0;
     if (progressBar) {
-      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      var pct = Math.min(1, Math.max(0, y / maxScroll));
-      progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+      if (y <= 0) {
+        progressBar.style.transform = "scaleX(0)";
+      } else {
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var pct = Math.min(1, Math.max(0, y / maxScroll));
+        progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+      }
     }
     if (!navPill || !headerEl) return;
-    if (y > 32) {
+    var wantScrolled = y > 32;
+    if (wantScrolled === headerScrolled) return;
+    headerScrolled = wantScrolled;
+    if (wantScrolled) {
       headerEl.classList.remove("py-4", "sm:py-6");
       headerEl.classList.add("py-2.5", "sm:py-3");
       navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-white/15 bg-[#090A14]/88 px-3.5 py-2 text-white shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-5";
@@ -238,8 +248,14 @@
       navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-transparent bg-transparent px-1 py-1 text-white sm:px-2";
     }
   }
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(applyScroll);
+    }
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if ((window.scrollY || window.pageYOffset || 0) > 0) applyScroll();
 
   // 5. Mobile Navigation Drawer
   var menuBtn = document.getElementById("z-mobile-menu-btn");

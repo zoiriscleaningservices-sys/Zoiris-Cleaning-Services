@@ -10,11 +10,11 @@
 | :--- | :--- | :--- | ---: |
 | `/sitemap-index.xml` | Primary XML Sitemap Index referenced in `robots.txt` & GSC | Points to the 5 categorized child sitemaps below | 5 child sitemaps |
 | `/sitemap.xml` | Synchronized XML Sitemap Index alias | Identical index structure so existing GSC submission (`/sitemap.xml`) & external crawlers seamlessly discover all child sitemaps | 5 child sitemaps |
-| `/sitemaps/sitemap-pages.xml` | Core commercial & trust pages (`/`, `/services/`, `/locations/`, `/counties/`, `/about/`, `/contact/`, `/Gallery/`, `/privacy/`, `/terms/`) | `200 OK`, `index, follow`, self-canonical | **9** |
-| `/sitemaps/sitemap-services.xml` | Master service pages (`6` flagship `/mobile-al/<service>/` + `8` specialty `/services/<service>/`) | `200 OK`, `index, follow`, self-canonical (`0` redirected `/services/*` aliases!) | **14** |
-| `/sitemaps/sitemap-locations.xml` | Verified county hubs (`Mobile County`, `Baldwin County`) + `19` verified Mobile & Baldwin city/neighborhood hubs (including `Grand Bay, AL`; excluding `noindex` `Huntsville` / `Madison County`) | `200 OK`, `index, follow`, verified operational coverage | **21** |
-| `/sitemaps/sitemap-service-locations.xml` | Qualified, locally differentiated `city × service` landing pages across Mobile & Baldwin County (`95` existing + `10` new gap pages; excluding `6` `noindex` Huntsville subpages & `6` flagship Mobile service pages already in `sitemap-services.xml`) | `200 OK`, `index, follow`, passes editorial quality gate | **99** |
-| `/sitemaps/sitemap-resources.xml` | Guides hub (`/guides/`) + `5` in-depth Gulf Coast cleaning checklists & comparison guides | `200 OK`, `index, follow`, zero prohibited prices/hours | **6** |
+| `/sitemaps/alabama-pages-001.xml` | Core commercial & trust pages (`/`, `/services/`, `/locations/`, `/counties/`, `/about/`, `/contact/`, `/Gallery/`, `/privacy/`, `/terms/`) | `200 OK`, `index, follow`, self-canonical | **9** |
+| `/sitemaps/alabama-services-001.xml` | Master service pages (`6` flagship `/mobile-al/<service>/` + `8` specialty `/services/<service>/`) | `200 OK`, `index, follow`, self-canonical (`0` redirected `/services/*` aliases!) | **14** |
+| `/sitemaps/alabama-locations-001.xml` | Verified county hubs (`Mobile County`, `Baldwin County`) + `19` verified Mobile & Baldwin city/neighborhood hubs (including `Grand Bay, AL`; excluding coverage-gated `Huntsville` / `Madison County`) | `200 OK`, `index, follow`, verified operational coverage | **21** |
+| `/sitemaps/alabama-service-locations-001.xml` | Qualified, locally differentiated `city × service` landing pages across Mobile & Baldwin County (all `99` structured pages pass the quality gate at `>= 95.3/100`) | `200 OK`, `index, follow`, passes editorial quality gate | **99** |
+| `/sitemaps/resources-001.xml` | Guides hub (`/guides/`) + `5` in-depth Gulf Coast cleaning checklists & comparison guides | `200 OK`, `index, follow`, zero prohibited prices/hours | **6** |
 | **TOTAL CANONICAL INDEXABLE URLS** | **100% Verified Mobile & Baldwin Footprint** | **Zero redirects, zero 404s, zero noindex, zero duplicates** | **149** |
 
 ## 3. Automated Sitemap Validation (`scripts/validation/validate_sitemaps.py`)

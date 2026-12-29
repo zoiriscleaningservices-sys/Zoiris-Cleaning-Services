@@ -57,32 +57,32 @@
    "score": 100.0
   },
   "/daphne-al/commercial-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 75.9
+   "score": 100.0
   },
   "/daphne-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/daphne-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/daphne-al/medical-dental-facility-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 77.5
+   "score": 100.0
   },
   "/daphne-al/move-out-cleaning/": {
    "final": "PUBLISH",
@@ -92,18 +92,18 @@
    "score": 100.0
   },
   "/daphne-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.4
+   "score": 100.0
   },
   "/daphne-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/dauphin-island-al/": {
    "final": "PUBLISH",
@@ -113,39 +113,39 @@
    "score": 100.0
   },
   "/dauphin-island-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 75.8
+   "score": 100.0
   },
   "/dauphin-island-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.0
+   "score": 100.0
   },
   "/dauphin-island-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.3
+   "score": 100.0
   },
   "/dauphin-island-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.1
+   "score": 100.0
   },
   "/dauphin-island-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/downtown-mobile-al/": {
    "final": "PUBLISH",
@@ -155,39 +155,39 @@
    "score": 100.0
   },
   "/downtown-mobile-al/commercial-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.1
+   "score": 100.0
   },
   "/downtown-mobile-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 80.8
+   "score": 100.0
   },
   "/downtown-mobile-al/janitorial-cleaning-services/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.4
+   "score": 100.0
   },
   "/downtown-mobile-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.0
+   "score": 100.0
   },
   "/downtown-mobile-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.1
+   "score": 100.0
   },
   "/fairhope-al/": {
    "final": "PUBLISH",
@@ -204,53 +204,53 @@
    "score": 100.0
   },
   "/fairhope-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/fairhope-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/fairhope-al/luxury-estate-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/fairhope-al/move-out-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 97.0
+   "score": 100.0
   },
   "/fairhope-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.5
+   "score": 100.0
   },
   "/fairhope-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.2
+   "score": 100.0
   },
   "/fairhope-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/foley-al/": {
    "final": "PUBLISH",
@@ -260,39 +260,39 @@
    "score": 100.0
   },
   "/foley-al/commercial-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.2
+   "score": 100.0
   },
   "/foley-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/foley-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/foley-al/move-out-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/foley-al/post-construction-cleanup/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.6
+   "score": 100.0
   },
   "/fort-morgan-al/": {
    "final": "PUBLISH",
@@ -302,39 +302,39 @@
    "score": 100.0
   },
   "/fort-morgan-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.6
+   "score": 100.0
   },
   "/fort-morgan-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/fort-morgan-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.3
+   "score": 100.0
   },
   "/fort-morgan-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.3
+   "score": 100.0
   },
   "/fort-morgan-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/grand-bay-al/": {
    "final": "PUBLISH",
@@ -348,7 +348,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 100.0
+   "score": 98.4
   },
   "/grand-bay-al/house-cleaning/": {
    "final": "PUBLISH",
@@ -362,7 +362,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 96.4
+   "score": 95.3
   },
   "/guides/": {
    "final": "PUBLISH",
@@ -414,53 +414,53 @@
    "score": 100.0
   },
   "/gulf-shores-al/carpet-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/gulf-shores-al/commercial-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 99.2
+   "score": 99.0
   },
   "/gulf-shores-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.5
+   "score": 100.0
   },
   "/gulf-shores-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.8
+   "score": 100.0
   },
   "/gulf-shores-al/move-out-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 96.2
+   "score": 95.4
   },
   "/gulf-shores-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 80.9
+   "score": 100.0
   },
   "/gulf-shores-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.1
+   "score": 100.0
   },
   "/locations/": {
    "final": "PUBLISH",
@@ -477,39 +477,39 @@
    "score": 100.0
   },
   "/midtown-mobile-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 75.5
+   "score": 100.0
   },
   "/midtown-mobile-al/gutter-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/midtown-mobile-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 75.6
+   "score": 100.0
   },
   "/midtown-mobile-al/luxury-estate-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.2
+   "score": 100.0
   },
   "/midtown-mobile-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/mobile-al/": {
    "final": "PUBLISH",
@@ -554,11 +554,11 @@
    "score": 100.0
   },
   "/mobile-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.5
+   "score": 100.0
   },
   "/mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
@@ -568,11 +568,11 @@
    "score": 100.0
   },
   "/mobile-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/montrose-al/": {
    "final": "PUBLISH",
@@ -582,39 +582,39 @@
    "score": 100.0
   },
   "/montrose-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/montrose-al/gutter-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/montrose-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.2
+   "score": 100.0
   },
   "/montrose-al/luxury-estate-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.3
+   "score": 100.0
   },
   "/montrose-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/orange-beach-al/": {
    "final": "PUBLISH",
@@ -624,11 +624,11 @@
    "score": 100.0
   },
   "/orange-beach-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/orange-beach-al/house-cleaning/": {
    "final": "PUBLISH",
@@ -638,32 +638,32 @@
    "score": 100.0
   },
   "/orange-beach-al/luxury-estate-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.3
+   "score": 100.0
   },
   "/orange-beach-al/post-construction-cleanup/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.4
+   "score": 100.0
   },
   "/orange-beach-al/vacation-rental-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/orange-beach-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.5
+   "score": 100.0
   },
   "/point-clear-al/": {
    "final": "PUBLISH",
@@ -673,39 +673,39 @@
    "score": 100.0
   },
   "/point-clear-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/point-clear-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 75.9
+   "score": 100.0
   },
   "/point-clear-al/luxury-estate-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.0
+   "score": 100.0
   },
   "/point-clear-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/point-clear-al/window-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/privacy/": {
    "final": "PUBLISH",
@@ -722,39 +722,39 @@
    "score": 100.0
   },
   "/saraland-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/saraland-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/saraland-al/move-out-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.8
+   "score": 100.0
   },
   "/saraland-al/post-construction-cleanup/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.6
+   "score": 100.0
   },
   "/saraland-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.8
+   "score": 100.0
   },
   "/satsuma-al/": {
    "final": "PUBLISH",
@@ -764,39 +764,39 @@
    "score": 100.0
   },
   "/satsuma-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/satsuma-al/gutter-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.3
+   "score": 100.0
   },
   "/satsuma-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.1
+   "score": 100.0
   },
   "/satsuma-al/move-out-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.0
+   "score": 100.0
   },
   "/satsuma-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.4
+   "score": 100.0
   },
   "/semmes-al/": {
    "final": "PUBLISH",
@@ -806,46 +806,46 @@
    "score": 100.0
   },
   "/semmes-al/carpet-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.9
+   "score": 100.0
   },
   "/semmes-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.0
+   "score": 100.0
   },
   "/semmes-al/gutter-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.2
+   "score": 100.0
   },
   "/semmes-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.2
+   "score": 100.0
   },
   "/semmes-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.6
+   "score": 100.0
   },
   "/services/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 98.1
+   "score": 98.2
   },
   "/services/carpet-cleaning/": {
    "final": "PUBLISH",
@@ -911,46 +911,46 @@
    "score": 100.0
   },
   "/spanish-fort-al/commercial-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 80.7
+   "score": 100.0
   },
   "/spanish-fort-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.7
+   "score": 100.0
   },
   "/spanish-fort-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.8
+   "score": 100.0
   },
   "/spanish-fort-al/move-out-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 97.0
+   "score": 96.5
   },
   "/spanish-fort-al/post-construction-cleanup/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.5
+   "score": 100.0
   },
   "/spanish-fort-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.9
+   "score": 100.0
   },
   "/terms/": {
    "final": "PUBLISH",
@@ -967,39 +967,39 @@
    "score": 100.0
   },
   "/theodore-al/commercial-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 79.3
+   "score": 100.0
   },
   "/theodore-al/floor-stripping-waxing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.2
+   "score": 100.0
   },
   "/theodore-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.4
+   "score": 100.0
   },
   "/theodore-al/janitorial-cleaning-services/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 76.7
+   "score": 100.0
   },
   "/theodore-al/pressure-washing/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 85.3
+   "score": 100.0
   },
   "/west-mobile-al/": {
    "final": "PUBLISH",
@@ -1009,39 +1009,39 @@
    "score": 100.0
   },
   "/west-mobile-al/carpet-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.8
+   "score": 100.0
   },
   "/west-mobile-al/deep-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.5
+   "score": 100.0
   },
   "/west-mobile-al/house-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 78.5
+   "score": 100.0
   },
   "/west-mobile-al/move-out-cleaning/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 80.7
+   "score": 100.0
   },
   "/west-mobile-al/pressure-washing/": {
-   "final": "NEEDS_REVIEW",
-   "gate_decision": "NEEDS_REVIEW",
-   "indexable": false,
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
    "reasons": [],
-   "score": 81.5
+   "score": 100.0
   }
  },
  "rubric_version": 1,

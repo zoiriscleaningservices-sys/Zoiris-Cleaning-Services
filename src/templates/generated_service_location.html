@@ -34,6 +34,7 @@
         <div class="mt-5 space-y-4 text-base leading-relaxed text-[#2D3142]">
           {{LOCAL_PARAGRAPHS_HTML}}
         </div>
+        {{LOCAL_HIGHLIGHTS_HTML}}
         <div class="mt-7 rounded-2xl border border-[#0D0F18]/12 bg-white p-6">
           <p class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">Neighborhoods &amp; Corridors Covered</p>
           <p class="mt-2 text-sm leading-relaxed text-[#2D3142]">{{LOCAL_NEIGHBORHOODS_NOTE}}</p>
@@ -43,17 +44,15 @@
       <div class="lg:col-span-5">
         <div class="z-chamfer-sm border border-[#0D0F18]/12 bg-[#090A14] p-7 text-white sm:p-8">
           <p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#38BDF8] uppercase">What Shapes Your Custom Estimate</p>
-          <h3 class="mt-2 font-display text-2xl font-semibold text-white">Personalized Scoping — Zero Locked Contracts</h3>
+          <h3 class="mt-2 font-display text-2xl font-semibold text-white">{{SCOPING_HEADING}}</h3>
           <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
-            <li>• Total square footage, bedroom/bathroom count, and floor types</li>
-            <li>• Current condition, surface materials (marble, quartz, hardwood, LVP, tile), and requested add-ons</li>
-            <li>• One-time reset vs. contract-free weekly, bi-weekly, or monthly schedule</li>
-            <li>• Direct English &amp; Español coordination with our local supervisors</li>
+            {{SCOPING_BULLETS_HTML}}
           </ul>
           <div class="mt-7 space-y-2.5 border-t border-white/12 pt-5 text-xs">
             <p><a href="{{PARENT_SERVICE_URL}}" class="text-[#BAE6FD] underline hover:text-white">Explore Master {{SERVICE_NAME}} Protocol →</a></p>
             <p><a href="{{CITY_HUB_URL}}" class="text-[#BAE6FD] underline hover:text-white">All Cleaning Services in {{CITY_NAME}}, AL →</a></p>
             <p><a href="{{COUNTY_URL}}" class="text-[#BAE6FD] underline hover:text-white">{{COUNTY_NAME}} Coverage Directory →</a></p>
+            {{RELATED_GUIDE_LINK_HTML}}
           </div>
         </div>
       </div>
