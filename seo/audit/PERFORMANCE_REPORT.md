@@ -36,5 +36,11 @@
 | 2026-12-29 | `pre_cls_a11y_fix` | `/mobile-al/house-cleaning/` | desktop | **100** | **96** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0.006 | 0.3 s |
 | 2026-12-29 | `pre_cls_a11y_fix` | `/daphne-al/` | mobile | **96** | **96** | **100** | **100** | 1.1 s | 1.3 s | 0 ms | 0.129 | 1.2 s |
 | 2026-12-29 | `pre_cls_a11y_fix` | `/daphne-al/` | desktop | **100** | **96** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0.006 | 0.5 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/` | mobile | **100** | **100** | **100** | **100** | 1.1 s | 1.1 s | 20 ms | 0 | 1.7 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/` | desktop | **100** | **100** | **100** | **100** | 0.4 s | 0.4 s | 0 ms | 0 | 0.5 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/mobile-al/house-cleaning/` | mobile | **100** | **100** | **100** | **100** | 1.1 s | 1.4 s | 0 ms | 0 | 1.1 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/mobile-al/house-cleaning/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0 | 0.3 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/daphne-al/` | mobile | **100** | **100** | **100** | **100** | 1.1 s | 1.4 s | 0 ms | 0 | 1.1 s |
+| 2026-12-29 | `post_cls_a11y_fix` | `/daphne-al/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.4 s | 0 ms | 0 | 0.3 s |
 
 - **Lighthouse defects remediated after baseline run:** (1) Preloaded the 3 `-s.p.woff2` web fonts in `base.html` to eliminate the `0.113–0.129` Mobile font-swap CLS on inner pages; (2) Increased footer contact link touch-target height/spacing (`min-h-[36px]`) across all 149 pages; (3) Fixed the purple-on-dark contrast issue on the `"Expanded Verified Mobile County Coverage"` bar; (4) Eliminated startup forced reflow in `zoiris.js`. Remaining GitHub Pages 10-minute asset cache TTL (`207–269 KiB` savings) is resolved automatically upon Cloudflare R2 + Worker migration.

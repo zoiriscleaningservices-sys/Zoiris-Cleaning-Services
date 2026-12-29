@@ -68,10 +68,10 @@ _Last updated: 2026-12-29 (Final 100% Controllable Engineering Pass). Resume fro
 | Optional Paid APIs | DataForSEO/SerpApi credentials for automated weekly SERP tracking; Search Console API service account for query×page automation |
 
 ## Deployment status
-- GitHub Pages production: deploying final 149-page upgraded build + Lighthouse/geo/map fixes via GitHub Actions CI.
-- Cloudflare: complete Worker + R2 publisher + staging workflow verified locally, awaiting owner credentials & DNS authorization.
+- **GitHub Pages production:** commit `459f0d0` deployed (CI Run `#8` green: 57 s build/QA, 9 s deploy) and fully verified live — 149/149 canonical URLs in sitemaps, 100/100/100/100 Lighthouse scores with `CLS = 0` on Mobile & Desktop across `/`, `/mobile-al/house-cleaning/`, and `/daphne-al/`, wired satellite-map buttons, and Search Console `sitemap-index.xml` refreshed.
+- **Cloudflare:** complete Worker + R2 publisher + staging workflow verified locally, awaiting owner credentials & DNS authorization.
 
 ## Next exact action
-1. Push final commit, confirm GitHub Actions deploy passes, and re-verify live production (including post-fix Google PageSpeed Insights Mobile/Desktop scores, `/daphne-al/house-cleaning/` `index, follow` + official coordinates, and working satellite map button on `/daphne-al/`).
-2. Resubmit `/sitemap-index.xml` in Google Search Console if needed to accelerate discovery of the restored 149 canonical URLs.
-3. Hand the concise list of external owner items to the owner.
+1. (Done) CI Run `#8` green, live production verified, post-fix PageSpeed Insights confirmed 100/100/100/100 + CLS 0 across Mobile & Desktop, and `sitemap-index.xml` refreshed in Google Search Console.
+2. When the owner supplies the external items listed above (GA4 Measurement ID, Cloudflare credentials/DNS authorization, coverage confirmation, optional paid APIs), execute the matching activation steps (`data/business.json` GA4 ID, `cloudflare-deploy.yml` staging → production dispatch, coverage/repo visibility updates).
+3. Re-export Google Search Console in ~28 days and run `python scripts/gsc/gsc_report.py` to measure organic impression, click, and ranking progress across all 149 canonical URLs.

@@ -73,3 +73,17 @@ Per Phase 6 requirements, we evaluated GitHub Pages against commercial static ed
 | Mobile CTA bar 390×844, `/` and `/mobile-al/house-cleaning/` | **Fixed**: 375×65 px, 4 buttons in one row (each 81.75×44 px), solid dark background, readable text, no overflow |
 | Stylesheet links | `/assets/css/base.css?v=d553ad4dcd`, `/assets/css/zoiris-enhancements.css?v=6c5fd4a35c` |
 | "Dark box" over quote form | **Not a site defect** — the verification browser masks every cross-origin iframe (LeadConnector, Google Maps, YouTube on w3schools all render as the same navy box). The form URL loaded directly renders correctly (Name, Phone, Email, Turnstile, consent, Submit). A light canvas behind the iframe was added defensively. |
+
+### Final 149-Page Upgrade & Post-Fix PageSpeed Verification (commit `459f0d0`, CI Run `#8`)
+| Check | Result |
+|---|---|
+| CI Run `#8` (`459f0d0`) | `build-and-validate` ✅ 57 s, `deploy` ✅ 9 s (1 m 22 s total) |
+| Segmented XML sitemaps live | **149 canonical URLs** (`alabama-pages-001.xml`: 9, `alabama-services-001.xml`: 14, `alabama-locations-001.xml`: 21, `alabama-service-locations-001.xml`: **99**, `resources-001.xml`: 6) |
+| `/daphne-al/house-cleaning/` (390×844 mobile) | HTTP 200, `index, follow`, official Census coordinates `30.6279;-87.8721`, bespoke Daphne copy visible, 65 px single-row CTA bar, 0 overflow |
+| `/orange-beach-al/vacation-rental-cleaning/` | HTTP 200, `index, follow`, bespoke Orange Beach copy (`Perdido Beach`, `Ono Island`, `Terry Cove`) verified |
+| `/daphne-al/` `"Launch 3D Satellite View"` button | **Fixed**: click now mounts Google Maps iframe at `30.6279, -87.8721` (0 → 1 iframe) |
+| `/serp-command-center/` & `/huntsville-al/` | Real HTTP `404` |
+| Google PageSpeed Insights (`/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0**, 3/3 Agentic Browsing |
+| Google PageSpeed Insights (`/mobile-al/house-cleaning/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0** (down from 0.113), 3/3 Agentic Browsing |
+| Google PageSpeed Insights (`/daphne-al/` Mobile & Desktop) | **100 Perf / 100 Acc / 100 BP / 100 SEO**, **CLS = 0** (down from 0.129), 3/3 Agentic Browsing |
+| Google Search Console Sitemaps | `sitemap-index.xml` resubmitted (`Success`; async crawl rolling up child `alabama-service-locations-001.xml` from 11 → 99 URLs) |
