@@ -6,3 +6,8 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+
+# Private build output (SEO Command Center + intelligence shards) - never committed, never deployed publicly
+/dist-private/
+/.cache/
+/.build-cache/

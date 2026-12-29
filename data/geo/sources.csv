@@ -1,0 +1,12 @@
+source_id,title,url,raw_file,retrieved
+CENSUS_GAZ_2024_PLACE,US Census Bureau 2024 Gazetteer - Places,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,places.zip,2026-12-29
+CENSUS_GAZ_2024_COUNTY,US Census Bureau 2024 Gazetteer - Counties,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip,counties.zip,2026-12-29
+CENSUS_GAZ_2024_ZCTA,US Census Bureau 2024 Gazetteer - ZCTA5,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip,zcta.zip,2026-12-29
+CENSUS_GAZ_2024_CBSA,US Census Bureau 2024 Gazetteer - CBSA,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_cbsa_national.zip,cbsa.zip,2026-12-29
+CENSUS_CODES_2020_PLACE,US Census Bureau 2020 FIPS Place Codes (with county names),https://www2.census.gov/geo/docs/reference/codes2020/national_place2020.txt,national_place2020.txt,2026-12-29
+CENSUS_CODES_2020_COUNTY,US Census Bureau 2020 FIPS County Codes,https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt,national_county2020.txt,2026-12-29
+CENSUS_POPEST_V2024_SUB,US Census Bureau Vintage 2024 Subcounty Population Estimates,https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv,sub-est2024.csv,2026-12-29
+CENSUS_POPEST_V2024_CO,US Census Bureau Vintage 2024 County Population Estimates,https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv,co-est2024-alldata.csv,2026-12-29
+OMB_CBSA_DELINEATION_2023,OMB/Census July 2023 CBSA Delineation (List 1),https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx,cbsa_delineation.xlsx,2026-12-29
+CENSUS_REL_2020_ZCTA_COUNTY,US Census Bureau 2020 ZCTA5-to-County Relationship File,https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt,zcta_county_rel.txt,2026-12-29
+USGS_GNIS_AL,USGS GNIS Domestic Names - Alabama,https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_AL_Text.zip,gnis_al.zip,2026-12-29

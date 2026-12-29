@@ -11,6 +11,9 @@ CONTENT_DIR = os.path.join(REPO, "content")
 SRC_DIR = os.path.join(REPO, "src")
 PUBLIC_DIR = os.path.join(REPO, "public")
 DIST_DIR = os.path.join(REPO, "dist")
+# Private artifacts (SEO Command Center + intelligence data) are NEVER written into the public dist.
+# They are only published behind authenticated Cloudflare Worker routes (see /workers/).
+PRIVATE_DIST_DIR = os.path.join(REPO, "dist-private")
 
 sys.path.insert(0, os.path.join(REPO, "scripts", "seo"))
 from generate_sitemaps import generate_all_sitemaps
@@ -654,7 +657,7 @@ def build_site(dist_dir: str = DIST_DIR) -> dict:
     # 8. Build Categorized XML Sitemaps + Clean robots.txt + llms.txt + Private SERP Command Center
     sitemap_summary = generate_all_sitemaps(dist_dir, built_pages)
     build_llms_files(dist_dir, business, services, locations)
-    dashboard_path = generate_serp_command_center(dist_dir)
+    dashboard_path = generate_serp_command_center(PRIVATE_DIST_DIR)
 
     summary = {
         "total_content_pages_built": len(built_pages),

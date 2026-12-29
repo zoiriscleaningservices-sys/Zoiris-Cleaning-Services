@@ -131,8 +131,8 @@ def validate_sitemaps(dist_dir: str = DIST_DIR) -> tuple:
         rtxt = open(robots_path, "r", encoding="utf-8").read()
         if f"Sitemap: {DOMAIN}/sitemap-index.xml" not in rtxt:
             errors.append("robots.txt missing Sitemap: https://www.zoiriscleaningservices.com/sitemap-index.xml")
-        if "Disallow: /serp-command-center/" not in rtxt:
-            errors.append("robots.txt missing Disallow: /serp-command-center/")
+        if "serp-command-center" in rtxt or "private" in rtxt.lower():
+            errors.append("robots.txt must not advertise private paths (robots.txt is public and is not access control)")
 
     stats = {
         "child_sitemaps_count": len(child_locs),

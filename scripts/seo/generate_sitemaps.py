@@ -89,8 +89,7 @@ def generate_all_sitemaps(dist_dir: str, built_pages: list) -> dict:
     # Write clean robots.txt disallowing private SERP Command Center & referencing sitemap-index.xml
     robots_txt = (
         "User-agent: *\n"
-        "Allow: /\n"
-        "Disallow: /serp-command-center/\n\n"
+        "Allow: /\n\n"
         f"Sitemap: {DOMAIN}/sitemap-index.xml\n"
         f"Sitemap: {DOMAIN}/sitemap.xml\n"
     )

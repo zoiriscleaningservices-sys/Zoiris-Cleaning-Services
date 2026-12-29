@@ -307,13 +307,13 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
         if len(qp404.titles) != 1:
             missing_titles.append(f"/404.html title count={len(qp404.titles)}")
 
-    # Validate Private SERP Command Center
-    if not serp_dashboard:
-        robots_errors.append("Missing /serp-command-center/index.html")
-    else:
-        _, qps = serp_dashboard
-        if not any("noindex" in r.lower() and "nofollow" in r.lower() for r in qps.metas_robots):
-            robots_errors.append("/serp-command-center/ missing strict noindex, nofollow")
+    # SECURITY: the private SEO Command Center and intelligence data must NEVER exist in the public build.
+    # (noindex/robots.txt are not access control; the dashboard is only published behind authenticated Worker routes.)
+    if serp_dashboard:
+        robots_errors.append("SECURITY: /serp-command-center/ found in PUBLIC dist output")
+    leaked = [p for p in all_dist_paths if re.search(r"serp-command-center|private-data|snapshots\.json|opportunit|competitor|keyword_map", p, re.I)]
+    if leaked:
+        robots_errors.append(f"SECURITY: private artifacts found in public dist: {sorted(leaked)[:5]}")
 
     # Duplicate titles & meta descriptions among indexable pages
     indexable_pages = [p for p in content_pages if p["indexable"]]
@@ -376,7 +376,7 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     record(12, "Robots Directives", len(robots_errors) == 0, f"{len(indexable_pages)} index,follow; {len(content_pages)-len(indexable_pages)} noindex,follow inquiry pages; strict noindex,nofollow on 404 & SERP dashboard" if not robots_errors else str(robots_errors[:5]))
     record(13, "JSON-LD Validity & Policy Compliance", len(jsonld_errors) == 0, f"100% valid JSON-LD across {len(content_pages)} pages; 0 self-serving AggregateRating" if not jsonld_errors else str(jsonld_errors[:5]))
     record(14, "XML Sitemap Validity & Sync", sm_ok, f"{sm_stats}" if sm_ok else str(sm_errs[:5]))
-    record(15, "Robots.txt Configuration", os.path.exists(os.path.join(dist_dir, "robots.txt")) and sm_ok, "Allows public site, Disallows /serp-command-center/, declares /sitemap-index.xml")
+    record(15, "Robots.txt Configuration", os.path.exists(os.path.join(dist_dir, "robots.txt")) and sm_ok, "Allows public site, declares /sitemap-index.xml, does not advertise private paths")
     record(16, "Mobile Usability & Viewport", len(viewport_errors) == 0, "100% responsive viewport + mobile drawer + thumb CTA bar" if not viewport_errors else str(viewport_errors[:5]))
     record(17, "Image Optimization & Alt Attributes", len(img_errors) == 0, "100% valid WebP/asset paths & alt attributes" if not img_errors else str(img_errors[:5]))
     record(18, "Performance & Minimal Client JS Budget", js_size_kb < 25.0, f"Single progressive JS bundle: {js_size_kb} KB (down from ~2,210 KB Next.js/MapLibre chunks)")
