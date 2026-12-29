@@ -1194,6 +1194,318 @@
           "answer": "Placing heavy-duty entry mats to trap outdoor orange clay, damp-mopping strictly with neutral floor cleaner, and booking periodic top-scrub recoats dramatically extends shine."
         }
       ]
+    },
+    {
+      "serviceSlug": "apartment-condo-cleaning",
+      "serviceName": "Apartment & Condo Cleaning",
+      "urlPath": "/dawes-mobile-al/apartment-condo-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Apartment & Condo Cleaning in Dawes, AL | Zoiris",
+      "metaDescription": "Contract-free townhome, duplex & apartment cleaning in Dawes, Mobile AL (36695). Jeff Hamilton Rd, Dawes Rd & Baker High corridor. (251) 220-2515.",
+      "keywords": "apartment cleaning Dawes Mobile AL, townhome maid service 36695, Jeff Hamilton Road duplex cleaning, condo cleaning Dawes AL",
+      "heroDesktop": "/images/hero-luxury-interior.webp",
+      "heroMobile": "/images/hero-luxury-interior-mobile.webp",
+      "ogImage": "/images/hero-luxury-interior.webp",
+      "ogAlt": "Clean contemporary townhome living area and bright quartz kitchen along Dawes Road in Mobile, Alabama",
+      "geo": {
+        "lat": 30.6077,
+        "lng": -88.2553
+      },
+      "eyebrow": "Townhomes, Flats & In-Law Suites · Dawes 36695",
+      "h1Line1": "Apartment & Condo Cleaning",
+      "h1Line2": "in Dawes, Mobile AL",
+      "heroLead": "Fresh, contract-free housekeeping and lease-ready turnovers for modern townhomes, newly built duplexes, and detached in-law apartments near Dawes Road and Jeff Hamilton Road.",
+      "localHeading": "Tailored Multi-Unit & Guest-Suite Care Across Expanding Dawes",
+      "localParagraphs": [
+        "Rapid residential growth around Dawes Road, Jeff Hamilton Road, Leroy Stevens Road, and Cottage Hill Road West has brought sleek rental townhomes, backyard mother-in-law flats, and quiet residential duplexes to ZIP 36695. Because neighboring construction pads stir orange clay silt through the air whenever earthmovers grade fresh lots, compact entryways, vinyl-plank living zones, and sliding patio doors pick up fine grit much faster than older inland neighborhoods.",
+        "Our Dawes technicians arrive with sealed commercial HEPA filtration and streak-free microfiber systems calibrated for modern builder finishes. We clear reddish dust off window ledges and blind cords, polish contemporary quartz bar counters and stainless sinks, vacuum carpeted stairs cleanly, and sanitize compact guest baths without leaving chemical film.",
+        "Tenants commuting toward Mobile or Coast Guard and aviation workplaces, homeowners hosting relatives in detached suites, and local landlords schedule recurring maintenance or vacant lease cleanings effortlessly in English or Español."
+      ],
+      "localHighlightsLabel": "Dawes Townhome & Suite Cleaning Scope",
+      "localHighlights": [
+        "HEPA dust capture pulling airborne grading clay off new-build window tracks, sills, and LVP entry corridors",
+        "Modern kitchen detailing covering granite or quartz counters, smooth cooktops, microwave vents, and cabinet pulls",
+        "Bathroom sanitization tackling glass shower enclosures, brushed-nickel fixtures, and laundry-closet vents",
+        "Move-in and lease-end resets wiping interior cabinets, closets, drawers, and appliances for 36695 landlords"
+      ],
+      "localNeighborhoodsNote": "Serving townhomes, rental duplexes, and guest apartments along Dawes Road, Jeff Hamilton Road, Johnson Road, Cottage Hill Road West, and Leroy Stevens Road (ZIP 36695).",
+      "scopingHeading": "Sizing Your Dawes Multi-Unit Estimate",
+      "scopingFactors": [
+        "Layout type — single-story duplex, two-story rental townhome, or detached acreage in-law apartment",
+        "Presence of nearby subdivision construction dust, indoor pets, and total bathroom count",
+        "Ongoing weekly, bi-weekly, or monthly schedule versus standalone deep or empty lease turnover",
+        "Driveway access, keypad codes, and optional inside-oven or refrigerator detailing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Dawes, AL",
+          "url": "/dawes-mobile-al/"
+        },
+        {
+          "name": "Apartment & Condo Cleaning",
+          "url": "/dawes-mobile-al/apartment-condo-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you clean detached backyard in-law apartments on Dawes acreage properties?",
+          "answer": "Yes. We gladly clean standalone guest apartments and detached garage suites independently or bundled alongside your primary Dawes residence."
+        },
+        {
+          "question": "Can you remove fine construction-site clay dust drifting into newer Dawes townhomes?",
+          "answer": "Yes. Sealed HEPA vacuums and damp neutral microfiber wiping trap fine airborne clay from window channels, blinds, and vinyl flooring without scratching finishes."
+        },
+        {
+          "question": "Are Dawes apartment move-out cleanings available without a recurring commitment?",
+          "answer": "Yes. Empty-unit lease turnovers are booked as standalone visits tailored to your exact bedroom count and landlord checklist."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "spring-seasonal-cleaning",
+      "serviceName": "Spring & Seasonal Cleaning",
+      "urlPath": "/dawes-mobile-al/spring-seasonal-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Spring & Seasonal Cleaning in Dawes, AL | Zoiris",
+      "metaDescription": "Seasonal & spring cleaning in Dawes, Mobile AL (36695). Clear longleaf pine pollen & grading clay from West Lake & Briargrove homes. (251) 220-2515.",
+      "keywords": "spring cleaning Dawes Mobile AL, seasonal house cleaning 36695, West Lake Briargrove deep clean, Dawes Lake Estates spring refresh",
+      "heroDesktop": "/images/service-deep-cleaning-hands.webp",
+      "heroMobile": "/images/service-deep-cleaning-hands-mobile.webp",
+      "ogImage": "/images/service-deep-cleaning-hands.webp",
+      "ogAlt": "Careful hand-washing of tall craftsman baseboards and bright kitchen trim in Dawes, Mobile Alabama",
+      "geo": {
+        "lat": 30.6077,
+        "lng": -88.2553
+      },
+      "eyebrow": "Pine-Edge & Subdivision Resets · Dawes 36695",
+      "h1Line1": "Spring & Seasonal Cleaning",
+      "h1Line2": "in Dawes, Mobile AL",
+      "heroLead": "Thorough seasonal top-to-bottom interior resets built for Dawes' fast-growing subdivisions and wooded homesteads shedding longleaf pine pollen and red-earth wind grit.",
+      "localHeading": "Clearing Pine Resin Dust, Red Clay & Humidity Across Dawes Homes",
+      "localParagraphs": [
+        "Homes inside Dawes Lake Estates, West Lake, Briargrove, Hidden Creek, and Longleaf sit right where newly developed craftsman subdivisions meet tall Mobile County pine timber. Spring winds push thick yellow pollen and fine reddish clay dust through garage entries onto crisp white shaker cabinets, mudroom drop zones, and wide covered back porches, while summer storms keep air conditioning running nonstop.",
+        "Our Dawes seasonal refresh gives newer open-concept layouts and spacious country ranches a comprehensive reset. Crews wash craftsman trim and paneled doors by hand, pull sticky dust off ceiling-fan blades and tall great-room ledges, clear pine grit out of sliding glass tracks, scrub range hoods, and descale master wet rooms top to bottom.",
+        "Families around Baker High School, McFarland Road, and Snow Road South schedule these contract-free seasonal transitions after spring bloom or ahead of holiday entertaining — backed by fluent English and Español supervisors."
+      ],
+      "localHighlightsLabel": "Dawes Seasonal Refresh Checklist",
+      "localHighlights": [
+        "Detailed washing of craftsman window casings, white baseboards, stair risers, and garage mudroom lockers",
+        "Post-pollen extraction across window tracks, faux-wood blinds, screened porch doors, and ceiling fans",
+        "Open-kitchen seasonal degreasing covering island paneling, stainless range baffles, and walk-in pantry ledges",
+        "Master-bath descaling lifting humid mineral spots off oversized glass showers, garden tubs, and double vanities"
+      ],
+      "localNeighborhoodsNote": "Serving seasonal resets across Dawes Lake Estates, West Lake, Briargrove, Hidden Creek, Longleaf, Jeff Hamilton Road, Johnson Road, and McFarland Road (ZIP 36695).",
+      "scopingHeading": "Scoping Your Dawes Seasonal Clean",
+      "scopingFactors": [
+        "Single-story ranch versus two-story craftsman layout including bonus rooms and covered rear patios",
+        "Level of nearby lot-grading dust, spring pine-pollen buildup, and indoor dog or cat hair",
+        "Number of full baths, framed or frameless glass showers, and tall great-room light fixtures",
+        "Requested seasonal add-ons such as inside-oven degreasing, refrigerator shelves, or window-track detailing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Dawes, AL",
+          "url": "/dawes-mobile-al/"
+        },
+        {
+          "name": "Spring & Seasonal Cleaning",
+          "url": "/dawes-mobile-al/spring-seasonal-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why do brand-new Dawes subdivisions accumulate window-track grit so quickly in spring?",
+          "answer": "Exposed soil from ongoing West Mobile lot clearing mixes with pine pollen in breezy weather, settling straight inside sliding door channels and sill frames until vacuumed and wiped thoroughly."
+        },
+        {
+          "question": "Does a Dawes seasonal clean cover mudroom benches and laundry-room cabinets?",
+          "answer": "Yes. Mudrooms take the brunt of rainy Dawes yards, so we wipe locker cubbies, hooks, baseboards, and laundry appliance exteriors carefully."
+        },
+        {
+          "question": "Can we book spring cleaning in 36695 as a standalone visit?",
+          "answer": "Yes. You can book a single seasonal refresh anytime without committing to weekly or bi-weekly maid service."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "real-estate-listing-cleaning",
+      "serviceName": "Real Estate & Open-House Cleaning",
+      "urlPath": "/dawes-mobile-al/real-estate-listing-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Real Estate Listing Cleaning in Dawes, AL | Zoiris",
+      "metaDescription": "Show-ready real estate & open-house cleaning in Dawes, Mobile AL (36695). Photo-sharp resales & builder models off Jeff Hamilton Rd. (251) 220-2515.",
+      "keywords": "real estate cleaning Dawes Mobile AL, open house cleaning 36695, West Lake listing prep, Briargrove pre sale house cleaning Mobile",
+      "heroDesktop": "/images/standard-precision-craft.webp",
+      "heroMobile": "/images/standard-precision-craft-mobile.webp",
+      "ogImage": "/images/standard-precision-craft.webp",
+      "ogAlt": "Camera-ready craftsman kitchen island and sparkling entry foyer staged for showings in Dawes, Mobile Alabama",
+      "geo": {
+        "lat": 30.6077,
+        "lng": -88.2553
+      },
+      "eyebrow": "Subdivision & Model-Home Prep · Dawes 36695",
+      "h1Line1": "Real Estate & Open-House Cleaning",
+      "h1Line2": "in Dawes, Mobile AL",
+      "heroLead": "Camera-ready listing detailing for Dawes resale homes, newly completed spec builds, and wooded acreage properties preparing for MLS shoots and busy weekend open houses.",
+      "localHeading": "Helping Dawes Listings Outshine Neighboring New Construction",
+      "localParagraphs": [
+        "Selling a home along Jeff Hamilton Road, Dawes Road, or Johnson Road means competing directly beside crisp builder model homes right down the street. To capture top buyer enthusiasm inside West Lake, Briargrove, and Dawes Lake Estates, resale kitchens, white shaker cabinets, master suites, and laundry mudrooms must look untouched under bright HDR photography.",
+        "Our Dawes listing-prep crews deliver builder-grade crispness with zero shortcuts. We remove faint scuffs from craftsman hallways, buff quartz and granite islands streak-free, wipe inside emptied walk-in pantries and closet shelving, clear patio-slider glass overlooking back lawns, and eliminate pet odors cleanly.",
+        "Local custom builders, listing agents, and relocating 36695 families coordinate pre-photo cleans, model-home refreshes, and pre-closing final sweeps smoothly through our bilingual Mobile office with zero contracts."
+      ],
+      "localHighlightsLabel": "Dawes Listing & Open-House Priorities",
+      "localHighlights": [
+        "Glare-free polishing of quartz islands, stainless kitchen packages, patio sliders, and double-vanity mirrors",
+        "Complete interior wiping of empty walk-in closets, butler pantries, drop-zone lockers, and bath cabinetry",
+        "HEPA removal of lingering drywall dust, fresh-paint specks, or yard-clay footprints ahead of staging",
+        "Flexible between-open-house touch-ups keeping model homes and occupied listings crisp every weekend"
+      ],
+      "localNeighborhoodsNote": "Supporting sellers, Realtors, and custom builders across West Lake, Briargrove, Dawes Lake Estates, Hidden Creek, Longleaf, Jeff Hamilton Road, and Dawes Lane (36695).",
+      "scopingHeading": "Scoping Your Dawes Pre-Listing Clean",
+      "scopingFactors": [
+        "Property status — freshly completed builder spec, vacant resale, staged model, or owner-occupied listing",
+        "Total square footage including covered outdoor kitchens, bonus rooms, and full or half bathrooms",
+        "Presence of residual contractor dust, flooring adhesive haze, or family pet hair prior to photography",
+        "MLS shoot dates, broker open houses, lockbox instructions, and optional window-washing pairings"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Dawes, AL",
+          "url": "/dawes-mobile-al/"
+        },
+        {
+          "name": "Real Estate & Open-House Cleaning",
+          "url": "/dawes-mobile-al/real-estate-listing-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you handle model-home and spec-home open-house refreshes for Dawes builders?",
+          "answer": "Yes. We keep spec and model interiors dust-free, smudge-free, and fresh ahead of weekend buyer foot traffic with zero binding vendor contracts."
+        },
+        {
+          "question": "Can you clean a wooded Dawes acreage home right before appraisal and MLS photos?",
+          "answer": "Yes. Our crew tackles wide porches, sunlit dining rooms, utility mudrooms, and detached bonus rooms so larger homestead listings show immaculately."
+        },
+        {
+          "question": "Should sellers clear kitchen counters completely before a Dawes pre-listing clean?",
+          "answer": "Clearing small appliances and personal clutter beforehand lets our crew polish every inch of countertop and backsplash seamlessly for photography."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "tile-grout-cleaning",
+      "serviceName": "Tile & Grout Cleaning",
+      "urlPath": "/dawes-mobile-al/tile-grout-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Tile & Grout Cleaning in Dawes, AL | Zoiris",
+      "metaDescription": "Deep tile & grout cleaning in Dawes, Mobile AL (36695). Lift red construction clay, mudroom grit & shower mildew cleanly. Call (251) 220-2515.",
+      "keywords": "tile grout cleaning Dawes Mobile AL, porcelain floor grout restoration 36695, shower tile cleaning West Lake Dawes, red clay grout removal Mobile",
+      "heroDesktop": "/images/precision-cleaning-detail.webp",
+      "heroMobile": "/images/precision-cleaning-detail-mobile.webp",
+      "ogImage": "/images/precision-cleaning-detail.webp",
+      "ogAlt": "Clean restored porcelain floor tiles and bright grout joints inside a modern Dawes, Mobile home",
+      "geo": {
+        "lat": 30.6077,
+        "lng": -88.2553
+      },
+      "eyebrow": "Red-Clay & New-Build Grout Care · Dawes 36695",
+      "h1Line1": "Tile & Grout Cleaning",
+      "h1Line2": "in Dawes, Mobile AL",
+      "heroLead": "Pressurized hot-water extraction and deep grout agitation lifting Dawes red-clay mud, builder grout haze, and humid bath film from porcelain floors and custom showers.",
+      "localHeading": "Rescuing Dawes Tile & Custom Showers From Red Clay & Humid Film",
+      "localParagraphs": [
+        "Even homes only a few years old along Dawes Road, Jeff Hamilton Road, and Snow Road South battle stubborn grout discoloration early. Unsettled backyard lawns and adjacent grading sites coat work boots, athletic cleats, and dog paws in vibrant orange Mobile County clay that lodges deep into mudroom porcelain, laundry tile, and light kitchen grout joints.",
+        "Our tile restoration technicians lift embedded clay pigments and soapy residue cleanly without harsh bleaches. Using pH-appropriate emulsifiers, rotary and manual joint scrubbing, and heated high-recovery extraction, we flush darkened mudroom floors, kitchen walkways, and tiled walk-in showers back to uniform crisp brightness.",
+        "Homeowners across Briargrove, West Lake, and Hidden Creek book standalone tile and grout refreshes easily through our English and Español team with clear square-footage estimates."
+      ],
+      "localHighlightsLabel": "Dawes Tile & Grout Extraction Focus",
+      "localHighlights": [
+        "Mineral-soil emulsifying lifting stubborn orange Dawes clay out of garage mudrooms, foyers, and laundry tile",
+        "Custom walk-in shower detailing addressing mosaic pans, tiled benches, wall niches, and humid corner seams",
+        "Kitchen porcelain and subway-backsplash degreasing clearing cooking haze along stove and island joints",
+        "Zero-film heated recovery rinsing that dries cleanly without sticky floor-cleaner residue"
+      ],
+      "localNeighborhoodsNote": "Serving tiled kitchens, mudrooms, laundry alcoves, and custom showers across Dawes Lake Estates, West Lake, Briargrove, Hidden Creek, Longleaf, and Johnson Road (36695).",
+      "scopingHeading": "Scoping Your Dawes Tile & Grout Service",
+      "scopingFactors": [
+        "Total tiled square footage across mudrooms, kitchens, foyers, sunrooms, and walk-in baths",
+        "Tile finish — matte wood-look porcelain, smooth glazed ceramic, pebble shower pans, or stone accents",
+        "Intensity of reddish clay staining near exterior doors plus any lingering post-build grout film",
+        "Room layout and clearing of floor mats, laundry hampers, and shower toiletries before arrival"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Dawes, AL",
+          "url": "/dawes-mobile-al/"
+        },
+        {
+          "name": "Tile & Grout Cleaning",
+          "url": "/dawes-mobile-al/tile-grout-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you brighten light gray grout stained orange by Dawes yard clay near back doors?",
+          "answer": "Yes. Targeted mineral-soil loosening paired with mechanical brush agitation and heated extraction pulls clay pigments deep out of recessed grout channels."
+        },
+        {
+          "question": "Do you clean large walk-in tiled showers with built-in benches in newer 36695 homes?",
+          "answer": "Yes. We scrub wall tile, niche shelves, bench tops, and mosaic floor pans thoroughly to clear humid soap film and corner darkening."
+        },
+        {
+          "question": "Will tile cleaning leave hazy white streaks on matte porcelain flooring?",
+          "answer": "No. High-recovery hot-water rinsing extracts both dissolved soil and cleaning agent cleanly so matte porcelain dries uniform and residue-free."
+        }
+      ]
     }
   ]
 }

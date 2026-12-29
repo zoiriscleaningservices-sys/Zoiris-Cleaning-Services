@@ -71,6 +71,26 @@
       "label": "Pressure Washing & Soft Washing in Midtown Mobile",
       "href": "/midtown-mobile-al/pressure-washing/",
       "summary": "Gentle low-pressure soft washing for Midtown wood siding, wrap-around porches, and painted trim paired with safe brick and concrete walkway brightening."
+    },
+    {
+      "label": "Apartment & Condo Cleaning in Midtown Mobile",
+      "href": "/midtown-mobile-al/apartment-condo-cleaning/",
+      "summary": "Attentive housekeeping for converted historic mansion flats, garage apartments, and Old Shell Road condos throughout 36604 and 36606."
+    },
+    {
+      "label": "Spring & Seasonal Cleaning in Midtown Mobile",
+      "href": "/midtown-mobile-al/spring-seasonal-cleaning/",
+      "summary": "Pollen-clearing spring resets and pre-holiday detailing crafted for Ashland Place, Fearnway, Flo Claire, and Old Dauphin Way bungalows."
+    },
+    {
+      "label": "Real Estate & Open-House Cleaning in Midtown Mobile",
+      "href": "/midtown-mobile-al/real-estate-listing-cleaning/",
+      "summary": "Photo-ready historic-home listing preparation highlighting Midtown's heart-pine floors, built-in cabinetry, sunrooms, and classic front porches."
+    },
+    {
+      "label": "Tile & Grout Cleaning in Midtown Mobile",
+      "href": "/midtown-mobile-al/tile-grout-cleaning/",
+      "summary": "Careful grout extraction restoring vintage black-and-white hex baths, subway-tile walls, and sunlit Midtown kitchen floors without etching."
     }
   ],
   "childCommunityLinks": [
@@ -1185,6 +1205,322 @@
           "answer": "Most facilities perform a complete strip and multi-coat finish once or twice yearly, supported by periodic top-scrub and recoat passes to preserve deep gloss in busy lanes."
         }
       ]
+    },
+    {
+      "serviceSlug": "apartment-condo-cleaning",
+      "serviceName": "Apartment & Condo Cleaning",
+      "urlPath": "/midtown-mobile-al/apartment-condo-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Apartment & Condo Cleaning Midtown Mobile | Zoiris",
+      "metaDescription": "Charming flat, garage apartment & condo cleaning in Midtown Mobile (36604, 36606). Gentle care for vintage floors near Old Shell & Dauphin St. (251) 220-2515.",
+      "keywords": "apartment cleaning Midtown Mobile AL, historic flat maid service 36604, condo cleaning Old Shell Road, carriage house apartment cleaning 36606",
+      "heroDesktop": "/images/hero-luxury-interior.webp",
+      "heroMobile": "/images/hero-luxury-interior-mobile.webp",
+      "ogImage": "/images/hero-luxury-interior.webp",
+      "ogAlt": "Sun-drenched historic apartment parlor with polished wood trim in Midtown Mobile, Alabama",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Historic Flats & Garden Condos · 36604 & 36606",
+      "h1Line1": "Apartment & Condo Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Gentle, detail-minded cleaning designed for Midtown's converted historic duplexes, backyard garage apartments, and low-rise condominiums around Old Dauphin Way and Sage Avenue.",
+      "localHeading": "Thoughtful Housekeeping for Midtown's Vintage Flats & Courtyard Condos",
+      "localParagraphs": [
+        "Midtown Mobile's apartments carry genuine neighborhood soul — tucked inside stately split mansions along Dauphin Street, breezy backyard carriage studios near Ashland Place, and tree-shaded condo clusters bordering Old Shell Road and Sage Avenue. Rather than modern drywall boxes, these residences often feature original narrow-plank pine floors, pedestal sinks, radiator ledges, tall transoms, and compact pantries that need respectful hand care.",
+        "Our Midtown technicians swap heavy soaking mops for tightly wrung neutral microfiber pads that protect older wood seams while commercial HEPA canisters pull oak pollen and pet hair from radiators, narrow window stools, and upholstered nooks. Compact kitchens and tiled vintage baths receive methodical scrubbing so historic charm feels effortlessly crisp.",
+        "Whether you are a Mobile Infirmary clinician keeping a quiet duplex fresh on a bi-weekly cadence or a local landlord turning over a carriage flat between tenants, our bilingual team works contract-free around neighborhood driveway parking."
+      ],
+      "localHighlightsLabel": "Midtown Flat & Condo Care Priorities",
+      "localHighlights": [
+        "Low-moisture neutral mopping tailored to vintage heart-pine, red-oak, and restored parquet apartment flooring",
+        "Careful detailing around pedestal sinks, glass medicine cabinets, classic subway tile, and compact galley stoves",
+        "HEPA dust extraction across tall interior transoms, wood blind slats, picture rails, and porch entry mats",
+        "Reliable move-in and move-out lease resets for Midtown landlords, graduate students, and medical professionals"
+      ],
+      "localNeighborhoodsNote": "Serving converted flats, duplexes, garage apartments, and condo communities across Old Dauphin Way, Ashland Place, Leinkauf, Flo Claire, Fearnway, Sage Ave, and Dauphin St (36604, 36606).",
+      "scopingHeading": "Sizing Your Midtown Flat or Condo Clean",
+      "scopingFactors": [
+        "Unit layout including main floor, upstairs walk-up suites, enclosed sleeping porches, or detached carriage rooms",
+        "Age of interior surfaces such as antique wood flooring, painted wood windowsills, and vintage bathroom fixtures",
+        "Ongoing weekly, bi-weekly, or monthly schedule versus standalone deep or tenant-turnover preparation",
+        "Driveway sharing, side-gate codes, pet notes, and optional interior fridge or oven detailing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Apartment & Condo Cleaning",
+          "url": "/midtown-mobile-al/apartment-condo-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Are your cleaners experienced with older converted duplexes in Old Dauphin Way?",
+          "answer": "Yes. We routinely care for historic Midtown duplexes and garage apartments, using surface-safe solutions that protect vintage woodwork, delicate plaster, and older plumbing fixtures."
+        },
+        {
+          "question": "Can Midtown landlords schedule between-tenant cleanings for smaller one-bedroom flats?",
+          "answer": "Yes. We scope empty apartments individually based on size and condition, detailing inside cabinets, appliances, closets, and baths with zero recurring contract required."
+        },
+        {
+          "question": "Do you bring all supplies for narrow walk-up Midtown apartments?",
+          "answer": "We bring every pH-neutral cleanser, color-coded microfiber cloth, and commercial HEPA vacuum needed, keeping equipment compact for narrow historic stairways."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "spring-seasonal-cleaning",
+      "serviceName": "Spring & Seasonal Cleaning",
+      "urlPath": "/midtown-mobile-al/spring-seasonal-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Spring & Seasonal Cleaning Midtown Mobile | Zoiris",
+      "metaDescription": "Seasonal & spring cleaning for Midtown Mobile bungalows (36604, 36606). Clear live-oak pollen, porch dust & humidity buildup. Call (251) 220-2515.",
+      "keywords": "spring cleaning Midtown Mobile AL, Craftsman bungalow deep clean 36604, seasonal house cleaning Ashland Place, pollen clean Fearnway Mobile",
+      "heroDesktop": "/images/service-deep-cleaning-hands.webp",
+      "heroMobile": "/images/service-deep-cleaning-hands-mobile.webp",
+      "ogImage": "/images/service-deep-cleaning-hands.webp",
+      "ogAlt": "Careful seasonal hand-wiping of Craftsman wainscoting and built-in bookcases in Midtown Mobile, Alabama",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Bungalow Canopy & Porch Resets · 36604 & 36606",
+      "h1Line1": "Spring & Seasonal Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Hand-detailed seasonal home resets built for Midtown Craftsman bungalows, Tudor cottages, and shaded porch homes shedding live-oak pollen and humid Mobile seasons.",
+      "localHeading": "Refreshing Midtown Bungalows After Oak Pollen & Humid Bay Summers",
+      "localParagraphs": [
+        "Mature live oaks arching over Ashland Place, Fearnway, Flo Claire, and Dauphin Street turn Midtown into an emerald canopy — and cover every deep front porch, window screen, and glass sunroom in golden pollen every spring. Add sticky summer moisture and fireplace soot from crisp winter nights, and vintage built-ins quickly collect dull layers that standard weekly tidying leaves behind.",
+        "Our Midtown seasonal service moves systematically through Craftsman craftsmanship: hand-wiping plate rails, recessed door panels, glass-front china hutches, and painted window stools; vacuuming deep radiator crevices and return vents; degreasing kitchen hood trim; and descaling clawfoot or tiled showers until brass and porcelain gleam.",
+        "Homeowners across 36604 and 36606 book these unhurried seasonal overhauls after spring oak drop, ahead of holiday open-porch gatherings, or before kicking off contract-free recurring care with our bilingual Mobile crew."
+      ],
+      "localHighlightsLabel": "Midtown Seasonal Bungalow Checklist",
+      "localHighlights": [
+        "Hand-detailing of Craftsman wainscoting, plate rails, built-in bookshelves, and multi-panel interior wood doors",
+        "Post-pollen extraction across enclosed sunrooms, French-door muntins, plantation shutters, and deep window stools",
+        "Kitchen seasonal degreasing targeting upper cabinet crown molding, butler pantries, and stainless backsplash walls",
+        "Humid-season bathroom reset removing soap haze around vintage subway tile, glass doors, and exhaust fan grates"
+      ],
+      "localNeighborhoodsNote": "Seasonal home care serving Ashland Place, Old Dauphin Way, Flo Claire, Fearnway, Leinkauf, Houston Street, Old Shell Road, and Sage Avenue (ZIPs 36604, 36606).",
+      "scopingHeading": "Tailoring Your Midtown Seasonal Cleaning Scope",
+      "scopingFactors": [
+        "Amount of architectural woodwork including wainscoting, built-in cabinets, staircases, and divided-light glass",
+        "Inclusion of glassed-in sleeping porches, sunrooms, mudrooms, or detached studio cottages",
+        "Timing around spring live-oak pollen release, late-summer humidity buildup, or pre-Thanksgiving entertaining",
+        "Optional detailed add-ons like inside kitchen ovens, pantry shelf resets, or tall ceiling-fan blades"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Spring & Seasonal Cleaning",
+          "url": "/midtown-mobile-al/spring-seasonal-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you clean glass-front built-in china cabinets during a Midtown seasonal clean?",
+          "answer": "We wipe cabinet exteriors and glass panes thoroughly as part of seasonal detailing; if you clear interior shelves beforehand, we gladly hand-wipe interior wood shelving too."
+        },
+        {
+          "question": "How do you keep antique heart-pine floors safe during intensive spring detailing?",
+          "answer": "We vacuum grit thoroughly with soft floor attachments first, then damp-mop sparingly with pH-neutral wood-safe solution so moisture never swells tongue-and-groove joints."
+        },
+        {
+          "question": "Can Midtown families pair interior seasonal cleaning with window washing?",
+          "answer": "Yes. Many 36604 and 36606 homeowners combine their spring interior refresh with our dedicated multi-pane window cleaning visit once live-oak pollen clears."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "real-estate-listing-cleaning",
+      "serviceName": "Real Estate & Open-House Cleaning",
+      "urlPath": "/midtown-mobile-al/real-estate-listing-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Real Estate Listing Cleaning Midtown Mobile | Zoiris",
+      "metaDescription": "Pre-listing & open-house cleaning in Midtown Mobile (36604, 36606). Showcase Craftsman trim, heart-pine floors & bright kitchens for buyers. (251) 220-2515.",
+      "keywords": "real estate cleaning Midtown Mobile AL, pre listing cleaning Ashland Place, open house cleaning 36604, Midtown realtor cleaners Mobile",
+      "heroDesktop": "/images/standard-precision-craft.webp",
+      "heroMobile": "/images/standard-precision-craft-mobile.webp",
+      "ogImage": "/images/standard-precision-craft.webp",
+      "ogAlt": "Sunlit Craftsman living room with gleaming original wood flooring ready for open house in Midtown Mobile, Alabama",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Craftsman & Historic Listing Prep · 36604 & 36606",
+      "h1Line1": "Real Estate & Open-House Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Detailed market-readiness cleaning that helps Midtown Craftsman bungalows, Tudor cottages, and renovated family homes shine in MLS photography and buyer tours.",
+      "localHeading": "Letting Midtown's Original Architectural Charm Sell the Home",
+      "localParagraphs": [
+        "Homebuyers drawn to Midtown Mobile fall in love with sunlit dining rooms, original oak floors, carved fireplace surrounds, and renovated chef kitchens tucked behind classic front porches. Yet lingering cobwebs along tall picture rails, hazy sunroom glass, or dusty utility closets can subtly signal deferred maintenance during a quick tour.",
+        "Our market-prep technicians inspect each room through a buyer's lens. We erase fingerprints from painted French doors, buff marble or butcher-block counters cleanly, vacuum walk-in cedar closets and pantry drawers, detail classic tiled baths until fixtures gleam, and sweep porch entries so curb-to-kitchen flow looks unmistakably well cared for.",
+        "Working alongside Midtown listing agents, sellers preparing for out-of-state moves, and families handling estate transitions, our bilingual coordinators slot photo-day cleans and open-house touch-ups reliably with zero binding contracts."
+      ],
+      "localHighlightsLabel": "Midtown Market-Prep & Showing Priorities",
+      "localHighlights": [
+        "Crystal-clear detailing of French doors, sunrooms, transom glass, and bath mirrors ahead of MLS photography",
+        "Gentle polishing of original wood trim, hearth tile, stair balusters, and built-in dining room cabinetry",
+        "Full interior wiping of emptied kitchen drawers, spice pantries, linen closets, and mudroom cubbies",
+        "Post-paint and pre-staging dust removal plus crisp refresh visits ahead of weekend open houses"
+      ],
+      "localNeighborhoodsNote": "Supporting Midtown listings across Ashland Place, Flo Claire, Old Dauphin Way, Fearnway, Leinkauf, Rickarby, and Old Shell Road corridors (ZIPs 36604, 36606).",
+      "scopingHeading": "Scoping Your Midtown Pre-Listing Clean",
+      "scopingFactors": [
+        "Whether the residence is empty, staged, or actively lived in while accommodating weekday buyer showings",
+        "Presence of pre-market touch-up painting, plaster patching, or floor refinishing dust requiring HEPA capture",
+        "Detached guest quarters, screened porches, or bonus attic rooms included in the listing tour",
+        "Exact photography, broker-preview, and open-house dates requiring coordinated access"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Real Estate & Open-House Cleaning",
+          "url": "/midtown-mobile-al/real-estate-listing-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you refresh an inherited Midtown bungalow before putting it on the market?",
+          "answer": "Yes. Once personal items are sorted or cleared, our crew performs an intensive top-to-bottom listing clean restoring vintage wood sheen, bright kitchens, and fresh-smelling rooms for buyers."
+        },
+        {
+          "question": "Do you wipe inside vintage kitchen cabinets and built-in linen closets for showings?",
+          "answer": "On vacant listings, yes — we vacuum and damp-wipe all empty drawers, shelves, and closet floors so buyers inspecting storage space see spotless interiors."
+        },
+        {
+          "question": "Can our Midtown listing agent coordinate lockbox entry directly with Zoiris?",
+          "answer": "Yes. Our local coordinators work smoothly with agents, sellers, and stagers using authorized lockbox or keypad instructions and confirm once the home is ready."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "tile-grout-cleaning",
+      "serviceName": "Tile & Grout Cleaning",
+      "urlPath": "/midtown-mobile-al/tile-grout-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Tile & Grout Cleaning Midtown Mobile, AL | Zoiris",
+      "metaDescription": "Gentle tile & grout cleaning in Midtown Mobile (36604, 36606). Restore vintage black-and-white hex baths, subway walls & sunlit kitchen tile. (251) 220-2515.",
+      "keywords": "tile grout cleaning Midtown Mobile AL, vintage bathroom tile cleaning 36604, subway tile grout restoration 36606, porcelain floor cleaning Midtown",
+      "heroDesktop": "/images/precision-cleaning-detail.webp",
+      "heroMobile": "/images/precision-cleaning-detail-mobile.webp",
+      "ogImage": "/images/precision-cleaning-detail.webp",
+      "ogAlt": "Brightly restored classic white subway tile and crisp hex mosaic floor in Midtown Mobile, Alabama",
+      "geo": {
+        "lat": 30.6848,
+        "lng": -88.0815
+      },
+      "eyebrow": "Vintage Hex & Kitchen Tile Care · 36604 & 36606",
+      "h1Line1": "Tile & Grout Cleaning",
+      "h1Line2": "in Midtown Mobile, Alabama",
+      "heroLead": "Restorative grout scrubbing and low-residue extraction tailored for Midtown's vintage hex-mosaic bathrooms, classic subway walls, and busy renovated kitchen tile.",
+      "localHeading": "Bringing Vintage Midtown Bath Tile & Renovated Kitchens Back to Life",
+      "localParagraphs": [
+        "Step inside almost any 1920s or 1930s Midtown bungalow around Ashland Place, Fearnway, or Old Dauphin Way and you will spot beloved ceramic craftsmanship: petite black-and-white basketweave floors, glossy pastel subway walls, tiled fireplace hearths, and renovated mudroom slate. Because tiny mosaic layouts contain far more linear grout per square foot than large modern planks, humidity and soap residue darken those narrow seams noticeably.",
+        "Our tile specialists treat classic installations with patient precision rather than harsh acid washes. After pre-testing glazed ceramic or natural marble surfaces, we agitate recessed joints gently to break apart entrenched bath soap film, yard clay, and kitchen grease, then extract dirty slurry completely so original color contrast returns cleanly.",
+        "Midtown homeowners planning renovations — or simply preserving authentic 36604 and 36606 character without costly retiling — count on our English and Español crew for customized, contract-free tile care."
+      ],
+      "localHighlightsLabel": "Midtown Tile & Grout Restoration Scope",
+      "localHighlights": [
+        "Careful grout-line brightening on dense vintage penny, hex, and basketweave bathroom floors across 36604 and 36606",
+        "Subway-tile shower wall and tub-surround descaling removing humid Mobile soap buildup and rust staining",
+        "Kitchen floor and backsplash degreasing lifting cooking film near ranges and tracked-in backyard soil",
+        "pH-neutral care engineered for honed marble vanities, hearth tile, slate mudrooms, and sunroom quarry tile"
+      ],
+      "localNeighborhoodsNote": "Serving vintage and renovated tile surfaces across Old Dauphin Way, Ashland Place, Flo Claire, Fearnway, Leinkauf, Sage Ave, and Dauphin Street Midtown.",
+      "scopingHeading": "Scoping Your Midtown Tile & Grout Visit",
+      "scopingFactors": [
+        "Tile format — dense small-format vintage mosaics require finer brush work than wide modern porcelain tiles",
+        "Material identification across glazed ceramic, quarry tile, terracotta, honed marble, or tumbled stone",
+        "Combination of floor areas, walk-in shower enclosures, tub surrounds, and tiled kitchen backsplashes",
+        "Existing grout condition including loose mortar or cracked caulk lines noted prior to pressurized rinsing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Midtown Mobile, AL",
+          "url": "/midtown-mobile-al/"
+        },
+        {
+          "name": "Tile & Grout Cleaning",
+          "url": "/midtown-mobile-al/tile-grout-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you brighten grayed grout between tiny 1920s black-and-white Midtown bathroom tiles?",
+          "answer": "Yes. Dense mosaic tiles trap decades of soap film and mop soil; careful agitation paired with targeted extraction lifts embedded discoloration dramatically without scraping fragile glazes."
+        },
+        {
+          "question": "Will deep tile cleaning remove wax or topical shine products applied by past owners?",
+          "answer": "Let us know if glossy sealers or floor polishes were applied previously so we inspect buildup during scoping and match our cleansing steps safely."
+        },
+        {
+          "question": "Do you clean tiled fireplace hearths and sunroom quarry tile in Midtown homes?",
+          "answer": "Yes. We routinely include soot-dulled hearth tile, porch entry tiles, and sunlit quarry-tile sunrooms alongside kitchen and bathroom restoration."
+        }
+      ]
     }
+  ],
+  "zipCodes": [
+    "36604",
+    "36606"
   ]
 }

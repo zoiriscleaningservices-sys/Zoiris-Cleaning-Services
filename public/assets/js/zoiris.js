@@ -44,7 +44,7 @@
     "36580": "Summerdale, AL",
     "36582": "Theodore, AL"
   };
-  var EXTRA_ZIPS = { "36607": "Midtown Mobile, AL", "36612": "Prichard, AL", "36617": "North Mobile, AL", "36533": "Fairhope, AL", "36568": "St. Elmo, AL" };
+  var EXTRA_ZIPS = { "36607": "Ashland Place & Midtown, AL", "36612": "Whistler & Prichard, AL", "36617": "Toulminville & North Mobile, AL", "36505": "Axis, AL", "36511": "Bon Secour, AL", "36523": "Coden, AL", "36533": "Fairhope, AL", "36560": "Mount Vernon, AL", "36568": "St. Elmo, AL", "36578": "Stapleton, AL", "36587": "Wilmer, AL" };
 
   // 1. Non-PII First-Touch Organic Attribution
   window.dataLayer = window.dataLayer || [];
@@ -241,7 +241,7 @@
     if (wantScrolled) {
       headerEl.classList.remove("py-4", "sm:py-6");
       headerEl.classList.add("py-2.5", "sm:py-3");
-      navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-white/15 bg-[#090A14]/88 px-3.5 py-2 text-white shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-5";
+      navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-white/15 bg-[#090A14]/95 px-3.5 py-2 text-white shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-5";
     } else {
       headerEl.classList.add("py-4", "sm:py-6");
       headerEl.classList.remove("py-2.5", "sm:py-3");

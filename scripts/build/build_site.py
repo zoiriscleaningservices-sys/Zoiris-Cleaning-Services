@@ -221,7 +221,8 @@ def url_path_to_dist_file(dist_dir: str, url_path: str) -> str:
     return os.path.join(dist_dir, clean.strip("/").replace("/", os.sep), "index.html")
 
 
-def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_abs: str, breadcrumbs: list, faqs: list, service_obj: dict = None, city_obj: dict = None) -> str:
+def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_abs: str, breadcrumbs: list, faqs: list,
+                  service_obj: dict = None, city_obj: dict = None, page_type: str = "", all_services: dict = None, zip_code: str = "") -> str:
     domain = business["canonicalHost"]
     page_url = domain + url_path
     org_id = f"{domain}/#organization"
@@ -231,8 +232,8 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
 
     graph = []
 
-    # Organization node on Homepage & About
-    if url_path in ("/", "/about/", "/contact/"):
+    # Organization node on Homepage, About, Contact, and Guides (for Article author/publisher @id resolution)
+    if url_path in ("/", "/about/", "/contact/", "/services/", "/locations/") or page_type == "guide":
         graph.append({
             "@type": "Organization",
             "@id": org_id,
@@ -242,6 +243,7 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
             "logo": {"@type": "ImageObject", "url": f"{domain}/images/zoiris-logo.png"},
             "telephone": business["telephoneE164"],
             "email": business["email"],
+            "knowsLanguage": ["en-US", "es-US"],
             "contactPoint": [{
                 "@type": "ContactPoint",
                 "telephone": business["telephoneE164"],
@@ -284,8 +286,12 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
             },
             {"@type": "AdministrativeArea", "name": f"{city_obj['county']}, Alabama"},
         ]
+        for zc in (city_obj.get("zipCodes") or []):
+            area_served.append({"@type": "PostalAddress", "postalCode": str(zc), "addressRegion": "AL", "addressCountry": "US"})
+    if zip_code:
+        area_served.append({"@type": "PostalAddress", "postalCode": str(zip_code), "addressRegion": "AL", "addressCountry": "US"})
 
-    graph.append({
+    lb_node = {
         "@type": ["LocalBusiness", "HousekeepingService"],
         "additionalType": "https://schema.org/CleaningService",
         "@id": lb_id,
@@ -299,7 +305,27 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
         "availableLanguage": business["languages"],
         "areaServed": area_served,
         "sameAs": [s["url"] for s in business["socialProfiles"]],
-    })
+    }
+    # Truthful OfferCatalog (ZERO fabricated prices!) on Homepage, Services Directory, County Hubs, and Location Hubs
+    if all_services and page_type in ("home", "location_hub", "county_hub") or url_path == "/services/":
+        if all_services:
+            lb_node["hasOfferCatalog"] = {
+                "@type": "OfferCatalog",
+                "name": f"Zoiris Cleaning Services Catalog" + (f" — {city_obj['name']}, AL" if city_obj else " — Mobile & Baldwin County, AL"),
+                "itemListElement": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": s["name"],
+                            "serviceType": s.get("kicker", "Cleaning Service"),
+                            "url": domain + s["canonicalUrl"],
+                        },
+                    }
+                    for _, s in sorted(all_services.items())
+                ],
+            }
+    graph.append(lb_node)
 
     graph.append({
         "@type": "WebSite",
@@ -318,6 +344,10 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
         "isPartOf": {"@id": ws_id},
         "about": {"@id": lb_id},
         "primaryImageOfPage": {"@type": "ImageObject", "url": og_img_abs},
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": ["h1", ".z-aeo-answer"],
+        },
     }
     graph.append(wp_node)
 
@@ -335,6 +365,57 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
             "url": page_url,
             "provider": {"@id": lb_id},
             "areaServed": svc_area,
+        })
+        # Truthful HowTo matching the visible 4-step cleaningProcess rendered on the page
+        steps = service_obj.get("cleaningProcess") or []
+        if steps:
+            graph.append({
+                "@type": "HowTo",
+                "@id": f"{page_url}#process",
+                "name": f"How Zoiris Executes {svc_name}",
+                "description": desc,
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": idx,
+                        "name": st["title"],
+                        "text": st["detail"],
+                    }
+                    for idx, st in enumerate(steps, start=1)
+                ],
+            })
+
+    # Truthful Article JSON-LD on editorial cleaning guides
+    if page_type == "guide":
+        graph.append({
+            "@type": "Article",
+            "@id": f"{page_url}#article",
+            "headline": title,
+            "description": desc,
+            "image": [og_img_abs],
+            "author": {"@id": org_id},
+            "publisher": {"@id": org_id},
+            "mainEntityOfPage": {"@id": wp_id},
+            "inLanguage": "en-US",
+        })
+
+    # Truthful FAQPage JSON-LD matching the exact visible FAQs rendered on the page
+    valid_faqs = [f for f in (faqs or []) if f.get("question") and f.get("answer")]
+    if valid_faqs:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": f"{page_url}#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": f["question"],
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f["answer"],
+                    },
+                }
+                for f in valid_faqs
+            ],
         })
 
     if breadcrumbs:
@@ -359,10 +440,24 @@ def build_json_ld(business: dict, url_path: str, title: str, desc: str, og_img_a
     return f'<script type="application/ld+json">{payload}</script>'
 
 
-def render_standards_component(tpl: str, svc: dict, city_name: str = "") -> str:
+def render_standards_component(tpl: str, svc: dict, city_name: str = "", zip_codes: list = None) -> str:
+    loc_label = f"{city_name}, Alabama" if city_name else "Mobile & Baldwin County, Alabama"
+    zip_note = f" (ZIP {', '.join(zip_codes[:4])})" if zip_codes else ""
     heading = f"How We Execute {svc['name']}" + (f" in {city_name}, AL" if city_name else "")
+    aeo_summary = (
+        f"Zoiris Cleaning Services provides contract-free {svc['name'].lower()} in {loc_label}{zip_note} "
+        f"with sealed HEPA filtration, zone-separated color-coded microfiber, and surface-calibrated solutions. "
+        f"Every appointment includes a personalized estimate and bilingual English & Español coordination — call (251) 220-2515."
+    )
     steps_html = []
-    for st in svc["cleaningProcess"]:
+    table_rows = []
+    standards_tags = [
+        "Pre-clean surface verification & priority alignment",
+        "Sealed HEPA allergen & dust capture",
+        "Color-coded cross-contamination prevention",
+        "Neutral pH streak-free final walkthrough",
+    ]
+    for idx, st in enumerate(svc["cleaningProcess"]):
         steps_html.append(
             f'<div class="z-chamfer-sm border border-[#0D0F18]/12 bg-white p-6">'
             f'<span class="font-mono text-xs font-semibold tracking-[0.2em] text-[#4B39B8]">STEP {esc(st["step"])}</span>'
@@ -370,11 +465,22 @@ def render_standards_component(tpl: str, svc: dict, city_name: str = "") -> str:
             f'<p class="mt-2 text-sm leading-relaxed text-[#3B3F54]">{esc(st["detail"])}</p>'
             f'</div>'
         )
+        std_tag = standards_tags[idx] if idx < len(standards_tags) else "Verified Zoiris execution protocol"
+        table_rows.append(
+            f'<tr>'
+            f'<td class="px-5 py-3.5 font-display font-semibold text-[#090A14]">Step {esc(st["step"])}: {esc(st["title"])}</td>'
+            f'<td class="px-5 py-3.5 text-[#2D3142]">{esc(st["detail"])}</td>'
+            f'<td class="px-5 py-3.5 text-[#4C5166]">{esc(std_tag)}</td>'
+            f'</tr>'
+        )
     exp_html = "".join(f'<li class="flex items-start gap-2.5"><span class="mt-1 text-[#4B39B8]">✓</span><span>{esc(x)}</span></li>' for x in svc["customerExpectations"])
     exc_html = "".join(f'<li class="flex items-start gap-2.5"><span class="mt-1 text-slate-400">•</span><span>{esc(x)}</span></li>' for x in svc["exclusionsAndLimitations"])
     return (
-        tpl.replace("{{STANDARDS_HEADING}}", esc(heading))
+        tpl.replace("{{AEO_SUMMARY_TEXT}}", esc(aeo_summary))
+        .replace("{{STANDARDS_HEADING}}", esc(heading))
         .replace("{{PROCESS_STEPS_HTML}}", "".join(steps_html))
+        .replace("{{SCOPE_TABLE_CAPTION}}", esc(f"{svc['name']} Protocol Matrix — {loc_label}"))
+        .replace("{{SCOPE_TABLE_ROWS_HTML}}", "".join(table_rows))
         .replace("{{EXPECTATIONS_LIST_HTML}}", exp_html)
         .replace("{{EXCLUSIONS_LIST_HTML}}", exc_html)
     )
@@ -408,11 +514,11 @@ def render_faq_details(faqs: list) -> str:
     return "".join(items)
 
 
-def build_llms_files(dist_dir: str, business: dict, services: dict, locations: list):
+def build_llms_files(dist_dir: str, business: dict, services: dict, locations: list, zips_list: list = None, guides: list = None):
     llms = [
         f"# {business['legalName']}",
         "",
-        "> Contract-free residential housekeeping, top-to-bottom deep cleaning, move-in/move-out resets, coastal vacation rental turnovers, commercial office janitorial, post-construction cleanup, and exterior soft washing across Mobile County and Baldwin County, Alabama. Bilingual English & Español local coordination.",
+        "> Contract-free residential housekeeping, top-to-bottom deep cleaning, apartment & coastal condo cleaning, spring seasonal resets, real estate listing prep, tile & grout restoration, move-in/move-out turnovers, coastal Airbnb turnovers, commercial office janitorial, post-construction cleanup, and exterior soft washing across Mobile County and Baldwin County, Alabama. Bilingual English & Español local coordination.",
         "",
         "## Verified Business Identity",
         f"- Legal Business Name: {business['legalName']}",
@@ -423,22 +529,35 @@ def build_llms_files(dist_dir: str, business: dict, services: dict, locations: l
         "- Pricing & Scheduling Policy: Personalized room-by-room cleaning estimates with contract-free scheduling (request an estimate via website form, phone, or email).",
         f"- Verified Google Business Profile Rating: {business['verifiedGoogleReviewsSummary']['ratingValue']} stars across {business['verifiedGoogleReviewsSummary']['reviewCount']} Google reviews",
         "",
-        "## Core Cleaning Services",
+        f"## All {len(services)} Verified Cleaning Services",
     ]
     for slug, s in sorted(services.items()):
         llms.append(f"- [{s['name']}]({business['canonicalHost']}{s['canonicalUrl']}): {s['metaDescription']}")
     llms.append("")
-    llms.append("## Verified Mobile & Baldwin County Service Hubs")
+    llms.append(f"## All {len([l for l in locations if l.get('verifiedOperationalCoverage')])} Verified Mobile & Baldwin County Service Hubs")
     for loc in sorted(locations, key=lambda x: x["slug"]):
         if not loc.get("verifiedOperationalCoverage"):
             continue
-        llms.append(f"- [{loc['name']}, AL ({loc['county']})]({business['canonicalHost']}{loc['urlPath']}): {loc['metaDescription']}")
+        ztxt = f" · ZIPs {', '.join(loc['zipCodes'])}" if loc.get("zipCodes") else ""
+        llms.append(f"- [{loc['name']}, AL ({loc['county']}{ztxt})]({business['canonicalHost']}{loc['urlPath']}): {loc['metaDescription']}")
+    if guides:
+        llms.append("")
+        llms.append(f"## Gulf Coast Cleaning Guides & Checklists ({len(guides)})")
+        for g in sorted(guides, key=lambda x: x["slug"]):
+            llms.append(f"- [{g['title']}]({business['canonicalHost']}{g['urlPath']}): {g['metaDescription']}")
 
     txt = "\n".join(llms) + "\n"
     with open(os.path.join(dist_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(txt)
+
+    full = list(llms)
+    if zips_list:
+        full.append("")
+        full.append(f"## Verified Mobile & Baldwin County Census ZIP Codes ({len(zips_list)})")
+        for z in sorted(zips_list, key=lambda x: x["zip"]):
+            full.append(f"- [ZIP {z['zip']} — {z['areaLabel']}, AL ({z['county']})]({business['canonicalHost']}{z['urlPath']}): {z['metaDescription']}")
     with open(os.path.join(dist_dir, "llms-full.txt"), "w", encoding="utf-8") as f:
-        f.write(txt)
+        f.write("\n".join(full) + "\n")
 
 
 def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
@@ -491,6 +610,10 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         ("house-cleaning", "House Cleaning & Maid"),
         ("deep-cleaning", "Deep Cleaning"),
         ("move-out-cleaning", "Move-In & Move-Out"),
+        ("apartment-condo-cleaning", "Apartment & Condo"),
+        ("spring-seasonal-cleaning", "Spring & Seasonal"),
+        ("real-estate-listing-cleaning", "Real Estate & Open House"),
+        ("tile-grout-cleaning", "Tile & Grout Care"),
         ("commercial-cleaning", "Commercial & Office"),
         ("vacation-rental-cleaning", "Airbnb & Rentals"),
         ("post-construction-cleanup", "Post-Construction"),
@@ -503,6 +626,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         ("janitorial-cleaning-services", "Janitorial Care"),
         ("floor-stripping-waxing", "Floor Stripping & Wax"),
     ]
+    SERVICE_MENU_ORDER = [(sl, lb) for sl, lb in SERVICE_MENU_ORDER if sl in services]
 
     def haversine_mi(lat1, lng1, lat2, lng2):
         r = 3958.8
@@ -610,10 +734,10 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             loc_zips = [z for z in (nav_loc.get("zipCodes") or zips_by_hub.get(nav_loc["slug"], [])) if z in valid_zip_codes]
             zip_foot = " ".join(f'<a href="/zip/{esc(z)}/">ZIP {esc(z)}</a>' for z in loc_zips[:2])
             loc_foot = (
-                f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All 47 Locations</a></span>'
+                f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All {len(active_locations)} Locations</a></span>'
                 f'<a href="/">Main Site ↗</a>'
             )
-            mob_loc_links.append('<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">Browse All 47 Locations →</a>')
+            mob_loc_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">Browse All {len(active_locations)} Locations →</a>')
 
             ft_brand = f"ZOIRIS · {loc_name.upper()}, AL"
             ft_tag = f"Contract-free residential & commercial cleaning serving {loc_name} and {nav_loc['county']}, AL · English & Español."
@@ -640,7 +764,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             home_aria = "Home"
             mob_title = "ZOIRIS CLEANING SERVICES"
             mob_home_lbl = "Home"
-            svc_head = "All 14 Cleaning Services"
+            svc_head = f"All {len(services)} Cleaning Services"
             svc_all_href = "/services/"
             svc_all_lbl = "Services Directory"
 
@@ -653,7 +777,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
 
             loc_head = "Mobile &amp; Baldwin County"
             loc_all_href = "/locations/"
-            loc_all_lbl = "All 47 Locations"
+            loc_all_lbl = f"All {len(active_locations)} Locations"
             loc_links = []
             mob_loc_links = []
             for lslug, lmeta in GLOBAL_FEATURED_LOCS:
@@ -662,15 +786,15 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     continue
                 loc_links.append(f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item"><span>{esc(o["name"])}</span><span class="z-nav-dd-meta">{esc(lmeta)}</span></a>')
                 mob_loc_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(o["name"])}, AL →</a>')
-            loc_foot = '<a href="/counties/mobile-county-al/">Mobile County</a> · <a href="/counties/baldwin-county-al/">Baldwin County</a> · <a href="/zip/">40 ZIP Codes →</a>'
-            mob_loc_links.append('<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">All 47 Locations &amp; 40 ZIPs →</a>')
+            loc_foot = f'<a href="/counties/mobile-county-al/">Mobile County</a> · <a href="/counties/baldwin-county-al/">Baldwin County</a> · <a href="/zip/">{len(zips_list)} ZIP Codes →</a>'
+            mob_loc_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">All {len(active_locations)} Locations &amp; {len(zips_list)} ZIPs →</a>')
 
             ft_brand = "ZOIRIS CLEANING SERVICES"
             ft_tag = "Contract-free residential & commercial cleaning across Mobile and Baldwin County, Alabama · English & Español."
             ft_exp_head = "Explore"
             ft_exp_html = (
-                '<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-white">All 14 Cleaning Services</a></li>'
-                '<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-white">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-white">40 ZIP Codes</a></li>'
+                f'<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-white">All {len(services)} Cleaning Services</a></li>'
+                f'<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-white">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-white">{len(zips_list)} ZIP Codes</a></li>'
                 '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Cleaning Guides &amp; Checklists</a></li>'
                 '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-white">Visual Showcase</a></li>'
                 '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-white">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-white">Contact</a></li>'
@@ -735,7 +859,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     def write_page(url_path: str, title: str, desc: str, robots: str, main_html: str, page_type: str, sitemap_cat: str,
                    og_img: str = "/images/precision-cleaning-detail.jpg", og_alt: str = "Zoiris Cleaning Services in Mobile and Baldwin County, Alabama",
                    hero_desk: str = "", hero_mob: str = "", geo_place: str = "Mobile, Alabama", geo_lat: float = 30.6954, geo_lng: float = -88.0399,
-                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = "", nav_loc: dict = None):
+                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = "", nav_loc: dict = None, zip_code: str = ""):
         out_f = url_path_to_dist_file(dist_dir, url_path)
         # Publication gate: pages that have not passed the quality rubric (or owner review) stay live for users but are not indexable.
         gate = quality_decisions.get(url_path)
@@ -777,7 +901,10 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         og_abs = og_img if og_img.startswith("http") else domain + og_img
         canon_url = domain + url_path
         canon_tag = f'<link rel="canonical" href="{esc(canon_url)}"/>'
-        jld = build_json_ld(business, url_path, title, desc, og_abs, breadcrumbs or [], faqs or [], service_obj=service_obj, city_obj=city_obj)
+        jld = build_json_ld(
+            business, url_path, title, desc, og_abs, breadcrumbs or [], faqs or [],
+            service_obj=service_obj, city_obj=city_obj, page_type=page_type, all_services=services, zip_code=zip_code,
+        )
 
         doc = (
             base_tpl
@@ -972,6 +1099,27 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">Explore Dedicated Neighborhood Pages Near {esc(loc["name"])}, AL</h2>'
                     f'<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{child_cards}</div></div></section>'
                 )
+            # Verified ZIP Codes + Nearby Communities semantic cross-link strip on legacy hubs
+            legacy_zips = [z for z in (loc.get("zipCodes") or zips_by_hub.get(loc["slug"], [])) if z in valid_zip_codes]
+            near_pills = "".join(
+                f'<a href="{esc(o["urlPath"])}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>'
+                for dist, o in nearest_for(loc, limit=8)
+            )
+            zip_pills = "".join(
+                f'<a href="/zip/{esc(z)}/" class="rounded-full border border-[#4B39B8]/25 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-[#4B39B8] transition-colors hover:border-[#4B39B8] hover:bg-[#4B39B8] hover:text-white">ZIP {esc(z)} →</a>'
+                for z in legacy_zips
+            )
+            if zip_pills or near_pills:
+                hub_main += (
+                    f'<section data-surface="light" class="bg-[#F8F7F4] py-12 text-[#0D0F18]">'
+                    f'<div class="mx-auto max-w-5xl px-5 text-center sm:px-6">'
+                    f'<p class="z-aeo-answer mx-auto mb-8 max-w-3xl rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left text-sm leading-relaxed text-[#2D3142]">'
+                    f'Zoiris Cleaning Services serves {esc(loc["name"])}, Alabama ({esc(loc["county"])}) with {len(services)} contract-free residential and commercial cleaning services, bilingual English &amp; Español support, and personalized estimates at (251) 220-2515.</p>'
+                    + (f'<p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">{zip_pills}</div>' if zip_pills else '')
+                    + f'<p class="mt-8 font-mono text-xs font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">Nearby Verified Communities</p>'
+                    f'<div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">{near_pills}</div>'
+                    f'</div></section>'
+                )
 
         write_page(
             url_path=loc["urlPath"],
@@ -1008,7 +1156,8 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
 
         for sp in all_city_spokes:
             parent_svc = services.get(sp["serviceSlug"])
-            st_html = render_standards_component(standards_comp, parent_svc, city_name=loc["name"]) if parent_svc else ""
+            loc_zips_for_sp = loc.get("zipCodes") or zips_by_hub.get(loc["slug"], [])
+            st_html = render_standards_component(standards_comp, parent_svc, city_name=loc["name"], zip_codes=loc_zips_for_sp) if parent_svc else ""
 
             if sp.get("isGeneratedGapSpoke"):
                 sib_html = "".join(
@@ -1037,9 +1186,19 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     "move-out-cleaning": ("/guides/ultimate-move-out-cleaning-checklist/", "Read: Move-Out Cleaning Checklist →"),
                     "vacation-rental-cleaning": ("/guides/airbnb-turnover-cleaning-checklist/", "Read: Airbnb & Vacation Rental Turnover Checklist →"),
                     "pressure-washing": ("/guides/soft-washing-vs-pressure-washing-guide/", "Read: Soft Washing vs. Pressure Washing Guide →"),
+                    "apartment-condo-cleaning": ("/guides/condo-and-apartment-cleaning-checklist-alabama/", "Read: Apartment & Coastal Condo Cleaning Checklist →"),
+                    "spring-seasonal-cleaning": ("/guides/gulf-coast-spring-pollen-cleaning-guide/", "Read: Gulf Coast Spring Pollen Cleaning Guide →"),
+                    "real-estate-listing-cleaning": ("/guides/open-house-real-estate-cleaning-checklist-alabama/", "Read: Open-House & MLS Listing Cleaning Checklist →"),
+                    "tile-grout-cleaning": ("/guides/tile-and-grout-care-humid-gulf-coast-homes/", "Read: Tile & Grout Care Guide for Humid Gulf Coast Homes →"),
                 }
                 gpair = guide_map.get(sp["serviceSlug"])
                 guide_html = f'<p><a href="{esc(gpair[0])}" class="text-[#BAE6FD] underline hover:text-white">{esc(gpair[1])}</a></p>' if gpair else ""
+                sp_zlinks = [z for z in loc_zips_for_sp if z in valid_zip_codes]
+                if sp_zlinks:
+                    guide_html += "".join(
+                        f'<p><a href="/zip/{esc(z)}/" class="text-[#BAE6FD] underline hover:text-white">ZIP {esc(z)} Local Service Territory →</a></p>'
+                        for z in sp_zlinks[:2]
+                    )
                 sp_main = (
                     spoke_tpl
                     .replace("{{HERO_MOBILE}}", esc(sp["heroMobile"]))
@@ -1143,8 +1302,8 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         )
         write_page(
             url_path="/zip/",
-            title="Verified Cleaning Service ZIP Codes in Mobile & Baldwin County, AL | Zoiris",
-            desc="Browse all 40 verified Mobile County and Baldwin County Alabama ZIP codes served by Zoiris Cleaning Services. Residential, deep, move-out & commercial cleaning.",
+            title="Cleaning Service ZIP Codes in Mobile & Baldwin, AL | Zoiris",
+            desc="Browse all 49 verified Mobile & Baldwin County, AL ZIP codes served by Zoiris Cleaning Services for contract-free home, deep, move-out & commercial care.",
             robots="index, follow",
             main_html=zip_hub_main,
             page_type="zip_hub",
@@ -1225,6 +1384,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 faqs=z["faqs"],
                 city_obj=z_city_proxy,
                 nav_loc=loc_by_slug.get(z.get("primaryHubSlug", "")),
+                zip_code=z["zip"],
             )
 
     # 5. Build Clean 404.html (NO canonical tag, single title, strict noindex, nofollow!)
@@ -1280,7 +1440,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     for sp in sitemap_summary["files"]:
         writer.claim(sp, meta={"kind": "sitemap"})
     published_locations = [l for l in locations if coverage_status.get(l["slug"]) == "VERIFIED_ACTIVE"]
-    build_llms_files(dist_dir, business, services, published_locations)
+    build_llms_files(dist_dir, business, services, published_locations, zips_list=zips_list, guides=guides)
     for fn in ("llms.txt", "llms-full.txt"):
         writer.claim(os.path.join(dist_dir, fn), meta={"kind": "root_file"})
     dashboard_path = generate_serp_command_center(PRIVATE_DIST_DIR)

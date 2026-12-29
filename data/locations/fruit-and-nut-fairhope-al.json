@@ -732,7 +732,7 @@
       "serviceName": "Pressure Washing & Soft Washing",
       "urlPath": "/fruit-and-nut-fairhope-al/pressure-washing/",
       "isGeneratedGapSpoke": true,
-      "seoTitle": "Soft Washing & Pressure Washing in Fruit & Nut, Fairhope | Zoiris",
+      "seoTitle": "Soft Washing & Pressure Washing in Fruit & Nut, AL | Zoiris",
       "metaDescription": "Gentle low-pressure soft washing for historic clapboard cottages, brick walks & porches in Fairhope's Fruit & Nut District (36532). (251) 220-2515.",
       "keywords": "soft washing Fruit and Nut Fairhope AL, historic clapboard house washing 36532, brick walkway cleaning Fig Ave, bayfront porch washing Fairhope",
       "heroDesktop": "/images/hero-pressure-washing.webp",
@@ -1192,6 +1192,318 @@
         {
           "question": "Can church committees or small shops schedule floor refinishing ahead of major holidays?",
           "answer": "Certainly. Call (251) 220-2515 or email zoiriscleaningservices@gmail.com to reserve quiet off-peak timing before Easter, festivals, or holiday gatherings."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "apartment-condo-cleaning",
+      "serviceName": "Apartment & Condo Cleaning",
+      "urlPath": "/fruit-and-nut-fairhope-al/apartment-condo-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Apartment & Condo Cleaning in Fruit & Nut, AL | Zoiris",
+      "metaDescription": "Careful carriage-house, flat & studio cleaning in Fairhope's Fruit & Nut District (36532) near Fig Ave, Pecan Ave & Mobile St. (251) 220-2515.",
+      "keywords": "apartment cleaning Fruit and Nut Fairhope AL, carriage house cleaners 36532, Pecan Avenue studio flat housekeeping, South Mobile St condo clean",
+      "heroDesktop": "/images/hero-luxury-interior.webp",
+      "heroMobile": "/images/hero-luxury-interior-mobile.webp",
+      "ogImage": "/images/hero-luxury-interior.webp",
+      "ogAlt": "Bright coastal carriage-house apartment freshly detailed in Fairhope's Fruit and Nut District",
+      "geo": {
+        "lat": 30.5178,
+        "lng": -87.9056
+      },
+      "eyebrow": "Carriage Suites & Village Flats · Fruit & Nut 36532",
+      "h1Line1": "Apartment & Condo Cleaning",
+      "h1Line2": "in Fruit & Nut District, Alabama",
+      "heroLead": "Unhurried, finish-mindful cleaning designed for detached carriage-house apartments, sunlit bungalow studios, and quiet bay-bluff flats tucked along Fig Avenue, Pecan Avenue, and South Mobile Street.",
+      "localHeading": "Cottage-Friendly Upkeep for Fruit & Nut Carriage Houses & Flats",
+      "localParagraphs": [
+        "Tree-lined alleys and historic lanes throughout Fairhope's Fruit & Nut District hide dozens of charming detached carriage apartments, writer studios, and boutique duplex flats tucked behind 1920s clapboard cottages. Narrow garden paths, overhanging pecan branches, and moist Mobile Bay air send oak pollen, bay humidity, and fine courtyard sand directly onto painted wood floors and compact kitchenettes.",
+        "Our crew honors the serene pace and vintage character of ZIP 36532. Arriving with quiet compact HEPA units and surface-safe neutral solutions, technicians polish marble or butcher-block counters, sanitize compact tiled baths and pedestal sinks, wipe multi-pane cottage windows and jalousie porch glass, and dust shiplap or beadboard walls without harsh chemical smells.",
+        "Whether maintaining a year-round studio near Peach Street, preparing a detached guest suite on Fels Avenue for visiting family, or handling a spotless tenant move-out reset along Magnolia Avenue, our bilingual office keeps everything simple and contract-free."
+      ],
+      "localHighlightsLabel": "Carriage-House & Studio Details Cared For in Fruit & Nut",
+      "localHighlights": [
+        "Compact galley kitchens, wood or stone countertops, vintage shelves, and small appliances detailed cleanly",
+        "Heart-pine, painted plank, and ceramic floors dry-vacuumed gently and damp-mopped with neutral care",
+        "Intimate cottage bathrooms, clawfoot or subway-tiled showers, and brass fixtures shined streak-free",
+        "Multi-pane glass, screened entry doors, ceiling fans, and exterior stair landings cleared of bay pollen"
+      ],
+      "localNeighborhoodsNote": "Active village routes along Fig Ave, Peach St, Pecan Ave, Satsuma St, Fels Ave, Pine St, Magnolia Ave, and South Mobile St bay bluff (ZIP 36532).",
+      "scopingHeading": "Scoping Your Fruit & Nut Apartment or Guest Suite",
+      "scopingFactors": [
+        "Detached garage-top carriage apartment, garden cottage studio, or historic duplex floor plan",
+        "Delicate original surfaces—aged heart pine, painted wood trim, beadboard, or antique bath fixtures",
+        "Narrow lane parking or alley gate instructions for discreet, neighbor-friendly arrival",
+        "Flexible recurring personal upkeep versus one-time guest arrival or vacant lease handover"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Baldwin County",
+          "url": "/counties/baldwin-county-al/"
+        },
+        {
+          "name": "Fruit & Nut District, AL",
+          "url": "/fruit-and-nut-fairhope-al/"
+        },
+        {
+          "name": "Apartment & Condo Cleaning",
+          "url": "/fruit-and-nut-fairhope-al/apartment-condo-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do your crews clean detached rear-alley carriage apartments in the Fruit & Nut District?",
+          "answer": "Yes. Rear-alley guest suites and above-garage studios along Pecan, Fig, and Fels avenues are a routine part of our Fairhope village schedule."
+        },
+        {
+          "question": "Will your floor cleaning dull antique oiled heart-pine planks inside a 1930s flat?",
+          "answer": "Never. We lift abrasive bay sand dry first with soft-bristle HEPA suction and lightly buff wood with residue-free neutral solutions made to protect aged planks."
+        },
+        {
+          "question": "Can I book a quick clean for our carriage apartment only when family visits?",
+          "answer": "Absolutely. With zero recurring contracts, call (251) 220-2515 whenever guests are coming or tenants rotate out."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "spring-seasonal-cleaning",
+      "serviceName": "Spring & Seasonal Cleaning",
+      "urlPath": "/fruit-and-nut-fairhope-al/spring-seasonal-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Spring & Seasonal Cleaning in Fruit & Nut, AL | Zoiris",
+      "metaDescription": "Gentle spring & seasonal cleaning in Fairhope's Fruit & Nut District (36532). Clear oak pollen, moss dust & humid film from cottages. (251) 220-2515.",
+      "keywords": "spring cleaning Fruit and Nut Fairhope AL, seasonal bungalow cleaning 36532, South Mobile Street pollen cleanup, historic cottage reset Fairhope",
+      "heroDesktop": "/images/service-deep-cleaning-hands.webp",
+      "heroMobile": "/images/service-deep-cleaning-hands-mobile.webp",
+      "ogImage": "/images/service-deep-cleaning-hands.webp",
+      "ogAlt": "Gentle hand-cleaning of sunlit painted shutters and cottage cabinetry in Fairhope's Fruit and Nut District",
+      "geo": {
+        "lat": 30.5178,
+        "lng": -87.9056
+      },
+      "eyebrow": "Historic Bungalow Seasonal Care · Fruit & Nut 36532",
+      "h1Line1": "Spring & Seasonal Cleaning",
+      "h1Line2": "in Fruit & Nut District, Alabama",
+      "heroLead": "Preservation-conscious seasonal detailing refreshing Fruit & Nut's vintage 1920s–1950s clapboard cottages, screened sleeping porches, and bay-bluff estates after heavy pecan and oak blooms.",
+      "localHeading": "Caring for Fruit & Nut's Beloved Cottages Through Every Bayfront Season",
+      "localParagraphs": [
+        "Spanning quiet streets named for local orchards between Fairhope Avenue and South Mobile Street, the Fruit & Nut District sits directly beneath arching live oaks draped in Spanish moss and right beside Mobile Bay breezes. Every spring, pollen blankets screened porches and filters through historic wood-sash windows onto built-in bookshelves, beadboard ceilings, and antique pine floors, while summer bay mist adds stubborn dampness to bath tile and closet corners.",
+        "Zoiris Cleaning Services executes seasonal bungalow resets slowly and meticulously by hand. Our technicians dust high shiplap ledges and porch fan paddles, wipe original paneled doors and wavy-glass window ledges carefully, degrease cottage range hoods and painted cabinetry, scrub mineral deposits inside tiled baths, and clear tracked sand from sunroom entries.",
+        "Homeowners from Satsuma Street to Fairhope Pier rely on our contract-free seasonal care ahead of spring garden tours, following humid Gulf summers, or right before festive downtown holiday parades."
+      ],
+      "localHighlightsLabel": "Vintage Cottage Features Revived Each Season",
+      "localHighlights": [
+        "Beadboard ceilings, picture-rail moldings, built-in shelving, and porch ceiling fans gently cleared of oak pollen",
+        "Wood-sash windowsills, interior mullions, and screened-porch door tracks vacuumed and wiped crisp",
+        "Painted cottage cabinetry, soapstone or marble counters, and tiled stove splashes degreased gently by hand",
+        "Historic bath wainscots, clawfoot or walk-in tiled showers, and damp closets freshened after bay humidity"
+      ],
+      "localNeighborhoodsNote": "Active seasonal care across Fig Ave, Peach St, Pecan Ave, Satsuma St, Fels Ave, Pine St, Magnolia Ave, Fairhope Pier edge, and South Mobile St (ZIP 36532).",
+      "scopingHeading": "Tailoring Your Fruit & Nut Seasonal Visit",
+      "scopingFactors": [
+        "Main historic bungalow square footage plus enclosed porches, sunrooms, or detached carriage suites",
+        "Heirloom finishes—heart-pine floors, painted trim, antique tile, marble counters, and original sash glass",
+        "Density of surrounding live-oak and pecan canopy driving seasonal pollen accumulation",
+        "Optional seasonal add-ons covering oven interiors, empty fridge shelves, or glass window washing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Baldwin County",
+          "url": "/counties/baldwin-county-al/"
+        },
+        {
+          "name": "Fruit & Nut District, AL",
+          "url": "/fruit-and-nut-fairhope-al/"
+        },
+        {
+          "name": "Spring & Seasonal Cleaning",
+          "url": "/fruit-and-nut-fairhope-al/spring-seasonal-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do you clean delicate original woodwork and painted beadboard inside 1920s Fruit & Nut bungalows?",
+          "answer": "We avoid harsh chemicals and scouring pads completely, relying on soft HEPA brush dusting and lightly dampened neutral microfiber that lifts grime while protecting vintage paint."
+        },
+        {
+          "question": "Can our spring reset include the screened sleeping porch overlooking Pecan or Fig Avenue?",
+          "answer": "Yes. Screened porches are iconic across the district—include them in your scope so we dust ceiling fans, wipe glass doors, and clear tracked pollen off porch floors."
+        },
+        {
+          "question": "Can seasonal homeowners book pre-arrival refreshes before returning to Fairhope for autumn or spring?",
+          "answer": "Absolutely. Reach our coordinator at (251) 220-2515 to schedule an arrival reset so stale closed-up air and settled dust vanish before you unpack."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "real-estate-listing-cleaning",
+      "serviceName": "Real Estate & Open-House Cleaning",
+      "urlPath": "/fruit-and-nut-fairhope-al/real-estate-listing-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Real Estate Cleaning in Fruit & Nut, Fairhope | Zoiris",
+      "metaDescription": "Photo-ready MLS & open-house listing cleaning in Fairhope's Fruit & Nut District (36532). Showcase Fig Ave & Mobile St cottages cleanly. (251) 220-2515.",
+      "keywords": "real estate listing cleaning Fruit and Nut Fairhope, open house cleaners 36532, South Mobile Street MLS prep, Fairhope cottage sale detailing",
+      "heroDesktop": "/images/standard-precision-craft.webp",
+      "heroMobile": "/images/standard-precision-craft-mobile.webp",
+      "ogImage": "/images/standard-precision-craft.webp",
+      "ogAlt": "Sunlit restored cottage kitchen and gleaming heart-pine floors staged for sale in Fruit and Nut, Fairhope",
+      "geo": {
+        "lat": 30.5178,
+        "lng": -87.9056
+      },
+      "eyebrow": "Cottage & Bay-Bluff Listing Care · Fruit & Nut 36532",
+      "h1Line1": "Real Estate & Open-House Cleaning",
+      "h1Line2": "in Fruit & Nut District, Alabama",
+      "heroLead": "Curated, editorial-grade listing prep and open-house polishing spotlighting historic heart-pine floors, bright renovated kitchens, and Mobile Bay sunsets throughout Fairhope's coveted Fruit & Nut District.",
+      "localHeading": "Letting Historic Craftsmanship Shine for Fruit & Nut Buyers",
+      "localParagraphs": [
+        "Few neighborhoods along the Alabama Gulf Coast inspire bidding urgency like Fairhope's Fruit & Nut District. Buyers walking Pecan Avenue or viewing bay-bluff residences on South Mobile Street are paying a premium for character and light—which means dusty mullions, clouded bath glass, or smudged brass hardware immediately distract from charming architecture in MLS photography.",
+        "Zoiris Cleaning Services prepares both restored bungalows and custom coastal new builds across ZIP 36532 for camera-ready impact. Our specialists gently buff glowing pine and white-oak floors, polish stone islands and renovated butler's pantries, shine multi-pane cottage glass and French porch doors, and detail detached guest cottages so the entire parcel wows visitors.",
+        "Working seamlessly alongside Fairhope listing agents and designers—always without restrictive contracts—we time our crews cleanly right before photographers shoot or weekend open-house signs go up."
+      ],
+      "localHighlightsLabel": "Listing Highlights Perfected in Fruit & Nut Homes",
+      "localHighlights": [
+        "Heart-pine and European oak floors gently cleaned to reflect warm coastal daylight without waxy residue",
+        "Renovated stone islands, paneled appliances, open shelving, and glass-front cabinets left smudge-free",
+        "Multi-pane cottage windows, screened-porch doors, and bay-bluff glass shined spotless for listing lenses",
+        "Primary spa baths, vintage powder rooms, and detached carriage guest suites crisp for every showing"
+      ],
+      "localNeighborhoodsNote": "Partnering with Fairhope agents and homeowners along Fig Ave, Peach St, Pecan Ave, Satsuma St, Fels Ave, Pine St, Magnolia Ave, and South Mobile St (ZIP 36532).",
+      "scopingHeading": "Scheduling Your Fruit & Nut Listing Detail",
+      "scopingFactors": [
+        "Main historic residence plus any rear carriage apartment, garden studio, or bayfront porch",
+        "Photography, drone/twilight shoot, staging delivery, and open-house weekend calendar",
+        "Preservation requirements for antique pine, honed marble, plaster trim, and brass hardware",
+        "Optional pairings like exterior porch glass washing or soft rinsing brick garden walks"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Baldwin County",
+          "url": "/counties/baldwin-county-al/"
+        },
+        {
+          "name": "Fruit & Nut District, AL",
+          "url": "/fruit-and-nut-fairhope-al/"
+        },
+        {
+          "name": "Real Estate & Open-House Cleaning",
+          "url": "/fruit-and-nut-fairhope-al/real-estate-listing-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can Zoiris clean both our main Fruit & Nut bungalow and its detached carriage house before photos?",
+          "answer": "Yes. Buyers inspect guest suites just as closely as main residences, so we detail both spaces to identical editorial brightness in one visit."
+        },
+        {
+          "question": "Do you clean occupied Fruit & Nut homes delicately around personal art collections?",
+          "answer": "Yes. Technicians move calmly around artwork, antiques, and curated staging—focusing deeply on gleaming floors, crisp glass, spotless stone kitchens, and fresh baths."
+        },
+        {
+          "question": "Can our realtor book a rapid Friday polish right ahead of weekend open houses?",
+          "answer": "Yes. Call (251) 220-2515 to schedule an initial deep listing clean plus quick showing touch-ups whenever needed."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "tile-grout-cleaning",
+      "serviceName": "Tile & Grout Cleaning",
+      "urlPath": "/fruit-and-nut-fairhope-al/tile-grout-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Tile & Grout Cleaning in Fruit & Nut, Fairhope | Zoiris",
+      "metaDescription": "Careful tile & grout cleaning in Fairhope's Fruit & Nut District (36532). Restore vintage hex mosaics, marble showers & porch brick safely. (251) 220-2515.",
+      "keywords": "tile grout cleaning Fruit and Nut Fairhope, vintage hex tile care 36532, marble shower grout Fairhope, cottage sunroom tile cleaning",
+      "heroDesktop": "/images/precision-cleaning-detail.webp",
+      "heroMobile": "/images/precision-cleaning-detail-mobile.webp",
+      "ogImage": "/images/precision-cleaning-detail.webp",
+      "ogAlt": "Bright vintage ceramic mosaic floor and clean grout lines restored inside a Fruit and Nut cottage",
+      "geo": {
+        "lat": 30.5178,
+        "lng": -87.9056
+      },
+      "eyebrow": "Historic Mosaic & Stone Grout Care · Fruit & Nut 36532",
+      "h1Line1": "Tile & Grout Cleaning",
+      "h1Line2": "in Fruit & Nut District, Alabama",
+      "heroLead": "Preservation-safe grout extraction and neutral stone restoration revitalizing Fruit & Nut's vintage porcelain mosaics, marble bath suites, brick sunrooms, and custom cottage kitchen tile.",
+      "localHeading": "Brightening Heirloom Tile & Natural Stone Across Fruit & Nut Cottages",
+      "localParagraphs": [
+        "Walk into renovated bungalows along Peach Street, Fels Avenue, and South Mobile Street and tilework tells half the home's architectural story—classic white porcelain hex floors, basketweave marble primary showers, glazed ceramic subway wainscots, and sunlit brick garden-room entries. Years of Mobile Bay humidity, beach-pier grit, and ordinary mopping gradually lodge stubborn gray buildup deep inside fine mosaic grout lines.",
+        "Zoiris Cleaning Services approaches cottage tile restoration with patience and material fluency. Before scrubbing begins, technicians verify tile composition so calcareous marble, limestone, and delicate antique glazes receive strictly pH-neutral emulsifiers rather than harsh acidic cleaners. Controlled agitation and clean extraction draw embedded grime right out of tiny mosaic channels cleanly.",
+        "Whether reviving a vintage hall bath near Magnolia Avenue or clearing damp mildew out of a custom marble shower overlooking Fairhope Pier, our team leaves every tile joint crisp and uniform."
+      ],
+      "localHighlightsLabel": "Cottage Tile & Stone Surfaces Restored in Fruit & Nut",
+      "localHighlights": [
+        "Classic small hex, penny-round, and basketweave bath mosaics gently agitated free of dingy gray grime",
+        "Honed Carrara marble, travertine, and limestone showers cleaned exclusively with non-etching neutral solutions",
+        "Handmade glazed kitchen backsplashes and hearth surrounds cleared of stove oils and dull soap residue",
+        "Enclosed sunroom brick, quarry, and ceramic entry floors lifted free of mossy yard dust and bay sand"
+      ],
+      "localNeighborhoodsNote": "Servicing historic bungalows and bayfront homes along Fig Ave, Peach St, Pecan Ave, Satsuma St, Fels Ave, Pine St, Magnolia Ave, and South Mobile St (ZIP 36532).",
+      "scopingHeading": "Scoping Vintage & Stone Tile Care in Fruit & Nut",
+      "scopingFactors": [
+        "Exact tile makeup—antique porcelain mosaic, honed natural marble, glazed artisan clay, or sealed brick",
+        "Floor footprint combined with tiled bath wainscots, walk-in shower enclosures, and kitchen backsplashes",
+        "Presence of cloudy mineral film, humid mildew discoloration, or layered consumer polish buildup",
+        "Condition check of historic grout lines and perimeter bath caulking prior to agitation"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Baldwin County",
+          "url": "/counties/baldwin-county-al/"
+        },
+        {
+          "name": "Fruit & Nut District, AL",
+          "url": "/fruit-and-nut-fairhope-al/"
+        },
+        {
+          "name": "Tile & Grout Cleaning",
+          "url": "/fruit-and-nut-fairhope-al/tile-grout-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can Zoiris brighten original 1930s basketweave or penny-tile bathroom floors in Fruit & Nut?",
+          "answer": "Yes. Intricate small-format mosaics accumulate soap film across hundreds of narrow grout seams; patient pre-treatment and balanced extraction lift decades of graying dramatically."
+        },
+        {
+          "question": "Is your cleaning process safe around vintage wood baseboards and clawfoot tub feet?",
+          "answer": "Absolutely. We shield wooden trim carefully, control rinse moisture precisely, and hand-detail tight footprints around cast-iron legs and pedestal bases."
+        },
+        {
+          "question": "Will neutral grout cleaning protect our honed marble vanity backsplash and shower bench?",
+          "answer": "Yes. We never apply vinegar, citrus, or acidic descalers near marble or limestone, preserving natural honed texture completely."
         }
       ]
     }

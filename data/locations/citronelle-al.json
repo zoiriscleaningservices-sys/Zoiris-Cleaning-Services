@@ -1194,6 +1194,318 @@
           "answer": "No. Concrete and LVP require neutral machine scrubbing instead of stripping chemicals; our supervisor verifies your floor material on site before quoting."
         }
       ]
+    },
+    {
+      "serviceSlug": "apartment-condo-cleaning",
+      "serviceName": "Apartment & Condo Cleaning",
+      "urlPath": "/citronelle-al/apartment-condo-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Apartment & Condo Cleaning Citronelle, AL | Zoiris",
+      "metaDescription": "Contract-free apartment, duplex & guest-suite cleaning in Citronelle, AL (36522). Main St, State St & US-45 local routes. Call (251) 220-2515.",
+      "keywords": "apartment cleaning Citronelle AL, duplex maid service 36522, Main Street flat cleaning, barndominium guest suite cleaning Citronelle AL",
+      "heroDesktop": "/images/hero-luxury-interior.webp",
+      "heroMobile": "/images/hero-luxury-interior-mobile.webp",
+      "ogImage": "/images/hero-luxury-interior.webp",
+      "ogAlt": "Clean bright small-town apartment living area and sanitized kitchen in Citronelle, Alabama",
+      "geo": {
+        "lat": 31.0973,
+        "lng": -88.2498
+      },
+      "eyebrow": "Ridge Flats, Duplexes & Suites · ZIP 36522",
+      "h1Line1": "Apartment & Condo Cleaning",
+      "h1Line2": "in Citronelle, Alabama",
+      "heroLead": "Reliable, contract-free housekeeping and empty-unit turnovers for Citronelle apartments, Main Street flats, brick duplexes, and acreage guest suites along US-45 and AL-217.",
+      "localHeading": "Thoughtful Multi-Unit & Guest-Flat Care Atop Citronelle's Pine Ridge",
+      "localParagraphs": [
+        "Perched atop North Mobile County's breezy 300-foot timber ridge along US Highway 45 and Coy Smith Highway (AL-217), Citronelle mixes historic Main Street and State Street flats with quiet brick duplexes, Cedar Creek Lake guest quarters, and contemporary barndominium in-law apartments across multi-acre tracts. Elevated pine pollen and iron-rich ridge clay ride straight indoors onto compact entry flooring and sunlit windowsills.",
+        "Our North Mobile County crews schedule dedicated routes directly into 36522 with sealed commercial HEPA vacuums and color-separated microfiber kits. We pull fine red dust and pet hair from carpets and vinyl plank, degrease compact ranges and vent hoods, wipe window frames crisp, and sanitize shower stalls thoroughly.",
+        "Whether scheduling dependable bi-weekly care for a quiet flat or preparing a vacant Citronelle rental ahead of lease walkthroughs, our bilingual coordinators keep everything flexible and contract-free."
+      ],
+      "localHighlightsLabel": "Citronelle Apartment & Suite Care Scope",
+      "localHighlights": [
+        "Sealed HEPA dust capture clearing elevated pine pollen, ridge clay silt, and pet fur from living rooms",
+        "Complete galley-kitchen detailing covering stove burners, microwave interiors, counters, and cabinet doors",
+        "Bathroom sanitization erasing soap film and mineral spotting off tub surrounds, glass, and chrome",
+        "Thorough vacant lease turnovers wiping empty cabinets, drawers, closets, blinds, and appliances in 36522"
+      ],
+      "localNeighborhoodsNote": "Serving apartments, historic Main & State Street flats, duplexes, and acreage guest suites across US-45, Coy Smith Hwy (AL-217), North Mobile St, and Center Street (ZIP 36522).",
+      "scopingHeading": "Scoping Your Citronelle Multi-Unit Clean",
+      "scopingFactors": [
+        "Unit layout — Main Street flat, single-story duplex, lake-corridor cabin suite, or barndominium loft",
+        "Flooring balance across stained concrete, vinyl plank, vintage wood, and carpet plus indoor pets",
+        "Ongoing bi-weekly or monthly visits versus standalone deep refresh or vacant lease return",
+        "Rural gate or driveway instructions plus optional interior oven or refrigerator scrubbing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Citronelle, AL",
+          "url": "/citronelle-al/"
+        },
+        {
+          "name": "Apartment & Condo Cleaning",
+          "url": "/citronelle-al/apartment-condo-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do your North Mobile County crews clean finished barndominium living suites in Citronelle?",
+          "answer": "Yes. We clean modern barndominium apartments and detached acreage guest lofts throughout 36522 with neutral floor care suited to sealed concrete or vinyl plank."
+        },
+        {
+          "question": "Can Citronelle landlords schedule between-tenant move-out cleanings near State or Main Street?",
+          "answer": "Yes. Empty-unit turnovers cover inside cabinets, drawers, closets, blinds, baseboards, baths, and appliances cleanly with zero ongoing contract."
+        },
+        {
+          "question": "Is bilingual English and Spanish coordination available for 36522 bookings?",
+          "answer": "Yes. Call (251) 220-2515 directly to arrange tailored scheduling and estimates in English or Español."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "spring-seasonal-cleaning",
+      "serviceName": "Spring & Seasonal Cleaning",
+      "urlPath": "/citronelle-al/spring-seasonal-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Spring & Seasonal Cleaning Citronelle, AL | Zoiris",
+      "metaDescription": "Seasonal & spring cleaning in Citronelle, AL (36522). Clear 300-ft pine-ridge pollen, sandy clay & lake-cabin dust cleanly. Call (251) 220-2515.",
+      "keywords": "spring cleaning Citronelle AL, seasonal house cleaning 36522, Cedar Creek Lake deep clean, Main Street historic home refresh AL",
+      "heroDesktop": "/images/service-deep-cleaning-hands.webp",
+      "heroMobile": "/images/service-deep-cleaning-hands-mobile.webp",
+      "ogImage": "/images/service-deep-cleaning-hands.webp",
+      "ogAlt": "Hand-scrubbed historic Victorian woodwork and clean bright trim during spring cleaning in Citronelle, Alabama",
+      "geo": {
+        "lat": 31.0973,
+        "lng": -88.2498
+      },
+      "eyebrow": "Pine-Ridge & Timberland Resets · ZIP 36522",
+      "h1Line1": "Spring & Seasonal Cleaning",
+      "h1Line2": "in Citronelle, Alabama",
+      "heroLead": "Thorough seasonal top-to-bottom interior resets crafted for Citronelle historic Victorians, Cedar Creek Lake cabins, and rural custom brick homesteads shedding pine pollen and red clay.",
+      "localHeading": "Refreshing Citronelle Ridge Homes After Longleaf Pine Bloom",
+      "localParagraphs": [
+        "Surrounded by sweeping longleaf pine timberland, sandy-clay farm lanes, and tranquil Cedar Creek Lake, Citronelle residences from historic State Street Victorians to modern custom builds along Prine and Russell Roads experience dramatic seasonal shifts. Spring timber winds paint porches, window tracks, and wood blinds in rich golden pollen, while rainy storms pull orange clay across mudrooms and pack fuzzy dust onto high barn-style beams and ceiling fans.",
+        "Our 36522 seasonal clean restores crisp top-to-bottom freshness in one organized sweep. Technicians hand-wash tall Victorian trim or craftsman baseboards, extract pollen dust from blinds and AC return vents, degrease country kitchen hoods and cabinetry, and brighten family baths thoroughly.",
+        "Citronelle homeowners schedule these restorative spring and pre-holiday refreshes completely contract-free with responsive English and Español coordination."
+      ],
+      "localHighlightsLabel": "Citronelle Seasonal Deep-Clean Scope",
+      "localHighlights": [
+        "Post-timber-bloom HEPA extraction clearing longleaf pine pollen from sills, tracks, and blind slats",
+        "Gentle hand-detailing of historic Main Street moldings or modern barndominium trim and fan blades",
+        "Country-kitchen seasonal degreasing targeting cabinetry stiles, range baffles, and pantry shelving",
+        "Bathroom mineral-haze removal brightening soaking tubs, walk-in glass showers, and exhaust covers"
+      ],
+      "localNeighborhoodsNote": "Serving seasonal home resets across Historic Main & State Streets, Citronelle Golf Club blocks, Cedar Creek Lake corridor, North Mobile St, Prine Rd, Russell Rd, and Turnerville (36522).",
+      "scopingHeading": "Tailoring Your Citronelle Seasonal Visit",
+      "scopingFactors": [
+        "Architecture — historic turn-of-the-century Victorian, custom brick ranch, lake cabin, or barndominium",
+        "Tall vaulted ceilings, wrap-around porch doors, mudrooms, and surrounding pine-timber pollen load",
+        "Count of full and half baths, ceiling fans, window blinds, and indoor pets",
+        "Optional seasonal extras like oven-cavity degreasing, interior refrigerator wiping, or exterior soft wash"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Citronelle, AL",
+          "url": "/citronelle-al/"
+        },
+        {
+          "name": "Spring & Seasonal Cleaning",
+          "url": "/citronelle-al/spring-seasonal-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you clean historic Victorian woodwork near Citronelle Depot Museum gently during spring cleaning?",
+          "answer": "Yes. We lift dry pine dust with soft microfiber first, then wipe vintage moldings and antique wood floors sparingly using mild pH-neutral solutions."
+        },
+        {
+          "question": "Do you travel out to Cedar Creek Lake cabins and Prine or Russell Road acreages?",
+          "answer": "Yes. Our verified 36522 North Mobile County route covers all of Citronelle, Cedar Creek Lake lanes, Turnerville edges, and rural timber homesteads."
+        },
+        {
+          "question": "Can we book a standalone spring or holiday seasonal clean in Citronelle?",
+          "answer": "Yes. Standalone seasonal refreshes require zero recurring subscription and are scoped specifically to your home."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "real-estate-listing-cleaning",
+      "serviceName": "Real Estate & Open-House Cleaning",
+      "urlPath": "/citronelle-al/real-estate-listing-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Real Estate Listing Cleaning Citronelle, AL | Zoiris",
+      "metaDescription": "Photo-ready real estate & open-house cleaning in Citronelle, AL (36522). Crisp Main St Victorians, new custom builds & lake cabins. (251) 220-2515.",
+      "keywords": "real estate cleaning Citronelle AL, open house cleaning 36522, Cedar Creek Lake listing prep, custom home pre sale cleaning Citronelle AL",
+      "heroDesktop": "/images/standard-precision-craft.webp",
+      "heroMobile": "/images/standard-precision-craft-mobile.webp",
+      "ogImage": "/images/standard-precision-craft.webp",
+      "ogAlt": "Brightly staged custom country kitchen and gleaming floors ready for listing photography in Citronelle, Alabama",
+      "geo": {
+        "lat": 31.0973,
+        "lng": -88.2498
+      },
+      "eyebrow": "Ridge Homestead & New-Build Prep · 36522",
+      "h1Line1": "Real Estate & Open-House Cleaning",
+      "h1Line2": "in Citronelle, Alabama",
+      "heroLead": "Show-ready sales preparation built for Citronelle historic Main Street homes, tranquil Cedar Creek Lake cabins, and newly completed rural brick builds heading onto the MLS.",
+      "localHeading": "Spotless Country-Living Presentation for Citronelle Buyers",
+      "localParagraphs": [
+        "Buyers driving up US Highway 45 into Citronelle seek peaceful multi-acre privacy, classic Southern porches near State Street, lakefront views around Cedar Creek, or freshly finished custom brick homes and barndominiums. In bright MLS photos, lingering construction sawdust, muddy work-boot prints, smudged kitchen islands, or dusty transoms diminish the appeal of even spacious rural properties.",
+        "Our 36522 sales-prep specialists inspect every photographed sightline and rural storage bay carefully. Technicians sanitize empty kitchen shelves, walk-in pantries, and back-door mudrooms cleanly; polish lake-view glass, stainless fronts, and vanity mirrors glare-free; draw fine builder sawdust or paint dust off trim using HEPA filtration; and leave wide front steps crisp for arriving buyers.",
+        "Citronelle custom builders, estate families, and North Mobile County brokers arrange standalone photo-day cleans or closing sweeps directly with our dual-language dispatch with zero contracts."
+      ],
+      "localHighlightsLabel": "Citronelle Listing & Showing Priorities",
+      "localHighlights": [
+        "Reflection-free detailing across open kitchen stone, stainless ranges, lakefront panes, and vanity mirrors",
+        "Interior cupboard and drawer sanitization covering vacant wardrobes, food pantries, and timberland mudrooms",
+        "High-capture dust extraction pulling fresh-build sawdust, paint powder, and ridge clay away pre-staging",
+        "Focused showing-day touch-ups keeping staged or occupied 36522 homes crisp before weekend buyer visits"
+      ],
+      "localNeighborhoodsNote": "Active market-prep routes covering Historic Main & State Streets, Citronelle Golf Club, Cedar Creek Lake, North Mobile St, Prine Rd, Russell Rd, and Turnerville (ZIP 36522).",
+      "scopingHeading": "Evaluating Your Citronelle Listing Clean",
+      "scopingFactors": [
+        "Structure style — turn-of-the-century Victorian, custom brick acreage home, lake cabin, or barndominium",
+        "Emptied rooms versus staged furnishings alongside fine drywall dust or fresh interior paint flecks",
+        "MLS photography calendar, open-house dates, and rural driveway gate or lockbox instructions",
+        "Optional curb-appeal pairings including deionized window washing or wide-porch soft washing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Citronelle, AL",
+          "url": "/citronelle-al/"
+        },
+        {
+          "name": "Real Estate & Open-House Cleaning",
+          "url": "/citronelle-al/real-estate-listing-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you prepare a newly constructed custom brick home or barndominium in Citronelle for listing photos?",
+          "answer": "Yes. We lift fine construction sawdust and drywall film off trim, sills, light fixtures, and interior cabinetry so brand-new builds photograph crisply."
+        },
+        {
+          "question": "Do you clean historic homes near Main Street and Citronelle Golf Club prior to open houses?",
+          "answer": "Yes. Our preservation-conscious detailing polishes antique wood floors, tall glass, mantels, and renovated kitchens cleanly for discerning buyers."
+        },
+        {
+          "question": "Can our Mobile County Realtor coordinate lockbox access along US-45 or AL-217?",
+          "answer": "Yes. Share authorized lockbox directions with our bilingual office and we confirm promptly once the residence is photo-ready."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "tile-grout-cleaning",
+      "serviceName": "Tile & Grout Cleaning",
+      "urlPath": "/citronelle-al/tile-grout-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Tile & Grout Cleaning Citronelle, AL | Zoiris",
+      "metaDescription": "Deep tile & grout cleaning in Citronelle, AL (36522). Lift sandy ridge clay, boot mud & shower soap film from kitchens & mudrooms. (251) 220-2515.",
+      "keywords": "tile grout cleaning Citronelle AL, red clay grout removal 36522, mudroom porcelain cleaning Citronelle, shower tile restoration US 45 AL",
+      "heroDesktop": "/images/precision-cleaning-detail.webp",
+      "heroMobile": "/images/precision-cleaning-detail-mobile.webp",
+      "ogImage": "/images/precision-cleaning-detail.webp",
+      "ogAlt": "Freshly extracted gleaming porcelain tile flooring and clean light grout inside a Citronelle, Alabama home",
+      "geo": {
+        "lat": 31.0973,
+        "lng": -88.2498
+      },
+      "eyebrow": "Ridge-Clay & Custom-Bath Grout · ZIP 36522",
+      "h1Line1": "Tile & Grout Cleaning",
+      "h1Line2": "in Citronelle, Alabama",
+      "heroLead": "Targeted grout-line agitation and heated extraction lifting Citronelle's sandy-clay timberland mud, tractor-boot grit, kitchen oils, and bath soap film from tile floors.",
+      "localHeading": "Rescuing Citronelle Mudrooms, Kitchens & Baths From Sandy Ridge Clay",
+      "localParagraphs": [
+        "Life atop Citronelle's sandy-clay ridge along Prine Road, Russell Road, and Turnerville means heavy outdoor boots, garden gear, and energetic farm dogs carry vivid orange soil straight across mudroom, laundry, and kitchen tile after every Gulf downpour. Standard mopping washes fine grit right into porous grout seams until light floor joints turn stubbornly brown.",
+        "Our tile specialists clear entrenched clay pigments and soapy buildup cleanly without harsh bleaches or slippery floor film. After matching soil-lifting chemistry to glazed ceramic, matte porcelain, rustic quarry tile, or stone hearth inlays, we agitate grout channels mechanically and flush dirty suspension completely away with heated recovery extraction.",
+        "Citronelle homeowners restore crisp uniformity across kitchens, mudrooms, sunrooms, and custom walk-in showers smoothly with clear quotes and bilingual coordination."
+      ],
+      "localHighlightsLabel": "Citronelle Tile & Grout Priorities",
+      "localHighlights": [
+        "Mineral-clay emulsifying lifting stubborn North Mobile orange earth out of mudrooms and back entries",
+        "Custom walk-in shower wall, niche, and floor-pan scrubbing erasing mineral film and soap buildup",
+        "Country-kitchen degreasing restoring crisp grout contrast around ranges, islands, and dining aisles",
+        "Zero-residue hot-water extraction leaving ceramic, porcelain, and quarry tile clean and fast-drying"
+      ],
+      "localNeighborhoodsNote": "Restoring kitchen tile, mudrooms, sunrooms, and showers across Main & State Streets, Citronelle Golf Club, Cedar Creek Lake, North Mobile St, Prine Rd, and Russell Rd (ZIP 36522).",
+      "scopingHeading": "Scoping Your Citronelle Tile & Grout Visit",
+      "scopingFactors": [
+        "Tiled square footage across back-door mudrooms, utility alcoves, open kitchens, foyers, and showers",
+        "Tile finish — matte wood-look porcelain, smooth ceramic, rustic porch quarry tile, or natural stone",
+        "Intensity of orange ridge-clay staining near exterior entries versus shower soap-scum buildup",
+        "Inspection of older bath corner caulking and grout seams prior to mechanical rinsing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Citronelle, AL",
+          "url": "/citronelle-al/"
+        },
+        {
+          "name": "Tile & Grout Cleaning",
+          "url": "/citronelle-al/tile-grout-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you pull deep orange Citronelle clay stains out of light mudroom grout lines?",
+          "answer": "Yes. Specialized mineral-soil emulsifiers paired with focused mechanical brush agitation and heated extraction lift compacted clay pigments deep out of porous seams."
+        },
+        {
+          "question": "Do you clean large custom walk-in showers in newer Citronelle brick builds and barndominiums?",
+          "answer": "Yes. We scrub wall tiles, built-in benches, shampoo niches, and mosaic pans thoroughly so soap film and mineral haze disappear cleanly."
+        },
+        {
+          "question": "Can we schedule tile cleaning in 36522 without signing up for recurring house cleaning?",
+          "answer": "Yes. Tile and grout restoration is booked cleanly as a standalone visit with room-by-room scoping and zero contracts."
+        }
+      ]
     }
   ]
 }

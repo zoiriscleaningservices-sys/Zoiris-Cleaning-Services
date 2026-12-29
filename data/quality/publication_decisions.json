@@ -21,7 +21,413 @@
    "reasons": [],
    "score": 100.0
   },
+  "/ashland-place-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ashland-place-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/axis-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/barnwell-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/bay-minette-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bay-minette-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -112,6 +518,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/bay-minette-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bay-minette-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bay-minette-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/bay-minette-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -127,6 +554,13 @@
    "score": 100.0
   },
   "/bayou-la-batre-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bayou-la-batre-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -217,6 +651,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/bayou-la-batre-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bayou-la-batre-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bayou-la-batre-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/bayou-la-batre-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -231,7 +686,413 @@
    "reasons": [],
    "score": 100.0
   },
+  "/bear-point-orange-beach-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bear-point-orange-beach-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/belforest-daphne-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/bon-secour-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/chickasaw-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/chickasaw-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -322,6 +1183,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/chickasaw-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/chickasaw-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/chickasaw-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/chickasaw-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -337,6 +1219,13 @@
    "score": 100.0
   },
   "/citronelle-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/citronelle-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -411,7 +1300,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 100.0
+   "score": 99.9
   },
   "/citronelle-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -421,6 +1310,27 @@
    "score": 100.0
   },
   "/citronelle-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/citronelle-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/citronelle-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/citronelle-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -441,6 +1351,139 @@
    "reasons": [],
    "score": 100.0
   },
+  "/coden-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/coden-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/contact/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -449,6 +1492,13 @@
    "score": 100.0
   },
   "/cottage-hill-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/cottage-hill-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -539,6 +1589,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/cottage-hill-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/cottage-hill-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/cottage-hill-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/cottage-hill-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -574,7 +1645,280 @@
    "reasons": [],
    "score": 100.0
   },
+  "/country-club-estates-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/country-club-estates-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/craft-farms-gulf-shores-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/creola-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/creola-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -665,6 +2009,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/creola-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/creola-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/creola-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/creola-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -680,6 +2045,13 @@
    "score": 100.0
   },
   "/daphne-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/daphne-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -754,7 +2126,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 100.0
+   "score": 98.5
   },
   "/daphne-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -764,6 +2136,27 @@
    "score": 100.0
   },
   "/daphne-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/daphne-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/daphne-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/daphne-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -785,6 +2178,13 @@
    "score": 100.0
   },
   "/dauphin-island-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dauphin-island-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -875,6 +2275,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/dauphin-island-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dauphin-island-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dauphin-island-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/dauphin-island-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -890,6 +2311,13 @@
    "score": 100.0
   },
   "/dawes-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dawes-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -980,6 +2408,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/dawes-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dawes-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dawes-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/dawes-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -995,6 +2444,13 @@
    "score": 100.0
   },
   "/dog-river-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dog-river-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1085,6 +2541,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/dog-river-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dog-river-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/dog-river-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/dog-river-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1100,6 +2577,13 @@
    "score": 100.0
   },
   "/downtown-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/downtown-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1190,6 +2674,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/downtown-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/downtown-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/downtown-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/downtown-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1205,6 +2710,13 @@
    "score": 100.0
   },
   "/eight-mile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/eight-mile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1295,6 +2807,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/eight-mile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/eight-mile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/eight-mile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/eight-mile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1310,6 +2843,13 @@
    "score": 100.0
   },
   "/elberta-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/elberta-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1400,6 +2940,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/elberta-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/elberta-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/elberta-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/elberta-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1421,6 +2982,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/fairhope-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/fairhope-al/carpet-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1433,7 +3001,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 98.8
+   "score": 95.4
   },
   "/fairhope-al/deep-cleaning/": {
    "final": "PUBLISH",
@@ -1489,7 +3057,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 99.4
+   "score": 95.9
   },
   "/fairhope-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -1499,6 +3067,27 @@
    "score": 100.0
   },
   "/fairhope-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fairhope-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fairhope-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fairhope-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1520,6 +3109,13 @@
    "score": 100.0
   },
   "/foley-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/foley-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1610,6 +3206,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/foley-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/foley-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/foley-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/foley-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1625,6 +3242,13 @@
    "score": 100.0
   },
   "/fort-morgan-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fort-morgan-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1715,6 +3339,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/fort-morgan-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fort-morgan-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fort-morgan-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/fort-morgan-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1730,6 +3375,13 @@
    "score": 100.0
   },
   "/fruit-and-nut-fairhope-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fruit-and-nut-fairhope-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1820,6 +3472,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/fruit-and-nut-fairhope-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fruit-and-nut-fairhope-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/fruit-and-nut-fairhope-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/fruit-and-nut-fairhope-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1835,6 +3508,13 @@
    "score": 100.0
   },
   "/grand-bay-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/grand-bay-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1860,7 +3540,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 95.5
+   "score": 92.5
   },
   "/grand-bay-al/floor-stripping-waxing/": {
    "final": "PUBLISH",
@@ -1881,7 +3561,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 98.3
+   "score": 95.3
   },
   "/grand-bay-al/janitorial-cleaning-services/": {
    "final": "PUBLISH",
@@ -1909,7 +3589,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 93.9
+   "score": 91.5
   },
   "/grand-bay-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -1919,6 +3599,27 @@
    "score": 100.0
   },
   "/grand-bay-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/grand-bay-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/grand-bay-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/grand-bay-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -1960,6 +3661,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/guides/condo-and-apartment-cleaning-checklist-alabama/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/guides/deep-cleaning-vs-regular-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -1968,6 +3676,13 @@
    "score": 100.0
   },
   "/guides/gulf-coast-humidity-pollen-home-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/guides/gulf-coast-spring-pollen-cleaning-guide/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2002,6 +3717,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/guides/open-house-real-estate-cleaning-checklist-alabama/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/guides/post-construction-cleaning-checklist-alabama/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2010,6 +3732,13 @@
    "score": 100.0
   },
   "/guides/soft-washing-vs-pressure-washing-guide/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/guides/tile-and-grout-care-humid-gulf-coast-homes/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2030,6 +3759,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/gulf-shores-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/gulf-shores-al/carpet-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2042,7 +3778,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 96.3
+   "score": 93.2
   },
   "/gulf-shores-al/deep-cleaning/": {
    "final": "PUBLISH",
@@ -2098,7 +3834,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 96.8
+   "score": 93.2
   },
   "/gulf-shores-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -2108,6 +3844,27 @@
    "score": 100.0
   },
   "/gulf-shores-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/gulf-shores-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/gulf-shores-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/gulf-shores-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2129,6 +3886,13 @@
    "score": 100.0
   },
   "/hillcrest-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/hillcrest-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2219,6 +3983,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/hillcrest-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/hillcrest-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/hillcrest-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/hillcrest-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2234,6 +4019,13 @@
    "score": 100.0
   },
   "/irvington-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/irvington-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2308,7 +4100,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 100.0
+   "score": 98.6
   },
   "/irvington-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -2318,6 +4110,27 @@
    "score": 100.0
   },
   "/irvington-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/irvington-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/irvington-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/irvington-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2339,6 +4152,13 @@
    "score": 100.0
   },
   "/lake-forest-daphne-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lake-forest-daphne-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2429,6 +4249,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/lake-forest-daphne-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lake-forest-daphne-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lake-forest-daphne-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/lake-forest-daphne-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2444,6 +4285,13 @@
    "score": 100.0
   },
   "/lillian-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lillian-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2534,6 +4382,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/lillian-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lillian-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/lillian-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/lillian-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2553,9 +4422,16 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 100.0
+   "score": 98.8
   },
   "/loxley-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/loxley-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2646,6 +4522,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/loxley-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/loxley-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/loxley-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/loxley-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2661,6 +4558,13 @@
    "score": 100.0
   },
   "/magnolia-springs-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/magnolia-springs-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2751,6 +4655,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/magnolia-springs-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/magnolia-springs-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/magnolia-springs-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/magnolia-springs-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2766,6 +4691,13 @@
    "score": 100.0
   },
   "/malbis-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/malbis-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2856,6 +4788,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/malbis-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/malbis-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/malbis-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/malbis-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2871,6 +4824,13 @@
    "score": 100.0
   },
   "/midtown-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/midtown-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -2961,6 +4921,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/midtown-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/midtown-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/midtown-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/midtown-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -2976,6 +4957,13 @@
    "score": 100.0
   },
   "/mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3066,6 +5054,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3081,6 +5090,13 @@
    "score": 100.0
   },
   "/montrose-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/montrose-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3171,6 +5187,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/montrose-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/montrose-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/montrose-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/montrose-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3185,7 +5222,147 @@
    "reasons": [],
    "score": 100.0
   },
+  "/mount-vernon-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/mount-vernon-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/oakleigh-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/oakleigh-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3276,6 +5453,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/oakleigh-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/oakleigh-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/oakleigh-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/oakleigh-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3290,7 +5488,147 @@
    "reasons": [],
    "score": 100.0
   },
+  "/old-dauphin-way-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/old-dauphin-way-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/ono-island-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ono-island-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3381,6 +5719,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/ono-island-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ono-island-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/ono-island-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/ono-island-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3396,6 +5755,13 @@
    "score": 100.0
   },
   "/orange-beach-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/orange-beach-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3442,7 +5808,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 98.3
+   "score": 95.2
   },
   "/orange-beach-al/janitorial-cleaning-services/": {
    "final": "PUBLISH",
@@ -3486,6 +5852,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/orange-beach-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/orange-beach-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/orange-beach-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/orange-beach-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3500,7 +5887,147 @@
    "reasons": [],
    "score": 100.0
   },
+  "/perdido-beach-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/perdido-beach-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/point-clear-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/point-clear-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3591,6 +6118,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/point-clear-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/point-clear-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/point-clear-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/point-clear-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3606,6 +6154,13 @@
    "score": 100.0
   },
   "/prichard-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/prichard-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3696,6 +6251,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/prichard-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/prichard-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/prichard-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/prichard-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3718,6 +6294,13 @@
    "score": 97.5
   },
   "/robertsdale-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/robertsdale-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3808,6 +6391,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/robertsdale-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/robertsdale-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/robertsdale-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/robertsdale-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3823,6 +6427,13 @@
    "score": 100.0
   },
   "/rock-creek-fairhope-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/rock-creek-fairhope-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -3913,6 +6524,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/rock-creek-fairhope-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/rock-creek-fairhope-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/rock-creek-fairhope-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/rock-creek-fairhope-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -3928,6 +6560,13 @@
    "score": 100.0
   },
   "/saraland-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/saraland-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4018,6 +6657,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/saraland-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/saraland-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/saraland-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/saraland-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4033,6 +6693,13 @@
    "score": 100.0
   },
   "/satsuma-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/satsuma-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4123,6 +6790,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/satsuma-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/satsuma-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/satsuma-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/satsuma-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4138,6 +6826,13 @@
    "score": 100.0
   },
   "/semmes-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/semmes-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4228,6 +6923,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/semmes-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/semmes-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/semmes-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/semmes-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4247,7 +6963,14 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 98.2
+   "score": 100.0
+  },
+  "/services/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
   },
   "/services/carpet-cleaning/": {
    "final": "PUBLISH",
@@ -4298,6 +7021,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/services/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/services/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/services/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/services/window-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4306,6 +7050,13 @@
    "score": 100.0
   },
   "/silverhill-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/silverhill-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4396,6 +7147,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/silverhill-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/silverhill-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/silverhill-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/silverhill-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4410,7 +7182,147 @@
    "reasons": [],
    "score": 100.0
   },
+  "/skyland-park-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/skyland-park-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/spanish-fort-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spanish-fort-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4485,7 +7397,7 @@
    "gate_decision": "PUBLISH",
    "indexable": true,
    "reasons": [],
-   "score": 97.2
+   "score": 94.1
   },
   "/spanish-fort-al/post-construction-cleanup/": {
    "final": "PUBLISH",
@@ -4495,6 +7407,27 @@
    "score": 100.0
   },
   "/spanish-fort-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spanish-fort-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spanish-fort-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spanish-fort-al/tile-grout-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4516,6 +7449,13 @@
    "score": 100.0
   },
   "/spring-hill-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spring-hill-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4606,6 +7546,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/spring-hill-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spring-hill-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/spring-hill-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/spring-hill-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4620,7 +7581,147 @@
    "reasons": [],
    "score": 100.0
   },
+  "/stapleton-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stapleton-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/stonebridge-spanish-fort-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stonebridge-spanish-fort-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4711,6 +7812,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/stonebridge-spanish-fort-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stonebridge-spanish-fort-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/stonebridge-spanish-fort-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/stonebridge-spanish-fort-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4726,6 +7848,13 @@
    "score": 100.0
   },
   "/summerdale-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/summerdale-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4816,6 +7945,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/summerdale-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/summerdale-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/summerdale-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/summerdale-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4838,6 +7988,13 @@
    "score": 97.5
   },
   "/theodore-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/theodore-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -4928,6 +8085,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/theodore-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/theodore-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/theodore-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/theodore-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -4943,6 +8121,13 @@
    "score": 100.0
   },
   "/tillmans-corner-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/tillmans-corner-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -5033,6 +8218,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/tillmans-corner-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/tillmans-corner-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/tillmans-corner-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/tillmans-corner-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -5047,7 +8253,280 @@
    "reasons": [],
    "score": 100.0
   },
+  "/timbercreek-spanish-fort-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/timbercreek-spanish-fort-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/toulminville-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/west-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/west-mobile-al/apartment-condo-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -5138,6 +8617,27 @@
    "reasons": [],
    "score": 100.0
   },
+  "/west-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/west-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/west-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/west-mobile-al/vacation-rental-cleaning/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -5152,7 +8652,280 @@
    "reasons": [],
    "score": 100.0
   },
+  "/whistler-mobile-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/whistler-mobile-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/apartment-condo-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/carpet-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/commercial-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/deep-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/floor-stripping-waxing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/gutter-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/house-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/janitorial-cleaning-services/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/luxury-estate-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/medical-dental-facility-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/move-out-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/post-construction-cleanup/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/pressure-washing/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/real-estate-listing-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/spring-seasonal-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/tile-grout-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/vacation-rental-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/wilmer-al/window-cleaning/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/zip/36505/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -5173,7 +8946,21 @@
    "reasons": [],
    "score": 100.0
   },
+  "/zip/36511/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/36522/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/zip/36523/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -5278,6 +9065,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/zip/36560/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/36561/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -5327,6 +9121,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/zip/36578/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/36580/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -5335,6 +9136,13 @@
    "score": 100.0
   },
   "/zip/36582/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/zip/36587/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
@@ -5376,6 +9184,13 @@
    "reasons": [],
    "score": 100.0
   },
+  "/zip/36607/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/36608/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
@@ -5404,7 +9219,21 @@
    "reasons": [],
    "score": 100.0
   },
+  "/zip/36612/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
   "/zip/36613/": {
+   "final": "PUBLISH",
+   "gate_decision": "PUBLISH",
+   "indexable": true,
+   "reasons": [],
+   "score": 100.0
+  },
+  "/zip/36617/": {
    "final": "PUBLISH",
    "gate_decision": "PUBLISH",
    "indexable": true,
