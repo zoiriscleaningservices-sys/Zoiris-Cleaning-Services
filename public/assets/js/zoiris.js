@@ -83,71 +83,15 @@
     }
   }, { passive: true });
 
-  // 3. Native Adaptive GoHighLevel Quote Form + form_start & form_submit Tracking (Zero PII)
-  var qForm = document.getElementById("z-quote-form"), formStarted = false;
-  function fireFormStart() { if (!formStarted) { formStarted = true; trackConversion("form_start", { form_id: "zoiris-ghl-quote" }); } }
-  if (qForm) {
-    var svcSel = document.getElementById("zq-service"), slug = (pageMeta.service_slug || "").toLowerCase();
-    var presetOpt = svcSel && slug ? svcSel.querySelector('option[data-slug="' + slug + '"]') : null;
-    if (presetOpt) svcSel.value = presetOpt.value;
-    qForm.querySelectorAll("[data-pill-target]").forEach(function (grp) {
-      var hid = document.getElementById(grp.getAttribute("data-pill-target"));
-      grp.querySelectorAll("[data-pill-val]").forEach(function (p) {
-        p.addEventListener("click", function () {
-          fireFormStart();
-          var on = p.getAttribute("aria-pressed") === "true";
-          grp.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-          p.setAttribute("aria-pressed", on ? "false" : "true");
-          if (hid) hid.value = on ? "" : p.getAttribute("data-pill-val");
-        });
-      });
-    });
-    var confBox = document.getElementById("zq-confirm"), resetBtn = document.getElementById("zq-reset-btn");
-    if (resetBtn && confBox) resetBtn.addEventListener("click", function () { confBox.hidden = true; qForm.hidden = false; });
-    qForm.addEventListener("focusin", fireFormStart);
-    qForm.addEventListener("input", fireFormStart, { passive: true });
-    qForm.addEventListener("submit", function (ev) {
-      ev.preventDefault(); fireFormStart();
-      var box = document.getElementById("zq-status"), btn = document.getElementById("zq-submit"), lbl = btn && btn.querySelector(".z-qf-submit-label");
-      var showErr = function (msg) { if (box) { box.hidden = false; box.className = "z-qf-status z-qf-status--err"; box.textContent = msg; } };
-      var fd = new FormData(qForm), g = function (k) { return String(fd.get(k) || "").trim(); };
-      var body = { service: g("service"), fullName: g("fullName"), phone: g("phone"), email: g("email"), serviceAddress: g("serviceAddress"), approxSqFt: g("approxSqFt"), bedsBaths: g("bedsBaths"), timeline: g("timeline"), frequency: g("frequency"), smsConsent: !!fd.get("smsConsent"), website_url: g("website_url"), pageUrl: window.location.href, citySlug: pageMeta.city_slug || "", language: document.documentElement.lang === "es" ? "Spanish" : "English" };
-      if (!body.service) return showErr("Please choose the cleaning service you are looking for.");
-      if (body.fullName.length < 2) return showErr("Please enter your full name.");
-      if (body.phone.replace(/\D/g, "").length < 10) return showErr("Please enter a valid 10-digit phone number.");
-      if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return showErr("Please enter a valid email address (or leave it blank).");
-      if (btn) btn.disabled = true;
-      if (lbl) lbl.textContent = "Connecting with Zoiris…";
-      if (box) box.hidden = true;
-      fetch(qForm.getAttribute("action"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
-        .then(function (res) {
-          if (res.ok && res.data && res.data.ok) {
-            trackConversion("form_submit", { form_id: "zoiris-ghl-quote" });
-            if (confBox) {
-              var tEl = document.getElementById("zq-confirm-title"), sEl = document.getElementById("zq-confirm-sub"), uEl = document.getElementById("zq-confirm-steps");
-              if (tEl) tEl.textContent = "You're All Set, " + body.fullName.split(" ")[0] + "!";
-              if (sEl) sEl.textContent = res.data.message || "We received your personalized quote request.";
-              if (uEl) {
-                uEl.innerHTML = "";
-                [
-                  "✓ Your " + body.service + " request is with our Zoiris team",
-                  res.data.aurora && res.data.aurora.smsSent ? "✓ Aurora sent a quick welcome message to " + body.phone : "✓ A team member will reach out to " + body.phone + " promptly",
-                  "✓ Reply anytime or call (251) 220-2515 if you prefer to speak directly"
-                ].forEach(function (line) { var li = document.createElement("li"); li.textContent = line; uEl.appendChild(li); });
-              }
-              qForm.hidden = true; confBox.hidden = false;
-            }
-            qForm.reset();
-            qForm.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-            qForm.querySelectorAll("input[type='hidden']").forEach(function (h) { h.value = ""; });
-            if (presetOpt) svcSel.value = presetOpt.value;
-          } else showErr((res.data && res.data.error) || "We could not submit your request right now. Please call (251) 220-2515 directly.");
-        })
-        .catch(function () { showErr("Connection interrupted. Please try again or call (251) 220-2515 directly."); })
-        .finally(function () { if (btn) btn.disabled = false; if (lbl) lbl.textContent = "Get my free quote →"; });
-    });
-  }
+  // 3. Quote Form Conversion Hooks (Zero PII; form & CAPTCHA logic in deferred zoiris-quote.js)
+  var formStarted = false;
+  window.zoirisFormStart = function () {
+    if (!formStarted) { formStarted = true; trackConversion("form_start", { form_id: "zoiris-ghl-quote" }); }
+  };
+  window.zoirisFormSubmit = function () {
+    window.zoirisFormStart();
+    trackConversion("form_submit", { form_id: "zoiris-ghl-quote" });
+  };
 
   // 4. Header Scroll Glassmorphism & Top Progress Bar (rAF-throttled, zero startup forced reflow)
   var navPill = document.getElementById("z-primary-nav");

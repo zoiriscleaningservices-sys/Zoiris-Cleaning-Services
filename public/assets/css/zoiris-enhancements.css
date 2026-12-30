@@ -554,25 +554,34 @@ section[aria-label="Service Highlights"] {
 .divide-\[\#0D0F18\]\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(13 15 24 / 0.1); }
 
 /* ------------------------------------------------------------------
-   Native Zoiris Quote Form (Golden Grove Ergonomic Layout, Zoiris Palette)
+   Compact Modern Zoiris Quote Form + Anti-Spam CAPTCHA Shield
    ------------------------------------------------------------------ */
 .z-qf-card {
+  width: 100%;
+  max-width: 37rem;
+  margin-left: auto;
+  margin-right: auto;
   background: #ffffff;
   color: #090A14;
-  border-radius: 1.5rem;
+  border-radius: 1.35rem;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 1.75rem 1.35rem 1.9rem;
-  box-shadow: 0 28px 64px -26px rgba(9, 10, 20, 0.55);
+  padding: 1.35rem 1.15rem 1.45rem;
+  box-shadow: 0 26px 56px -24px rgba(9, 10, 20, 0.55);
   text-align: left;
 }
 @media (min-width: 640px) {
   .z-qf-card {
-    padding: 2.35rem 2.25rem 2.25rem;
+    padding: 1.7rem 1.8rem 1.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .z-qf-card {
+    margin-right: 0;
   }
 }
 .z-qf-eyebrow {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -581,47 +590,47 @@ section[aria-label="Service Highlights"] {
 }
 .z-qf-title {
   font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 1.95rem;
+  font-size: 1.55rem;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: #0D1126;
-  margin: 0.4rem 0 0;
+  margin: 0.28rem 0 0;
 }
 @media (min-width: 640px) {
-  .z-qf-title { font-size: 2.2rem; }
+  .z-qf-title { font-size: 1.78rem; }
 }
 .z-qf-sub {
-  margin: 0.55rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
   color: #4C5166;
 }
 .z-qf-form {
-  margin-top: 1.5rem;
+  margin-top: 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 0.72rem;
 }
 .z-qf-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.05rem;
+  gap: 0.72rem;
 }
-@media (min-width: 560px) {
+@media (min-width: 520px) {
   .z-qf-row {
     grid-template-columns: 1fr 1fr;
-    gap: 0.9rem;
+    gap: 0.72rem;
   }
 }
 .z-qf-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.28rem;
   min-width: 0;
 }
 .z-qf-label {
-  font-size: 0.875rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: #161B33;
 }
@@ -630,22 +639,29 @@ section[aria-label="Service Highlights"] {
   font-weight: 700;
 }
 .z-qf-opt {
-  color: #4B39B8;
+  color: #64748B;
   font-weight: 500;
+  font-size: 0.73rem;
 }
 .z-qf-input {
   width: 100%;
   box-sizing: border-box;
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
   border: 1.5px solid #D8DCE8;
   background-color: #FFFFFF;
   color: #0D1126;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  padding: 0.78rem 0.95rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  font-size: 1rem;
+  line-height: 1.35;
+  padding: 0.56rem 0.78rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
   appearance: none;
   -webkit-appearance: none;
+}
+@media (min-width: 640px) {
+  .z-qf-input {
+    font-size: 0.875rem;
+    padding: 0.58rem 0.82rem;
+  }
 }
 .z-qf-input::placeholder {
   color: #8C92A4;
@@ -653,7 +669,7 @@ section[aria-label="Service Highlights"] {
 .z-qf-input:focus {
   outline: none;
   border-color: #4B39B8;
-  box-shadow: 0 0 0 3px rgba(75, 57, 184, 0.16);
+  box-shadow: 0 0 0 3px rgba(75, 57, 184, 0.15);
 }
 .z-qf-select-wrap {
   position: relative;
@@ -661,17 +677,17 @@ section[aria-label="Service Highlights"] {
 .z-qf-select-wrap::after {
   content: "";
   position: absolute;
-  right: 1rem;
+  right: 0.85rem;
   top: 50%;
-  width: 0.52rem;
-  height: 0.52rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-right: 2px solid #334155;
   border-bottom: 2px solid #334155;
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
 }
 .z-qf-select {
-  padding-right: 2.5rem;
+  padding-right: 2.15rem;
   cursor: pointer;
 }
 .z-qf-hp {
@@ -681,34 +697,139 @@ section[aria-label="Service Highlights"] {
   height: 1px;
   overflow: hidden;
 }
+.z-qf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+.z-qf-pill {
+  border: 1.5px solid #D8DCE8;
+  background: #FFFFFF;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.z-qf-pill:hover {
+  border-color: #4B39B8;
+  color: #4B39B8;
+}
+.z-qf-pill[aria-pressed="true"] {
+  background: #4B39B8;
+  border-color: #4B39B8;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(75, 57, 184, 0.55);
+}
+.z-qf-captcha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #D8DCE8;
+  background: #F8F9FC;
+  padding: 0.58rem 0.8rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.z-qf-captcha[data-state="verified"] {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+.z-qf-captcha[data-state="error"] {
+  border-color: #EF4444;
+  background: #FEF2F2;
+}
+.z-qf-captcha-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  color: #0D1126;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+}
+.z-qf-captcha-box {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+  border: 2px solid #94A3B8;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.z-qf-captcha[data-state="verifying"] .z-qf-captcha-box {
+  border-color: #4B39B8;
+  border-top-color: transparent;
+  border-radius: 999px;
+  animation: zQfSpin 0.7s linear infinite;
+}
+.z-qf-captcha[data-state="verified"] .z-qf-captcha-box {
+  border-color: #059669;
+  background: #059669;
+}
+.z-qf-captcha[data-state="verified"] .z-qf-captcha-box::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.65rem;
+  border-right: 2.5px solid #FFFFFF;
+  border-bottom: 2.5px solid #FFFFFF;
+  transform: rotate(42deg) translate(-1px, -1px);
+}
+@keyframes zQfSpin {
+  to { transform: rotate(360deg); }
+}
+.z-qf-captcha-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: #64748B;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.z-qf-captcha-shield {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #4B39B8;
+}
+.z-qf-captcha[data-state="verified"] .z-qf-captcha-shield {
+  color: #059669;
+}
 .z-qf-consent {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  border-radius: 0.85rem;
+  gap: 0.6rem;
+  border-radius: 0.7rem;
   border: 1px solid #E2E5F0;
   background-color: #F5F6FA;
-  padding: 0.95rem 1rem;
+  padding: 0.65rem 0.78rem;
   cursor: pointer;
 }
 .z-qf-checkbox {
   flex-shrink: 0;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
   accent-color: #4B39B8;
   cursor: pointer;
 }
 .z-qf-consent-text {
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 0.74rem;
+  line-height: 1.45;
   color: #3E445B;
-}
-.z-qf-legal {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: #555B73;
 }
 .z-qf-link {
   color: #1E1B4B;
@@ -722,30 +843,30 @@ section[aria-label="Service Highlights"] {
 .z-qf-submit {
   width: 100%;
   border: 0;
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
   background: linear-gradient(135deg, #4B39B8 0%, #3728A0 100%);
   color: #FFFFFF;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  padding: 0.95rem 1.25rem;
+  padding: 0.8rem 1.15rem;
   cursor: pointer;
-  box-shadow: 0 14px 30px -12px rgba(75, 57, 184, 0.58);
+  box-shadow: 0 12px 26px -10px rgba(75, 57, 184, 0.58);
   transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
 }
 .z-qf-submit:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 18px 36px -12px rgba(75, 57, 184, 0.72);
+  box-shadow: 0 16px 32px -10px rgba(75, 57, 184, 0.72);
 }
 .z-qf-submit:disabled {
   opacity: 0.7;
   cursor: wait;
 }
 .z-qf-status {
-  border-radius: 0.8rem;
-  padding: 0.9rem 1rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  border-radius: 0.7rem;
+  padding: 0.72rem 0.88rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 .z-qf-status--ok {
   background: #ECFDF5;
@@ -758,10 +879,13 @@ section[aria-label="Service Highlights"] {
   color: #991B1B;
 }
 .z-qf-call {
-  margin: 0.15rem 0 0;
+  margin: 0.05rem 0 0;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: #4C5166;
+}
+.z-qf-muted {
+  color: #64748B;
 }
 .z-qf-call-link {
   color: #0D1126;
@@ -772,49 +896,22 @@ section[aria-label="Service Highlights"] {
   color: #4B39B8;
   text-decoration: underline;
 }
-
-.z-qf-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-.z-qf-pill {
-  border: 1.5px solid #D8DCE8;
-  background: #FFFFFF;
-  color: #334155;
-  border-radius: 999px;
-  padding: 0.42rem 0.78rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-.z-qf-pill:hover {
-  border-color: #4B39B8;
-  color: #4B39B8;
-}
-.z-qf-pill[aria-pressed="true"] {
-  background: #4B39B8;
-  border-color: #4B39B8;
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px -6px rgba(75, 57, 184, 0.55);
-}
 .z-qf-confirm {
-  margin-top: 1.35rem;
-  border-radius: 1.15rem;
+  margin-top: 1.1rem;
+  border-radius: 1rem;
   border: 1px solid #A7F3D0;
   background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
-  padding: 1.5rem 1.25rem;
+  padding: 1.35rem 1.15rem;
   text-align: center;
 }
 .z-qf-confirm-badge {
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   margin: 0 auto;
   border-radius: 999px;
   background: #059669;
   color: #FFFFFF;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -822,38 +919,38 @@ section[aria-label="Service Highlights"] {
   box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.55);
 }
 .z-qf-confirm-title {
-  margin: 0.85rem 0 0;
-  font-size: 1.35rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #064E3B;
 }
 .z-qf-confirm-sub {
-  margin: 0.45rem auto 0;
-  max-width: 30rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  margin: 0.4rem auto 0;
+  max-width: 28rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
   color: #334155;
 }
 .z-qf-confirm-steps {
-  margin: 1rem auto 0;
-  padding: 0.85rem 1rem;
-  max-width: 30rem;
+  margin: 0.9rem auto 0;
+  padding: 0.78rem 0.95rem;
+  max-width: 28rem;
   list-style: none;
   text-align: left;
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
   background: #FFFFFF;
   border: 1px solid #D1FAE5;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.84rem;
+  gap: 0.4rem;
+  font-size: 0.82rem;
   color: #1E293B;
 }
 .z-qf-confirm-actions {
-  margin-top: 1.15rem;
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
   align-items: center;
 }
 .z-qf-confirm-call {
@@ -865,7 +962,7 @@ section[aria-label="Service Highlights"] {
   border: 0;
   background: transparent;
   color: #4B39B8;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;

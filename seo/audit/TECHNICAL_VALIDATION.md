@@ -1,5 +1,5 @@
 # 25-Point Automated SEO Technical Validation Report
-**Last Automated Gate Execution:** `2026-12-30 04:00:08 UTC`
+**Last Automated Gate Execution:** `2026-12-30 04:21:20 UTC`
 **Overall Build Verdict:** **100% PASS (33 / 33 Checks Passed)**
 
 | # | Quality Gate Check | Status | Verified Build Evidence |
@@ -21,7 +21,7 @@
 | 15 | Robots.txt Configuration | **PASS** | Allows public site, declares /sitemap-index.xml, does not advertise private paths |
 | 16 | Mobile Usability & Viewport | **PASS** | 100% responsive viewport + mobile drawer + thumb CTA bar |
 | 17 | Image Optimization & Alt Attributes | **PASS** | 100% valid WebP/asset paths & alt attributes |
-| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 24.85 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
+| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 20.06 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
 | 19 | Hub-and-Spoke Internal Linking | **PASS** | All 1324 indexable pages linked in logical hierarchy |
 | 20 | Accidental Orphan Pages | **PASS** | 0 orphan indexable pages |
 | 21 | Redirect Integrity (1-Hop, 0 Chains, 0 Dead Targets) | **PASS** | All 170 curated legacy redirects resolve in 1 hop to live HTTP-200 pages |
@@ -34,6 +34,6 @@
 | 28 | Service Eligibility (every indexable service page uses a VERIFIED_OFFERED service) | **PASS** | All service pages map to verified services |
 | 29 | Keyword Cannibalization (one indexable page per intent key) | **PASS** | 0 indexable pages share an intent key |
 | 30 | DOM Integrity (no duplicate element IDs, single quote section & form mount) | **PASS** | 1324 pages clean |
-| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=25446B; all images sized |
+| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=20544B; all images sized |
 | 32 | GA4 Delivery Tag Present | **PASS** | BLOCKED_EXTERNAL: no GA4 Measurement ID provided by owner - dataLayer events only (not counted as delivered) |
 | 33 | Analytics PII Safety (event payload keys whitelisted; no form values) | **PASS** | payload keys=['city_slug', 'event', 'organic_landing_page', 'page_path', 'page_type', 'referrer_host', 'service_slug'] extras=['cta_location', 'form_id'] |

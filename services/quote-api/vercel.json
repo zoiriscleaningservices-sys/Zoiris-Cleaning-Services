@@ -4,6 +4,9 @@
   "functions": {
     "api/quote.js": {
       "maxDuration": 25
+    },
+    "api/challenge.js": {
+      "maxDuration": 10
     }
   }
 }
