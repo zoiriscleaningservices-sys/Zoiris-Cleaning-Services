@@ -54,12 +54,15 @@
 
   var currentStep = 1;
   var pendingPartial = Promise.resolve();
+  var liveStep2Timer = null;
   var partialSession = {
     contactId: "",
     opportunityId: "",
     partialTaskId: "",
+    step1Captured: false,
     lastSig1: "",
     lastSig2: "",
+    lastLive2Sig: "",
   };
 
   if (consent1El && consent3El) {
@@ -75,53 +78,69 @@
     return Boolean((consent3El && consent3El.checked) || (consent1El && consent1El.checked));
   }
 
-  function syncPartialLead(stepNum) {
-    var partialUrl = form.getAttribute("data-partial-url");
-    if (!partialUrl) return Promise.resolve();
+  function buildPartialPayload(stepNum, isSilent) {
     var fn = firstEl ? firstEl.value.trim() : "";
     var ln = lastEl ? lastEl.value.trim() : "";
     var ph = phoneEl ? phoneEl.value.trim() : "";
     var em = emailEl ? emailEl.value.trim() : "";
-    if (fn.length < 2 || !isRealUSPhone(ph)) return Promise.resolve();
-
     var svc = svcEl ? svcEl.value.trim() : "";
     var addr = composeFullAddress();
     var size = composeSpaceSize();
     var when = timeEl ? timeEl.value.trim() : "";
     var freq = freqEl ? freqEl.value.trim() : "";
-    var smsOk = isSmsOptedIn();
+    return {
+      step: stepNum,
+      silent: Boolean(isSilent),
+      firstName: fn,
+      lastName: ln,
+      fullName: [fn, ln].filter(Boolean).join(" "),
+      phone: ph,
+      email: em,
+      smsConsent: isSmsOptedIn(),
+      service: stepNum >= 2 ? svc : "",
+      serviceAddress: stepNum >= 2 ? addr : "",
+      spaceSize: stepNum >= 2 ? size : "",
+      timeline: stepNum >= 2 ? when : "",
+      frequency: stepNum >= 2 ? freq : "",
+      contactId: partialSession.contactId,
+      opportunityId: partialSession.opportunityId,
+      partialTaskId: partialSession.partialTaskId,
+      website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
+      pageUrl: window.location.href,
+      citySlug: pageMeta.city_slug,
+      language: document.documentElement.lang === "es" ? "Spanish" : "English",
+    };
+  }
 
+  function syncPartialLead(stepNum, isSilent) {
+    var partialUrl = form.getAttribute("data-partial-url");
+    if (!partialUrl) return Promise.resolve();
+    var fn = firstEl ? firstEl.value.trim() : "";
+    var ph = phoneEl ? phoneEl.value.trim() : "";
+    if (fn.length < 2 || !isRealUSPhone(ph)) return Promise.resolve();
+
+    var p0 = buildPartialPayload(stepNum, isSilent);
     var sig = stepNum === 1
-      ? [fn, ln, ph, em, smsOk].join("|")
-      : [fn, ln, ph, em, smsOk, svc, addr, size, when, freq].join("|");
-    if (stepNum === 1 && sig === partialSession.lastSig1) return pendingPartial;
-    if (stepNum === 2 && sig === partialSession.lastSig2) return pendingPartial;
-    if (stepNum === 1) partialSession.lastSig1 = sig;
-    if (stepNum === 2) partialSession.lastSig2 = sig;
+      ? [p0.firstName, p0.lastName, p0.phone, p0.email, p0.smsConsent].join("|")
+      : [p0.firstName, p0.lastName, p0.phone, p0.email, p0.smsConsent, p0.service, p0.serviceAddress, p0.spaceSize, p0.timeline, p0.frequency].join("|");
+
+    if (stepNum === 1) {
+      if (sig === partialSession.lastSig1) return pendingPartial;
+      partialSession.lastSig1 = sig;
+      partialSession.step1Captured = true;
+    } else if (isSilent) {
+      if (!partialSession.step1Captured) return Promise.resolve();
+      if (!p0.service && !p0.serviceAddress && !p0.spaceSize && !p0.timeline && !p0.frequency) return Promise.resolve();
+      if (sig === partialSession.lastLive2Sig) return pendingPartial;
+      partialSession.lastLive2Sig = sig;
+    } else {
+      if (sig === partialSession.lastSig2) return pendingPartial;
+      partialSession.lastSig2 = sig;
+      partialSession.lastLive2Sig = sig;
+    }
 
     var sendNow = function () {
-      var payload = {
-        step: stepNum,
-        firstName: fn,
-        lastName: ln,
-        fullName: [fn, ln].filter(Boolean).join(" "),
-        phone: ph,
-        email: em,
-        smsConsent: smsOk,
-        service: stepNum >= 2 ? svc : "",
-        serviceAddress: stepNum >= 2 ? addr : "",
-        spaceSize: stepNum >= 2 ? size : "",
-        timeline: stepNum >= 2 ? when : "",
-        frequency: stepNum >= 2 ? freq : "",
-        contactId: partialSession.contactId,
-        opportunityId: partialSession.opportunityId,
-        partialTaskId: partialSession.partialTaskId,
-        website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
-        pageUrl: window.location.href,
-        citySlug: pageMeta.city_slug,
-        language: document.documentElement.lang === "es" ? "Spanish" : "English",
-      };
-
+      var payload = buildPartialPayload(stepNum, isSilent);
       var postOnce = function () {
         return fetch(partialUrl, {
           method: "POST",
@@ -145,10 +164,42 @@
         .catch(function () {});
     };
 
-    // Chain sequentially so Step 2 ALWAYS receives Step 1's contactId + opportunityId with zero race conditions!
     pendingPartial = pendingPartial.then(sendNow, sendNow);
     return pendingPartial;
   }
+
+  // Real-time detail-by-detail Step 2 CRM sync as fields are filled out (debounced 1.2s)
+  function scheduleLiveStep2Sync() {
+    if (!partialSession.step1Captured) return;
+    clearTimeout(liveStep2Timer);
+    liveStep2Timer = setTimeout(function () {
+      syncPartialLead(2, true);
+    }, 1200);
+  }
+
+  // Flush any unsaved Step 2 details immediately if visitor leaves or closes the page
+  function flushStep2OnLeave() {
+    if (!partialSession.step1Captured || currentStep !== 2) return;
+    var partialUrl = form.getAttribute("data-partial-url");
+    if (!partialUrl) return;
+    var payload = buildPartialPayload(2, true);
+    if (!payload.service && !payload.serviceAddress && !payload.spaceSize && !payload.timeline && !payload.frequency) return;
+    var sig = [payload.firstName, payload.lastName, payload.phone, payload.email, payload.smsConsent, payload.service, payload.serviceAddress, payload.spaceSize, payload.timeline, payload.frequency].join("|");
+    if (sig === partialSession.lastLive2Sig) return;
+    partialSession.lastLive2Sig = sig;
+    try {
+      fetch(partialUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  window.addEventListener("pagehide", flushStep2OnLeave);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flushStep2OnLeave();
+  });
 
   var pageMeta = document.body
     ? {
@@ -178,12 +229,14 @@
       if (svcEl) svcEl.value = v;
       syncServiceTiles(v);
       hideStatus();
+      scheduleLiveStep2Sync();
     });
   });
   if (svcEl) {
     svcEl.addEventListener("change", function () {
       fireStart();
       syncServiceTiles(svcEl.value);
+      scheduleLiveStep2Sync();
     });
   }
 
@@ -209,6 +262,7 @@
         var d = Number(btn.getAttribute("data-delta") || 0);
         counterState[targetId] = Math.max(minV, Math.min(maxV, counterState[targetId] + d));
         renderCnt();
+        scheduleLiveStep2Sync();
       });
     });
     wrap._reset = function () { counterState[targetId] = 0; renderCnt(); };
@@ -259,6 +313,7 @@
         grp.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
         p.setAttribute("aria-pressed", on ? "false" : "true");
         if (hid) hid.value = on ? "" : p.getAttribute("data-pill-val");
+        scheduleLiveStep2Sync();
       });
     });
   });
@@ -306,6 +361,7 @@
       addrVerified.textContent = "Confirmed · " + item.full;
     }
     closeAddrList();
+    scheduleLiveStep2Sync();
   }
 
   function renderAddrSuggestions(items) {
@@ -371,6 +427,7 @@
       if (addrVerified) addrVerified.hidden = true;
       var v = addrEl.value.trim();
       clearTimeout(addrTimer);
+      if (v.length >= 4) scheduleLiveStep2Sync();
       if (v.length < 3) { closeAddrList(); return; }
       addrTimer = setTimeout(function () { fetchAddressSuggestions(v); }, 200);
     });
@@ -379,6 +436,8 @@
       if (addrList && !addrList.hidden && !e.target.closest(".z-qf-addr-wrap")) closeAddrList();
     });
   }
+  if (zipEl) zipEl.addEventListener("input", scheduleLiveStep2Sync);
+  if (sqftEl) sqftEl.addEventListener("input", scheduleLiveStep2Sync);
 
   function composeFullAddress() {
     var st = addrEl ? addrEl.value.trim() : "";
@@ -399,7 +458,7 @@
     var sqft = sqftEl ? sqftEl.value.trim() : "";
     var roomStr = [beds, baths].filter(Boolean).join(" / ");
     var sqftStr = sqft ? (/sq/i.test(sqft) ? sqft : sqft + " sq ft") : "";
-    return [roomStr, sqftStr].filter(Boolean).join(" · ");
+    return [roomStr, sqftStr].filter(Boolean).join(" - ");
   }
 
   function validateStep1() {
@@ -714,7 +773,7 @@
           if (addrVerified) addrVerified.hidden = true;
           lastMapUrl = "";
           if (mapFrame) mapFrame.setAttribute("src", "about:blank");
-          partialSession = { contactId: "", opportunityId: "", partialTaskId: "", lastSig1: "", lastSig2: "" };
+          partialSession = { contactId: "", opportunityId: "", partialTaskId: "", step1Captured: false, lastSig1: "", lastSig2: "", lastLive2Sig: "" };
           form.querySelectorAll("[data-counter]").forEach(function (w) { if (w._reset) w._reset(); });
           form.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
           if (timeEl) timeEl.value = "";

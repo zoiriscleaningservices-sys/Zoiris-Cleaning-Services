@@ -582,6 +582,7 @@ export default async function handler(req, res) {
   }
 
   const step = Number(body.step || 1) === 2 ? 2 : 1;
+  const silent = Boolean(body.silent) && step === 2;
   const firstName = cleanStr(body.firstName || "", 80);
   const lastName = cleanStr(body.lastName || "", 80);
   const fullName = cleanStr(body.fullName || `${firstName} ${lastName}`, 120);
@@ -662,6 +663,13 @@ export default async function handler(req, res) {
     const { contactId, matchedBy } = await findOrUpsertPartialContact(token, phone, emailRaw, existingContactId, contactPayload);
     if (!contactId) throw new Error("GHL returned no contactId");
 
+    // When starting a fresh Step 1 session on a repeat phone, clear stale recovery guard tag so auto-recovery works cleanly again
+    if (step === 1) {
+      await ghlRequest(token, `/contacts/${contactId}/tags`, "DELETE", {
+        tags: ["ai:aurora-partial-sent"],
+      }).catch(() => null);
+    }
+
     const oppTitle = service
       ? `${fullName} - ${service} (${parsedAddr.city || parsedAddr.postalCode || "Step 2"})`
       : `${fullName} - Step 1 Website Lead`;
@@ -674,6 +682,21 @@ export default async function handler(req, res) {
       STAGE_NEW_LEAD,
       "Website Quote Form (Partial)"
     );
+
+    // Real-time background Step 2 field-by-field sync: updates Contact, Custom Fields & Opportunity silently without alert spam
+    if (silent) {
+      console.log(JSON.stringify({ event: "partial_step2_live_sync", contactId, opportunityId, service, address: parsedAddr.raw }));
+      return res.status(200).json({
+        ok: true,
+        captured: true,
+        step: 2,
+        silent: true,
+        contactId,
+        opportunityId,
+        partialTaskId: existingTaskId,
+        matchedBy,
+      });
+    }
 
     const dueDate = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     let partialTaskId = existingTaskId;
