@@ -226,14 +226,14 @@ function buildAdaptiveAuroraMessage({
     questions.push(
       isSpanish
         ? "en qué ciudad o dirección en Mobile/Baldwin County está la propiedad"
-        : "what city or street address in Mobile/Baldwin County the property is in"
+        : "what city or street address in Mobile/Baldwin County is the property in"
     );
   } else if (!parsedAddr.hasCityOrZip) {
     missing.push("City/ZIP");
     questions.push(
       isSpanish
         ? `en qué ciudad o código postal está ${parsedAddr.raw}`
-        : `which city or ZIP code ${parsedAddr.raw} is in`
+        : `which city or ZIP code is ${parsedAddr.raw} in`
     );
   }
 
