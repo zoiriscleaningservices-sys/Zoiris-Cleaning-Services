@@ -2,48 +2,7 @@
 (function () {
   "use strict";
 
-  var VERIFIED_ZIPS = {
-    "36602": "Downtown Mobile, AL",
-    "36603": "South Downtown Mobile, AL",
-    "36604": "Midtown & Oakleigh, AL",
-    "36605": "Dog River & Mobile Bay, AL",
-    "36606": "Midtown West Mobile, AL",
-    "36608": "Spring Hill & Mobile, AL",
-    "36609": "Cottage Hill & West Mobile, AL",
-    "36610": "Prichard & Mobile, AL",
-    "36611": "Chickasaw & North Mobile, AL",
-    "36613": "Eight Mile, AL",
-    "36618": "North West Mobile, AL",
-    "36619": "Tillmans Corner, AL",
-    "36693": "South Mobile & Dog River, AL",
-    "36695": "West Mobile, Hillcrest & Dawes, AL",
-    "36507": "Bay Minette, AL",
-    "36509": "Bayou La Batre, AL",
-    "36522": "Citronelle, AL",
-    "36525": "Creola, AL",
-    "36526": "Daphne, Lake Forest & Malbis, AL",
-    "36527": "Spanish Fort & Stonebridge, AL",
-    "36528": "Dauphin Island, AL",
-    "36530": "Elberta, AL",
-    "36532": "Fairhope, AL",
-    "36535": "Foley, AL",
-    "36541": "Grand Bay & St. Elmo, AL",
-    "36542": "Gulf Shores & Fort Morgan, AL",
-    "36544": "Irvington, AL",
-    "36549": "Lillian, AL",
-    "36551": "Loxley, AL",
-    "36555": "Magnolia Springs, AL",
-    "36559": "Montrose, AL",
-    "36561": "Orange Beach & Ono Island, AL",
-    "36564": "Point Clear, AL",
-    "36567": "Robertsdale, AL",
-    "36571": "Saraland, AL",
-    "36572": "Satsuma, AL",
-    "36575": "Semmes, AL",
-    "36576": "Silverhill, AL",
-    "36580": "Summerdale, AL",
-    "36582": "Theodore, AL"
-  };
+  var VERIFIED_ZIPS = {"36602":"Downtown Mobile, AL","36603":"South Downtown Mobile, AL","36604":"Midtown & Oakleigh, AL","36605":"Dog River & Mobile Bay, AL","36606":"Midtown West Mobile, AL","36608":"Spring Hill & Mobile, AL","36609":"Cottage Hill & West Mobile, AL","36610":"Prichard & Mobile, AL","36611":"Chickasaw & North Mobile, AL","36613":"Eight Mile, AL","36618":"North West Mobile, AL","36619":"Tillmans Corner, AL","36693":"South Mobile & Dog River, AL","36695":"West Mobile, Hillcrest & Dawes, AL","36507":"Bay Minette, AL","36509":"Bayou La Batre, AL","36522":"Citronelle, AL","36525":"Creola, AL","36526":"Daphne, Lake Forest & Malbis, AL","36527":"Spanish Fort & Stonebridge, AL","36528":"Dauphin Island, AL","36530":"Elberta, AL","36532":"Fairhope, AL","36535":"Foley, AL","36541":"Grand Bay & St. Elmo, AL","36542":"Gulf Shores & Fort Morgan, AL","36544":"Irvington, AL","36549":"Lillian, AL","36551":"Loxley, AL","36555":"Magnolia Springs, AL","36559":"Montrose, AL","36561":"Orange Beach & Ono Island, AL","36564":"Point Clear, AL","36567":"Robertsdale, AL","36571":"Saraland, AL","36572":"Satsuma, AL","36575":"Semmes, AL","36576":"Silverhill, AL","36580":"Summerdale, AL","36582":"Theodore, AL"};
   var EXTRA_ZIPS = { "36607": "Ashland Place & Midtown, AL", "36612": "Whistler & Prichard, AL", "36617": "Toulminville & North Mobile, AL", "36505": "Axis, AL", "36511": "Bon Secour, AL", "36523": "Coden, AL", "36533": "Fairhope, AL", "36560": "Mount Vernon, AL", "36568": "St. Elmo, AL", "36578": "Stapleton, AL", "36587": "Wilmer, AL" };
 
   // 1. Non-PII First-Touch Organic Attribution
@@ -124,39 +83,68 @@
     }
   }, { passive: true });
 
-  // 3. Native GoHighLevel Quote Form + form_start & form_submit Tracking (Zero PII)
+  // 3. Native Adaptive GoHighLevel Quote Form + form_start & form_submit Tracking (Zero PII)
   var qForm = document.getElementById("z-quote-form"), formStarted = false;
   function fireFormStart() { if (!formStarted) { formStarted = true; trackConversion("form_start", { form_id: "zoiris-ghl-quote" }); } }
   if (qForm) {
     var svcSel = document.getElementById("zq-service"), slug = (pageMeta.service_slug || "").toLowerCase();
     var presetOpt = svcSel && slug ? svcSel.querySelector('option[data-slug="' + slug + '"]') : null;
     if (presetOpt) svcSel.value = presetOpt.value;
+    qForm.querySelectorAll("[data-pill-target]").forEach(function (grp) {
+      var hid = document.getElementById(grp.getAttribute("data-pill-target"));
+      grp.querySelectorAll("[data-pill-val]").forEach(function (p) {
+        p.addEventListener("click", function () {
+          fireFormStart();
+          var on = p.getAttribute("aria-pressed") === "true";
+          grp.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          p.setAttribute("aria-pressed", on ? "false" : "true");
+          if (hid) hid.value = on ? "" : p.getAttribute("data-pill-val");
+        });
+      });
+    });
+    var confBox = document.getElementById("zq-confirm"), resetBtn = document.getElementById("zq-reset-btn");
+    if (resetBtn && confBox) resetBtn.addEventListener("click", function () { confBox.hidden = true; qForm.hidden = false; });
     qForm.addEventListener("focusin", fireFormStart);
     qForm.addEventListener("input", fireFormStart, { passive: true });
     qForm.addEventListener("submit", function (ev) {
       ev.preventDefault(); fireFormStart();
       var box = document.getElementById("zq-status"), btn = document.getElementById("zq-submit"), lbl = btn && btn.querySelector(".z-qf-submit-label");
-      var show = function (ok, msg) { if (box) { box.hidden = false; box.className = "z-qf-status " + (ok ? "z-qf-status--ok" : "z-qf-status--err"); box.textContent = msg; } };
+      var showErr = function (msg) { if (box) { box.hidden = false; box.className = "z-qf-status z-qf-status--err"; box.textContent = msg; } };
       var fd = new FormData(qForm), g = function (k) { return String(fd.get(k) || "").trim(); };
-      var body = { service: g("service"), fullName: g("fullName"), phone: g("phone"), email: g("email"), serviceAddress: g("serviceAddress"), approxSqFt: g("approxSqFt"), smsConsent: !!fd.get("smsConsent"), website_url: g("website_url"), pageUrl: window.location.href, citySlug: pageMeta.city_slug || "", language: document.documentElement.lang === "es" ? "Spanish" : "English" };
-      if (!body.service) return show(false, "Please choose the cleaning service you are looking for.");
-      if (body.fullName.length < 2) return show(false, "Please enter your full name.");
-      if (body.phone.replace(/\D/g, "").length < 10) return show(false, "Please enter a valid 10-digit phone number.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return show(false, "Please enter a valid email address.");
-      if (body.serviceAddress.length < 4) return show(false, "Please enter your service address (street, city, ZIP).");
+      var body = { service: g("service"), fullName: g("fullName"), phone: g("phone"), email: g("email"), serviceAddress: g("serviceAddress"), approxSqFt: g("approxSqFt"), bedsBaths: g("bedsBaths"), timeline: g("timeline"), frequency: g("frequency"), smsConsent: !!fd.get("smsConsent"), website_url: g("website_url"), pageUrl: window.location.href, citySlug: pageMeta.city_slug || "", language: document.documentElement.lang === "es" ? "Spanish" : "English" };
+      if (!body.service) return showErr("Please choose the cleaning service you are looking for.");
+      if (body.fullName.length < 2) return showErr("Please enter your full name.");
+      if (body.phone.replace(/\D/g, "").length < 10) return showErr("Please enter a valid 10-digit phone number.");
+      if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return showErr("Please enter a valid email address (or leave it blank).");
       if (btn) btn.disabled = true;
-      if (lbl) lbl.textContent = "Sending your quote request…";
+      if (lbl) lbl.textContent = "Connecting with Zoiris…";
       if (box) box.hidden = true;
       fetch(qForm.getAttribute("action"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
         .then(function (res) {
           if (res.ok && res.data && res.data.ok) {
             trackConversion("form_submit", { form_id: "zoiris-ghl-quote" });
-            show(true, "Thank you, " + body.fullName + "! We received your " + body.service + " quote request for " + body.serviceAddress + " and our Zoiris team will reach out right away.");
-            qForm.reset(); if (presetOpt) svcSel.value = presetOpt.value;
-          } else show(false, (res.data && res.data.error) || "We could not submit your request right now. Please call (251) 220-2515 directly.");
+            if (confBox) {
+              var tEl = document.getElementById("zq-confirm-title"), sEl = document.getElementById("zq-confirm-sub"), uEl = document.getElementById("zq-confirm-steps");
+              if (tEl) tEl.textContent = "You're All Set, " + body.fullName.split(" ")[0] + "!";
+              if (sEl) sEl.textContent = res.data.message || "We received your personalized quote request.";
+              if (uEl) {
+                uEl.innerHTML = "";
+                [
+                  "✓ Logged " + body.service + (body.serviceAddress ? " for " + body.serviceAddress : " (Mobile & Baldwin County)"),
+                  res.data.aurora && res.data.aurora.smsSent ? "✓ Aurora sent an instant follow-up to " + body.phone : "✓ Sent straight to Zoiris Dispatch — we'll call " + body.phone + " promptly",
+                  "✓ " + ((res.data.aurora && res.data.aurora.nextStep) || "Personalized quote in progress")
+                ].forEach(function (line) { var li = document.createElement("li"); li.textContent = line; uEl.appendChild(li); });
+              }
+              qForm.hidden = true; confBox.hidden = false;
+            }
+            qForm.reset();
+            qForm.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+            qForm.querySelectorAll("input[type='hidden']").forEach(function (h) { h.value = ""; });
+            if (presetOpt) svcSel.value = presetOpt.value;
+          } else showErr((res.data && res.data.error) || "We could not submit your request right now. Please call (251) 220-2515 directly.");
         })
-        .catch(function () { show(false, "Connection interrupted. Please try again or call (251) 220-2515 directly."); })
+        .catch(function () { showErr("Connection interrupted. Please try again or call (251) 220-2515 directly."); })
         .finally(function () { if (btn) btn.disabled = false; if (lbl) lbl.textContent = "Get my free quote →"; });
     });
   }
@@ -370,91 +358,55 @@
     }
   }
 
-  // 8b. Staggered Inner-Content Scroll Choreography (Never hides whole sections; zero CLS, zero shaking)
+  // 8b. Staggered Scroll Choreography (Zero CLS)
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var vh = window.innerHeight || 800;
-    var revealTargets = [];
+    var vh = window.innerHeight || 800, revealTargets = [];
     document.querySelectorAll("main > section:not(#home):not(#top):not([aria-label='Service Highlights'])").forEach(function (sec) {
       var idx = 0;
       sec.querySelectorAll("h2, .grid > *, details.z-faq-details").forEach(function (el) {
-        if (el.querySelector("#z-lc-mount, #z-home-map-stage")) return;
+        if (el.querySelector("#z-quote-form, #z-home-map-stage")) return;
         var r = el.getBoundingClientRect();
         if (r.top > vh * 0.96 && r.height > 0 && r.height < vh * 1.2) {
-          el.classList.add("z-sr-pending");
-          if (idx % 4) el.classList.add("z-sr-d" + (idx % 4));
-          revealTargets.push(el);
-          idx++;
+          el.classList.add("z-sr-pending"); if (idx % 4) el.classList.add("z-sr-d" + (idx % 4));
+          revealTargets.push(el); idx++;
         }
       });
     });
     if (revealTargets.length) {
       var srio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (ent) {
-          if (ent.isIntersecting) {
-            ent.target.classList.add("z-sr-in");
-            ent.target.classList.remove("z-sr-pending");
-            srio.unobserve(ent.target);
-          }
-        });
+        entries.forEach(function (ent) { if (ent.isIntersecting) { ent.target.classList.add("z-sr-in"); ent.target.classList.remove("z-sr-pending"); srio.unobserve(ent.target); } });
       }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
       revealTargets.forEach(function (el) { srio.observe(el); });
     }
   }
 
-  // 9. Interactive Before/After Kitchen Comparison Slider (#transformation & /Gallery/)
+  // 9. Before/After Kitchen Comparison Slider
   document.querySelectorAll("#transformation").forEach(function (sec) {
     var slider = sec.querySelector('.compare[role="slider"]');
     if (!slider) return;
-    var beam = slider.querySelector(".compare-beam");
-    var seam = slider.querySelector(".compare-seam");
-    var clipBox = slider.querySelector('[style*="clip-path"]');
-    var presetBtns = sec.querySelectorAll("button");
-
+    var beam = slider.querySelector(".compare-beam"), seam = slider.querySelector(".compare-seam"), clipBox = slider.querySelector('[style*="clip-path"]'), presetBtns = sec.querySelectorAll("button"), dragging = false;
     function setPct(p) {
-      var clamped = Math.max(4, Math.min(96, p));
-      if (beam) beam.style.left = clamped + "%";
-      if (seam) seam.style.left = clamped + "%";
-      if (clipBox) clipBox.style.clipPath = "inset(0 " + (100 - clamped).toFixed(2) + "% 0 0)";
-      slider.setAttribute("aria-valuenow", String(Math.round(clamped)));
-      slider.setAttribute("aria-valuetext", Math.round(clamped) + "% After");
+      var c = Math.max(4, Math.min(96, p));
+      if (beam) beam.style.left = c + "%";
+      if (seam) seam.style.left = c + "%";
+      if (clipBox) clipBox.style.clipPath = "inset(0 " + (100 - c).toFixed(2) + "% 0 0)";
+      slider.setAttribute("aria-valuenow", String(Math.round(c)));
+      slider.setAttribute("aria-valuetext", Math.round(c) + "% After");
     }
-
-    function updateFromClientX(clientX) {
-      var rect = slider.getBoundingClientRect();
-      if (!rect.width) return;
-      setPct(((clientX - rect.left) / rect.width) * 100);
-    }
-
-    var dragging = false;
-    slider.addEventListener("pointerdown", function (e) {
-      dragging = true;
-      if (slider.setPointerCapture) { try { slider.setPointerCapture(e.pointerId); } catch (_) {} }
-      updateFromClientX(e.clientX);
-    });
-    slider.addEventListener("pointermove", function (e) {
-      if (dragging) updateFromClientX(e.clientX);
-    });
+    function upd(x) { var r = slider.getBoundingClientRect(); if (r.width) setPct(((x - r.left) / r.width) * 100); }
+    slider.addEventListener("pointerdown", function (e) { dragging = true; if (slider.setPointerCapture) { try { slider.setPointerCapture(e.pointerId); } catch (_) {} } upd(e.clientX); });
+    slider.addEventListener("pointermove", function (e) { if (dragging) upd(e.clientX); });
     slider.addEventListener("pointerup", function () { dragging = false; });
     slider.addEventListener("pointercancel", function () { dragging = false; });
-    slider.addEventListener("keydown", function (e) {
-      var cur = parseFloat(slider.getAttribute("aria-valuenow") || "50");
-      if (e.key === "ArrowLeft") { e.preventDefault(); setPct(cur - 5); }
-      if (e.key === "ArrowRight") { e.preventDefault(); setPct(cur + 5); }
-    });
-
+    slider.addEventListener("keydown", function (e) { var c = parseFloat(slider.getAttribute("aria-valuenow") || "50"); if (e.key === "ArrowLeft") { e.preventDefault(); setPct(c - 5); } if (e.key === "ArrowRight") { e.preventDefault(); setPct(c + 5); } });
     presetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var label = (btn.textContent || "").trim().toLowerCase();
-        if (label.indexOf("before") !== -1 || label.indexOf("antes") !== -1) setPct(8);
-        else if (label.indexOf("50") !== -1) setPct(50);
-        else if (label.indexOf("after") !== -1 || label.indexOf("despu") !== -1) setPct(92);
-        presetBtns.forEach(function (b) {
-          var active = (b === btn);
-          b.className = active
-            ? "rounded-full px-4 py-1.5 text-xs font-semibold transition-all bg-[#090A14] text-white"
-            : "rounded-full px-4 py-1.5 text-xs font-semibold transition-all text-[#4C5166] hover:text-[#0D0F18]";
-        });
+        var l = (btn.textContent || "").trim().toLowerCase();
+        if (l.indexOf("before") !== -1 || l.indexOf("antes") !== -1) setPct(8);
+        else if (l.indexOf("50") !== -1) setPct(50);
+        else if (l.indexOf("after") !== -1 || l.indexOf("despu") !== -1) setPct(92);
+        presetBtns.forEach(function (b) { b.className = b === btn ? "rounded-full px-4 py-1.5 text-xs font-semibold transition-all bg-[#090A14] text-white" : "rounded-full px-4 py-1.5 text-xs font-semibold transition-all text-[#4C5166] hover:text-[#0D0F18]"; });
       });
     });
   });
