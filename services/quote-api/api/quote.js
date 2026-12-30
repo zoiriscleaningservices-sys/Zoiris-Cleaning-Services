@@ -160,53 +160,6 @@ function inferPropertyType(serviceLabel) {
   return "Residential Home";
 }
 
-function serviceScopeQuestion(serviceLabel, isSpanish) {
-  const s = serviceLabel.toLowerCase();
-  if (s.includes("window")) {
-    return isSpanish
-      ? "¿aproximadamente cuántas ventanas son, si es de 1 o 2 pisos, y si necesitas interior y exterior?"
-      : "roughly how many windows are there (1-story or 2-story, and inside & out or exterior only)?";
-  }
-  if (s.includes("pressure") || s.includes("soft wash")) {
-    return isSpanish
-      ? "¿qué áreas exteriores necesitas lavar (fachada, entrada/driveway, porche o patio)?"
-      : "which exterior areas need washing (house siding, driveway, porch, or patio)?";
-  }
-  if (s.includes("carpet") || s.includes("tile") || s.includes("grout")) {
-    return isSpanish
-      ? "¿cuántas habitaciones o áreas aproximadamente necesitan limpieza profunda?"
-      : "roughly how many rooms or areas need deep cleaning?";
-  }
-  if (s.includes("commercial") || s.includes("office")) {
-    return isSpanish
-      ? "¿qué tipo de negocio u oficina es y cuántos pies cuadrados o baños tiene aproximadamente?"
-      : "what type of commercial space is it and roughly how many sq ft or restrooms?";
-  }
-  if (s.includes("post-construction")) {
-    return isSpanish
-      ? "¿es limpieza inicial de obra o limpieza detallada final para entrega, y de qué tamaño aproximado es?"
-      : "is this a rough clean or final move-in detail clean, and roughly how many sq ft?";
-  }
-  if (s.includes("airbnb") || s.includes("vacation")) {
-    return isSpanish
-      ? "¿cuántas habitaciones y baños tiene la propiedad, y qué ventana de salida/entrada manejas?"
-      : "how many bedrooms & bathrooms is the rental, and what's your checkout/check-in window?";
-  }
-  if (s.includes("move-in") || s.includes("move-out") || s.includes("real estate") || s.includes("listing")) {
-    return isSpanish
-      ? "¿cuántas habitaciones y baños tiene, y estará vacía con interior de horno, nevera y gabinetes incluidos?"
-      : "how many bedrooms & bathrooms is it, and will it be empty with inside oven/fridge/cabinets needed?";
-  }
-  if (s.includes("oven") || s.includes("garage") || s.includes("event")) {
-    return isSpanish
-      ? "¿qué áreas específicas o detalles especiales te gustaría que prioricemos?"
-      : "what specific areas or heavy buildup details should we plan for?";
-  }
-  return isSpanish
-    ? "¿cuántas habitaciones y baños tiene aproximadamente y hay alguna área especial (horno, nevera, mascotas)?"
-    : "roughly how many bedrooms & bathrooms is the space, and any focus areas like oven, fridge, or pets?";
-}
-
 function buildAdaptiveAuroraMessage({
   firstName,
   service,
@@ -216,91 +169,31 @@ function buildAdaptiveAuroraMessage({
   frequency,
   isSpanish,
 }) {
-  const name = firstName ? titleCase(firstName) : (isSpanish ? "hola" : "there");
+  const name = firstName ? titleCase(firstName) : "";
   const missing = [];
-  const questions = [];
+  if (!parsedAddr.raw) missing.push("Address/City");
+  else if (!parsedAddr.hasCityOrZip) missing.push("City/ZIP");
+  if (!sizeSummary) missing.push("Space Size");
+  if (!frequency && !timeline) missing.push("Timing");
 
-  // 1. Address / City check
-  if (!parsedAddr.raw) {
-    missing.push("Address/City");
-    questions.push(
-      isSpanish
-        ? "en qué ciudad o dirección en Mobile/Baldwin County está la propiedad"
-        : "what city or street address in Mobile/Baldwin County is the property in"
-    );
-  } else if (!parsedAddr.hasCityOrZip) {
-    missing.push("City/ZIP");
-    questions.push(
-      isSpanish
-        ? `en qué ciudad o código postal está ${parsedAddr.raw}`
-        : `which city or ZIP code is ${parsedAddr.raw} in`
-    );
-  }
+  const greeting = isSpanish
+    ? (name ? `¡Hola ${name}!` : "¡Hola!")
+    : (name ? `Hi ${name},` : "Hi there,");
 
-  // 2. Size / service-specific scope check
-  const needsSpecialScope = /window|pressure|soft wash|carpet|tile|grout|post-construction|airbnb|vacation|commercial|office|event|garage|oven/i.test(service);
-  if (!sizeSummary || needsSpecialScope) {
-    if (!sizeSummary) missing.push("Space Size/Scope");
-    if (questions.length < 2) {
-      questions.push(serviceScopeQuestion(service, isSpanish));
-    }
-  }
-
-  // 3. Timing / Frequency check (only if we still have room for a 2nd easy question)
-  if (!frequency && !timeline) {
-    missing.push("Timing/Frequency");
-    if (questions.length < 2) {
-      questions.push(
-        isSpanish
-          ? "si buscas limpieza de una sola vez o recurrente y para qué día te gustaría"
-          : "whether you're looking for a one-time or recurring clean and your ideal day"
-      );
-    }
-  } else if (!timeline && questions.length < 2) {
-    missing.push("Target Date");
-    questions.push(
-      isSpanish ? "para qué día aproximadamente te gustaría agendarla" : "what target day you have in mind"
-    );
-  }
-
-  // Compose warm, natural, human message
   let msg = "";
-  let nextStepSummary = "";
-
-  if (questions.length === 0) {
-    // Lead gave COMPLETE details — go straight for the quote-call close!
-    const details = [
-      frequency,
-      service,
-      parsedAddr.raw ? `at ${parsedAddr.raw}` : "",
-      sizeSummary ? `(${sizeSummary})` : "",
-      timeline ? `— aiming for ${timeline}` : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    msg = isSpanish
-      ? `¡Hola ${name}! Soy Aurora de Zoiris Cleaning Services. Recibimos todos tus datos para ${details}. ¿Hay algún detalle especial (mascotas, horno o nevera) y a qué hora te conviene mejor una llamada rápida de 2 minutos para darte tu presupuesto personalizado? (Responde STOP para cancelar)`
-      : `Hi ${name}! This is Aurora with Zoiris Cleaning Services. We've got all your details for ${details}! Any special focus areas like pets or inside the oven/fridge — and what's the best time for a quick call to give you your personalized quote? (Hablamos Español — reply STOP to opt out)`;
-
-    nextStepSummary = "Aurora confirmed all details & asked for best quote-call time";
+  if (isSpanish) {
+    msg = !parsedAddr.hasCityOrZip
+      ? `${greeting} Vi que acabas de contactarnos en Zoiris Cleaning Services sobre ${service}. Mi nombre es Aurora y con mucho gusto te ayudo con tu presupuesto personalizado — ¿en qué área o dirección está el lugar y hay algo específico en lo que quieras que nos enfoquemos?`
+      : `${greeting} Vi que acabas de contactarnos en Zoiris Cleaning Services sobre ${service}. Mi nombre es Aurora y con mucho gusto te ayudo con tu presupuesto personalizado — ¿para cuándo te gustaría agendar y hay algo especial que debamos tener en cuenta?`;
   } else {
-    const locAck = parsedAddr.raw
-      ? isSpanish
-        ? ` para ${parsedAddr.raw}`
-        : ` for ${parsedAddr.raw}`
-      : "";
-    const joinedQ =
-      questions.length === 1
-        ? `${questions[0].replace(/\?$/, "")}?`
-        : `${questions[0].replace(/\?$/, "")}, ${isSpanish ? "y" : "and"} ${questions[1].replace(/\?$/, "")}?`;
-
-    msg = isSpanish
-      ? `¡Hola ${name}! Soy Aurora de Zoiris Cleaning Services. Recibimos tu solicitud de ${service}${locAck}. Para prepararte un presupuesto personalizado exacto y sin contratos, ¿nos confirmas ${joinedQ} (Responde STOP para cancelar)`
-      : `Hi ${name}! This is Aurora with Zoiris Cleaning Services. We just got your ${service} request${locAck}! To put together an accurate, contract-free estimate right away, quick check — ${joinedQ} (Hablamos Español — reply STOP to opt out)`;
-
-    nextStepSummary = `Aurora texted to collect: ${missing.join(", ") || "service details"}`;
+    msg = !parsedAddr.hasCityOrZip
+      ? `${greeting} I saw you just reached out to Zoiris Cleaning Services about ${service}! My name is Aurora, and I'd be happy to help get your personalized quote started — what area or address is the space in, and is there anything specific you'd like our team to focus on?`
+      : `${greeting} I saw you just reached out to Zoiris Cleaning Services about ${service}! My name is Aurora, and I'd be happy to help get your personalized quote moving — when were you hoping to get this taken care of, and is there anything specific you'd like our team to focus on?`;
   }
+
+  const nextStepSummary = isSpanish
+    ? "Aurora te envió un mensaje para ayudarte con tu presupuesto, o un miembro de nuestro equipo te asistirá pronto."
+    : "Aurora sent a quick welcome message to help with your quote, and a team member will assist you personally as needed.";
 
   return { message: msg, missing, nextStepSummary };
 }
@@ -587,19 +480,18 @@ export default async function handler(req, res) {
       }
     }
 
-    // Instant Owner Alert SMS to Luciano (+1 251-930-8621)
-    try {
-      let alertContactId = contactId;
-      if (phone !== OWNER_ALERT_PHONE) {
+    // Instant Owner Alert SMS to Luciano (+1 251-930-8621) — strictly on separate internal alert thread!
+    // NEVER send an internal lead summary into a client's SMS conversation (including when owner self-tests).
+    if (phone !== OWNER_ALERT_PHONE) {
+      try {
         const digitsOwner = OWNER_ALERT_PHONE.replace(/\D/g, "").slice(-10);
         const searchOwner = await ghlRequest(
           token,
           `/contacts/?locationId=${LOCATION_ID}&query=${encodeURIComponent(digitsOwner)}&limit=5`
         );
         const existingOwner = (searchOwner?.contacts || []).find((c) => normalizePhone(c.phone) === OWNER_ALERT_PHONE);
-        if (existingOwner?.id) {
-          alertContactId = existingOwner.id;
-        } else {
+        let alertContactId = existingOwner?.id || "";
+        if (!alertContactId) {
           const createdOwner = await ghlRequest(token, "/contacts/", "POST", {
             locationId: LOCATION_ID,
             firstName: "Zoiris Owner",
@@ -608,37 +500,36 @@ export default async function handler(req, res) {
             source: "Internal System Alerts",
             tags: ["status:do-not-follow-up"],
           });
-          alertContactId = createdOwner?.contact?.id || createdOwner?.id;
+          alertContactId = createdOwner?.contact?.id || createdOwner?.id || "";
         }
-      }
 
-      if (alertContactId) {
-        const ownerMsg = [
-          `NEW ZOIRIS LEAD — ${isFullyQualified ? "READY TO QUOTE" : smsConsent ? "AURORA QUALIFYING" : "CALL NOW"}`,
-          `Name: ${fullName}`,
-          `Phone: ${phoneRaw}`,
-          emailRaw ? `Email: ${emailRaw}` : "",
-          `Service: ${service}`,
-          `Address: ${parsedAddr.raw || "Missing (Aurora asking)"}`,
-          sizeSummary ? `Size: ${sizeSummary}` : "",
-          timeline || frequency ? `Timing: ${[frequency, timeline].filter(Boolean).join(" / ")}` : "",
-          `Stage: ${targetStageName}`,
-          smsConsent ? `Next: ${auroraPlan.nextStepSummary}` : `Next: No SMS opt-in — call directly!`,
-        ]
-          .filter(Boolean)
-          .join("\n");
+        if (alertContactId && alertContactId !== contactId) {
+          const ownerMsg = [
+            `New Zoiris Website Lead (${targetStageName})`,
+            `Name: ${fullName}`,
+            `Phone: ${phoneRaw}`,
+            emailRaw ? `Email: ${emailRaw}` : "",
+            `Service: ${service}`,
+            parsedAddr.raw ? `Address: ${parsedAddr.raw}` : "Address: Not entered yet",
+            sizeSummary ? `Size: ${sizeSummary}` : "",
+            timeline || frequency ? `Timing: ${[frequency, timeline].filter(Boolean).join(" / ")}` : "",
+            smsConsent ? "Aurora sent welcome SMS." : "No SMS opt-in — call directly.",
+          ]
+            .filter(Boolean)
+            .join("\n");
 
-        await ghlRequest(token, "/conversations/messages", "POST", {
-          type: "SMS",
-          contactId: alertContactId,
-          message: ownerMsg,
-          fromNumber: FROM_SMS_NUMBER,
-          toNumber: OWNER_ALERT_PHONE,
-        });
-        results.ownerAlertSent = true;
+          await ghlRequest(token, "/conversations/messages", "POST", {
+            type: "SMS",
+            contactId: alertContactId,
+            message: ownerMsg,
+            fromNumber: FROM_SMS_NUMBER,
+            toNumber: OWNER_ALERT_PHONE,
+          });
+          results.ownerAlertSent = true;
+        }
+      } catch (alertErr) {
+        console.error("Owner alert SMS failed:", alertErr.message);
       }
-    } catch (alertErr) {
-      console.error("Owner alert SMS failed:", alertErr.message);
     }
 
     return res.status(200).json({

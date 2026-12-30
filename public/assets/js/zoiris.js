@@ -131,9 +131,9 @@
               if (uEl) {
                 uEl.innerHTML = "";
                 [
-                  "✓ Logged " + body.service + (body.serviceAddress ? " for " + body.serviceAddress : " (Mobile & Baldwin County)"),
-                  res.data.aurora && res.data.aurora.smsSent ? "✓ Aurora sent an instant follow-up to " + body.phone : "✓ Sent straight to Zoiris Dispatch — we'll call " + body.phone + " promptly",
-                  "✓ " + ((res.data.aurora && res.data.aurora.nextStep) || "Personalized quote in progress")
+                  "✓ Your " + body.service + " request is with our Zoiris team",
+                  res.data.aurora && res.data.aurora.smsSent ? "✓ Aurora sent a quick welcome message to " + body.phone : "✓ A team member will reach out to " + body.phone + " promptly",
+                  "✓ Reply anytime or call (251) 220-2515 if you prefer to speak directly"
                 ].forEach(function (line) { var li = document.createElement("li"); li.textContent = line; uEl.appendChild(li); });
               }
               qForm.hidden = true; confBox.hidden = false;
