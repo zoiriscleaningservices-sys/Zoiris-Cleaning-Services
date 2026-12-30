@@ -547,35 +547,31 @@ export default async function handler(req, res) {
 
     const dueDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
-    // Update the Step-1 opportunity in place (zero duplicate opportunities!) or create if none
-    const oppAction = existingOpportunityId && /^[A-Za-z0-9]{10,40}$/.test(existingOpportunityId)
-      ? ghlRequest(token, `/opportunities/${existingOpportunityId}`, "PUT", {
-          name: `${fullName} - ${service}`,
-          pipelineStageId: targetStageId,
-          status: "open",
-          assignedTo: ASSIGNED_USER_ID,
-        }).catch(() =>
-          ghlRequest(token, "/opportunities/", "POST", {
-            pipelineId: PIPELINE_ID,
-            locationId: LOCATION_ID,
-            contactId,
+    // Upsert/Update the Step-1 opportunity in place (zero duplicate opportunities, NEVER fails on existing open opp!)
+    const oppAction = (async () => {
+      if (existingOpportunityId && /^[A-Za-z0-9]{10,40}$/.test(existingOpportunityId)) {
+        try {
+          return await ghlRequest(token, `/opportunities/${existingOpportunityId}`, "PUT", {
             name: `${fullName} - ${service}`,
             pipelineStageId: targetStageId,
             status: "open",
             assignedTo: ASSIGNED_USER_ID,
-            source: "Website Quote Form",
-          })
-        )
-      : ghlRequest(token, "/opportunities/", "POST", {
-          pipelineId: PIPELINE_ID,
-          locationId: LOCATION_ID,
-          contactId,
-          name: `${fullName} - ${service}`,
-          pipelineStageId: targetStageId,
-          status: "open",
-          assignedTo: ASSIGNED_USER_ID,
-          source: "Website Quote Form",
-        });
+          });
+        } catch {
+          // Fall through to upsert
+        }
+      }
+      return await ghlRequest(token, "/opportunities/upsert", "POST", {
+        pipelineId: PIPELINE_ID,
+        locationId: LOCATION_ID,
+        contactId,
+        name: `${fullName} - ${service}`,
+        pipelineStageId: targetStageId,
+        status: "open",
+        assignedTo: ASSIGNED_USER_ID,
+        source: "Website Quote Form",
+      });
+    })();
 
     // Clear partial tags & complete partial follow-up task now that Step 3 is finished!
     const cleanupPartialTag = ghlRequest(token, `/contacts/${contactId}/tags`, "DELETE", {

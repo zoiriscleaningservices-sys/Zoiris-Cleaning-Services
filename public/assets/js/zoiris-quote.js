@@ -53,6 +53,7 @@
   var resetBtn = document.getElementById("zq-reset-btn");
 
   var currentStep = 1;
+  var pendingPartial = Promise.resolve();
   var partialSession = {
     contactId: "",
     opportunityId: "",
@@ -76,12 +77,12 @@
 
   function syncPartialLead(stepNum) {
     var partialUrl = form.getAttribute("data-partial-url");
-    if (!partialUrl) return;
+    if (!partialUrl) return Promise.resolve();
     var fn = firstEl ? firstEl.value.trim() : "";
     var ln = lastEl ? lastEl.value.trim() : "";
     var ph = phoneEl ? phoneEl.value.trim() : "";
     var em = emailEl ? emailEl.value.trim() : "";
-    if (fn.length < 2 || !isRealUSPhone(ph)) return;
+    if (fn.length < 2 || !isRealUSPhone(ph)) return Promise.resolve();
 
     var svc = svcEl ? svcEl.value.trim() : "";
     var addr = composeFullAddress();
@@ -93,41 +94,48 @@
     var sig = stepNum === 1
       ? [fn, ln, ph, em, smsOk].join("|")
       : [fn, ln, ph, em, smsOk, svc, addr, size, when, freq].join("|");
-    if (stepNum === 1 && sig === partialSession.lastSig1) return;
-    if (stepNum === 2 && sig === partialSession.lastSig2) return;
+    if (stepNum === 1 && sig === partialSession.lastSig1) return pendingPartial;
+    if (stepNum === 2 && sig === partialSession.lastSig2) return pendingPartial;
     if (stepNum === 1) partialSession.lastSig1 = sig;
     if (stepNum === 2) partialSession.lastSig2 = sig;
 
-    var payload = {
-      step: stepNum,
-      firstName: fn,
-      lastName: ln,
-      fullName: [fn, ln].filter(Boolean).join(" "),
-      phone: ph,
-      email: em,
-      smsConsent: smsOk,
-      service: stepNum >= 2 ? svc : "",
-      serviceAddress: stepNum >= 2 ? addr : "",
-      spaceSize: stepNum >= 2 ? size : "",
-      timeline: stepNum >= 2 ? when : "",
-      frequency: stepNum >= 2 ? freq : "",
-      contactId: partialSession.contactId,
-      opportunityId: partialSession.opportunityId,
-      partialTaskId: partialSession.partialTaskId,
-      website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
-      pageUrl: window.location.href,
-      citySlug: pageMeta.city_slug,
-      language: document.documentElement.lang === "es" ? "Spanish" : "English",
-    };
+    var sendNow = function () {
+      var payload = {
+        step: stepNum,
+        firstName: fn,
+        lastName: ln,
+        fullName: [fn, ln].filter(Boolean).join(" "),
+        phone: ph,
+        email: em,
+        smsConsent: smsOk,
+        service: stepNum >= 2 ? svc : "",
+        serviceAddress: stepNum >= 2 ? addr : "",
+        spaceSize: stepNum >= 2 ? size : "",
+        timeline: stepNum >= 2 ? when : "",
+        frequency: stepNum >= 2 ? freq : "",
+        contactId: partialSession.contactId,
+        opportunityId: partialSession.opportunityId,
+        partialTaskId: partialSession.partialTaskId,
+        website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
+        pageUrl: window.location.href,
+        citySlug: pageMeta.city_slug,
+        language: document.documentElement.lang === "es" ? "Spanish" : "English",
+      };
 
-    try {
-      fetch(partialUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      })
-        .then(function (r) { return r.ok ? r.json() : null; })
+      var postOnce = function () {
+        return fetch(partialUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+      };
+
+      return postOnce()
+        .catch(function () { return postOnce(); })
         .then(function (d) {
           if (!d || !d.ok) return;
           if (d.contactId) partialSession.contactId = d.contactId;
@@ -135,7 +143,11 @@
           if (d.partialTaskId) partialSession.partialTaskId = d.partialTaskId;
         })
         .catch(function () {});
-    } catch (_) {}
+    };
+
+    // Chain sequentially so Step 2 ALWAYS receives Step 1's contactId + opportunityId with zero race conditions!
+    pendingPartial = pendingPartial.then(sendNow, sendNow);
+    return pendingPartial;
   }
 
   var pageMeta = document.body
@@ -653,10 +665,20 @@
     if (submitLbl) submitLbl.textContent = "Sending…";
     hideStatus();
 
-    fetch(form.getAttribute("action"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+    var waitStepSync = Promise.race([
+      pendingPartial,
+      new Promise(function (resolve) { setTimeout(resolve, 1500); }),
+    ]);
+
+    waitStepSync.then(function () {
+      payload.contactId = partialSession.contactId;
+      payload.opportunityId = partialSession.opportunityId;
+      payload.partialTaskId = partialSession.partialTaskId;
+      return fetch(form.getAttribute("action"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
       .then(function (res) {
