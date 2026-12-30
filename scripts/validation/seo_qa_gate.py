@@ -445,8 +445,8 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     missing_events = [ev for ev in req_events if ev not in js_txt]
     js_bad_claims = [c for c in ("240+", "4.9", "w-2", "whatsapp", "wa.me", "sms:") if c in js_txt.lower()]
 
-    # Contact & Form check across commercial pages (Call + Email + Quote Form ONLY; zero WhatsApp/SMS links!)
-    commercial_pages = [p for p in indexable_pages if p["url_path"] not in ("/privacy/", "/terms/")]
+    # Contact & Form check across ALL indexable pages (Call + Email + 3-Step Progressive Quote Form; zero WhatsApp/SMS links!)
+    commercial_pages = list(indexable_pages)
     missing_contact = [
         p["url_path"] for p in commercial_pages
         if not all(tok in p["raw"] for tok in ("tel:+12512202515", "mailto:zoiriscleaningservices@gmail.com"))
@@ -454,7 +454,10 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     ]
     missing_form = [
         p["url_path"] for p in commercial_pages
-        if 'id="quote"' not in p["raw"] or 'id="z-quote-form"' not in p["raw"] or "zoiris-quote-api.vercel.app/api/quote" not in p["raw"]
+        if 'id="quote"' not in p["raw"]
+        or 'id="z-quote-form"' not in p["raw"]
+        or "zoiris-quote-api.vercel.app/api/quote" not in p["raw"]
+        or "zoiris-quote-api.vercel.app/api/partial-lead" not in p["raw"]
     ]
 
     # Sitemap validation

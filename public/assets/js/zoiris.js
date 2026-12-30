@@ -83,6 +83,35 @@
     }
   }, { passive: true });
 
+  // 2b. Mobile & Desktop Smart Scroll Direct to Quote Card (#z-quote-card on mobile so form is immediately visible!)
+  function scrollToQuoteForm() {
+    var drawerEl = document.getElementById("z-mobile-drawer");
+    var menuEl = document.getElementById("z-mobile-menu-btn");
+    if (drawerEl && drawerEl.getAttribute("aria-hidden") === "false") {
+      drawerEl.setAttribute("aria-hidden", "true");
+      if (menuEl) menuEl.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+    var card = document.getElementById("z-quote-card");
+    var sec = document.getElementById("quote");
+    var target = (window.innerWidth < 1024 && card) ? card : (sec || card);
+    if (!target) return false;
+    var y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - (window.innerWidth < 1024 ? 76 : 48);
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    return true;
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href="#quote"]') : null;
+    if (!a) return;
+    if (scrollToQuoteForm()) {
+      ev.preventDefault();
+      try { history.replaceState(null, "", "#quote"); } catch (_) {}
+    }
+  });
+  if (window.location.hash === "#quote" && window.innerWidth < 1024) {
+    setTimeout(scrollToQuoteForm, 120);
+  }
+
   // 3. Quote Form Conversion Hooks (Zero PII; form & CAPTCHA logic in deferred zoiris-quote.js)
   var formStarted = false;
   window.zoirisFormStart = function () {

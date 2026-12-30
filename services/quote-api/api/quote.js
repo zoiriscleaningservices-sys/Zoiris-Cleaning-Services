@@ -403,6 +403,9 @@ export default async function handler(req, res) {
     return res.status(403).json({ ok: false, error: capCheck.error });
   }
 
+  const existingContactId = cleanStr(body.contactId || "", 48);
+  const existingOpportunityId = cleanStr(body.opportunityId || "", 48);
+  const partialTaskId = cleanStr(body.partialTaskId || "", 48);
   const service = cleanStr(body.service, 120);
   const fullName = cleanStr(body.fullName || body.name, 120);
   const phoneRaw = cleanStr(body.phone, 40);
@@ -510,23 +513,70 @@ export default async function handler(req, res) {
     };
     if (emailRaw) contactPayload.email = emailRaw;
 
-    const { contactId, matchedBy } = await findOrCreateLeadContact(token, phone, emailRaw, contactPayload);
+    let contactId = "";
+    let matchedBy = "";
+    if (existingContactId && /^[A-Za-z0-9]{10,40}$/.test(existingContactId)) {
+      try {
+        const updateBody = { ...contactPayload };
+        delete updateBody.locationId;
+        await ghlRequest(token, `/contacts/${existingContactId}`, "PUT", updateBody);
+        contactId = existingContactId;
+        matchedBy = "partial_session";
+      } catch {
+        contactId = "";
+      }
+    }
+    if (!contactId) {
+      const found = await findOrCreateLeadContact(token, phone, emailRaw, contactPayload);
+      contactId = found.contactId;
+      matchedBy = found.matchedBy;
+    }
     if (!contactId) throw new Error("GoHighLevel did not return a contact ID.");
 
     const dueDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
+    // Update the Step-1 opportunity in place (zero duplicate opportunities!) or create if none
+    const oppAction = existingOpportunityId && /^[A-Za-z0-9]{10,40}$/.test(existingOpportunityId)
+      ? ghlRequest(token, `/opportunities/${existingOpportunityId}`, "PUT", {
+          name: `${fullName} - ${service}`,
+          pipelineStageId: targetStageId,
+          status: "open",
+          assignedTo: ASSIGNED_USER_ID,
+        }).catch(() =>
+          ghlRequest(token, "/opportunities/", "POST", {
+            pipelineId: PIPELINE_ID,
+            locationId: LOCATION_ID,
+            contactId,
+            name: `${fullName} - ${service}`,
+            pipelineStageId: targetStageId,
+            status: "open",
+            assignedTo: ASSIGNED_USER_ID,
+            source: "Website Quote Form",
+          })
+        )
+      : ghlRequest(token, "/opportunities/", "POST", {
+          pipelineId: PIPELINE_ID,
+          locationId: LOCATION_ID,
+          contactId,
+          name: `${fullName} - ${service}`,
+          pipelineStageId: targetStageId,
+          status: "open",
+          assignedTo: ASSIGNED_USER_ID,
+          source: "Website Quote Form",
+        });
+
+    // Clear partial tag & complete partial follow-up task now that Step 3 is finished!
+    const cleanupPartialTag = ghlRequest(token, `/contacts/${contactId}/tags`, "DELETE", {
+      tags: ["source:website-partial"],
+    }).catch(() => null);
+
+    const cleanupPartialTask = partialTaskId && /^[A-Za-z0-9]{10,40}$/.test(partialTaskId)
+      ? ghlRequest(token, `/contacts/${contactId}/tasks/${partialTaskId}`, "PUT", { completed: true }).catch(() => null)
+      : Promise.resolve(null);
+
     // Run ALL downstream CRM & instant SMS actions in parallel for fastest possible delivery (<1.5s)!
     const [oppRes, noteRes, taskRes, smsRes, alertRes] = await Promise.allSettled([
-      ghlRequest(token, "/opportunities/", "POST", {
-        pipelineId: PIPELINE_ID,
-        locationId: LOCATION_ID,
-        contactId,
-        name: `${fullName} - ${service}`,
-        pipelineStageId: targetStageId,
-        status: "open",
-        assignedTo: ASSIGNED_USER_ID,
-        source: "Website Quote Form",
-      }),
+      oppAction,
       ghlRequest(token, `/contacts/${contactId}/notes`, "POST", {
         body: structuredSummary,
         userId: ASSIGNED_USER_ID,
@@ -561,6 +611,8 @@ export default async function handler(req, res) {
         targetStageName,
         smsConsent,
       }),
+      cleanupPartialTag,
+      cleanupPartialTask,
     ]);
 
     const customerSmsSent = smsConsent && smsRes.status === "fulfilled";

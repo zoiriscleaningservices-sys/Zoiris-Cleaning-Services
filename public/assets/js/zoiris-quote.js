@@ -1,12 +1,46 @@
-/*! Zoiris Cleaning Services LLC — Compact Quote Form & Cryptographic Anti-Spam CAPTCHA */
+/*! Zoiris Cleaning Services LLC — Integrated 3-Step Quote Concierge, Address Autocomplete & CAPTCHA */
 (function () {
   "use strict";
 
   var form = document.getElementById("z-quote-form");
   if (!form) return;
 
-  var svcSel = document.getElementById("zq-service");
-  var phoneInput = document.getElementById("zq-phone");
+  var firstEl = document.getElementById("zq-first");
+  var lastEl = document.getElementById("zq-last");
+  var phoneEl = document.getElementById("zq-phone");
+  var emailEl = document.getElementById("zq-email");
+  var svcEl = document.getElementById("zq-service");
+  var svcTiles = form.querySelectorAll("[data-svc-tile]");
+  var addrEl = document.getElementById("zq-address");
+  var addrList = document.getElementById("zq-addr-list");
+  var addrVerified = document.getElementById("zq-addr-verified");
+  var zipEl = document.getElementById("zq-zip");
+  var cityEl = document.getElementById("zq-city");
+  var stateEl = document.getElementById("zq-state");
+  var latEl = document.getElementById("zq-lat");
+  var lonEl = document.getElementById("zq-lon");
+  var bedsEl = document.getElementById("zq-beds");
+  var bathsEl = document.getElementById("zq-baths");
+  var sqftEl = document.getElementById("zq-sqft");
+  var timeEl = document.getElementById("zq-timeline");
+  var freqEl = document.getElementById("zq-freq");
+
+  var stepCounter = document.getElementById("zq-step-counter");
+  var progressFill = document.getElementById("zq-progress-fill");
+  var panes = form.querySelectorAll("[data-pane]");
+  var stepBtns = document.querySelectorAll("[data-step-jump]");
+
+  var mapStage = document.getElementById("zq-map-stage");
+  var mapFrame = document.getElementById("zq-map-frame");
+  var mapUnlock = document.getElementById("zq-map-unlock");
+  var mapAddrLabel = document.getElementById("zq-map-addr-label");
+  var covTag = document.getElementById("zq-cov-tag");
+  var lastMapUrl = "";
+  var specChips = document.getElementById("zq-spec-chips");
+  var revName = document.getElementById("zq-rev-name");
+  var revContact = document.getElementById("zq-rev-contact");
+  var revProperty = document.getElementById("zq-rev-property");
+
   var capWrap = document.getElementById("zq-captcha");
   var capBtn = document.getElementById("zq-captcha-btn");
   var capText = document.getElementById("zq-captcha-text");
@@ -16,6 +50,77 @@
   var confBox = document.getElementById("zq-confirm");
   var resetBtn = document.getElementById("zq-reset-btn");
 
+  var currentStep = 1;
+  var partialSession = {
+    contactId: "",
+    opportunityId: "",
+    partialTaskId: "",
+    lastSig1: "",
+    lastSig2: "",
+  };
+
+  function syncPartialLead(stepNum) {
+    var partialUrl = form.getAttribute("data-partial-url");
+    if (!partialUrl) return;
+    var fn = firstEl ? firstEl.value.trim() : "";
+    var ln = lastEl ? lastEl.value.trim() : "";
+    var ph = phoneEl ? phoneEl.value.trim() : "";
+    var em = emailEl ? emailEl.value.trim() : "";
+    if (fn.length < 2 || !isRealUSPhone(ph)) return;
+
+    var svc = svcEl ? svcEl.value.trim() : "";
+    var addr = composeFullAddress();
+    var size = composeSpaceSize();
+    var when = timeEl ? timeEl.value.trim() : "";
+    var freq = freqEl ? freqEl.value.trim() : "";
+
+    var sig = stepNum === 1
+      ? [fn, ln, ph, em].join("|")
+      : [fn, ln, ph, em, svc, addr, size, when, freq].join("|");
+    if (stepNum === 1 && sig === partialSession.lastSig1) return;
+    if (stepNum === 2 && sig === partialSession.lastSig2) return;
+    if (stepNum === 1) partialSession.lastSig1 = sig;
+    if (stepNum === 2) partialSession.lastSig2 = sig;
+
+    var payload = {
+      step: stepNum,
+      firstName: fn,
+      lastName: ln,
+      fullName: [fn, ln].filter(Boolean).join(" "),
+      phone: ph,
+      email: em,
+      service: stepNum >= 2 ? svc : "",
+      serviceAddress: stepNum >= 2 ? addr : "",
+      spaceSize: stepNum >= 2 ? size : "",
+      timeline: stepNum >= 2 ? when : "",
+      frequency: stepNum >= 2 ? freq : "",
+      contactId: partialSession.contactId,
+      opportunityId: partialSession.opportunityId,
+      partialTaskId: partialSession.partialTaskId,
+      website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
+      pageUrl: window.location.href,
+      citySlug: pageMeta.city_slug,
+      language: document.documentElement.lang === "es" ? "Spanish" : "English",
+    };
+
+    try {
+      fetch(partialUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.ok) return;
+          if (d.contactId) partialSession.contactId = d.contactId;
+          if (d.opportunityId) partialSession.opportunityId = d.opportunityId;
+          if (d.partialTaskId) partialSession.partialTaskId = d.partialTaskId;
+        })
+        .catch(function () {});
+    } catch (_) {}
+  }
+
   var pageMeta = document.body
     ? {
         city_slug: document.body.getAttribute("data-city-slug") || "",
@@ -23,18 +128,66 @@
       }
     : { city_slug: "", service_slug: "" };
 
-  var presetOpt = svcSel && pageMeta.service_slug
-    ? svcSel.querySelector('option[data-slug="' + pageMeta.service_slug + '"]')
+  function syncServiceTiles(val) {
+    svcTiles.forEach(function (t) {
+      t.setAttribute("aria-pressed", t.getAttribute("data-svc-tile") === val ? "true" : "false");
+    });
+  }
+
+  var presetOpt = svcEl && pageMeta.service_slug
+    ? svcEl.querySelector('option[data-slug="' + pageMeta.service_slug + '"]')
     : null;
-  if (presetOpt) svcSel.value = presetOpt.value;
-
-  function fireStart() {
-    if (typeof window.zoirisFormStart === "function") window.zoirisFormStart();
-  }
-  function fireSubmit() {
-    if (typeof window.zoirisFormSubmit === "function") window.zoirisFormSubmit();
+  if (presetOpt) {
+    svcEl.value = presetOpt.value;
+    syncServiceTiles(presetOpt.value);
   }
 
+  svcTiles.forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      fireStart();
+      var v = tile.getAttribute("data-svc-tile");
+      if (svcEl) svcEl.value = v;
+      syncServiceTiles(v);
+      hideStatus();
+    });
+  });
+  if (svcEl) {
+    svcEl.addEventListener("change", function () {
+      fireStart();
+      syncServiceTiles(svcEl.value);
+    });
+  }
+
+  // Tactile Bedroom / Bathroom +/- Counters
+  var counterState = {};
+  form.querySelectorAll("[data-counter]").forEach(function (wrap) {
+    var targetId = wrap.getAttribute("data-counter");
+    var unit = wrap.getAttribute("data-unit") || "";
+    var minV = Number(wrap.getAttribute("data-min") || 0);
+    var maxV = Number(wrap.getAttribute("data-max") || 8);
+    var valEl = wrap.querySelector(".z-qf-cnt-val");
+    var hid = document.getElementById(targetId);
+    counterState[targetId] = 0;
+
+    function renderCnt() {
+      var n = counterState[targetId];
+      if (valEl) valEl.textContent = n === 0 ? "—" : (n === maxV ? n + "+" : String(n));
+      if (hid) hid.value = n === 0 ? "" : (n === maxV ? n + "+ " + unit + "s" : n + " " + unit + (n === 1 ? "" : "s"));
+    }
+    wrap.querySelectorAll("[data-delta]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fireStart();
+        var d = Number(btn.getAttribute("data-delta") || 0);
+        counterState[targetId] = Math.max(minV, Math.min(maxV, counterState[targetId] + d));
+        renderCnt();
+      });
+    });
+    wrap._reset = function () { counterState[targetId] = 0; renderCnt(); };
+  });
+
+  function fireStart() { if (typeof window.zoirisFormStart === "function") window.zoirisFormStart(); }
+  function fireSubmit() { if (typeof window.zoirisFormSubmit === "function") window.zoirisFormSubmit(); }
+  function hideStatus() { if (statusBox) statusBox.hidden = true; }
   function showErr(msg) {
     if (!statusBox) return;
     statusBox.hidden = false;
@@ -42,7 +195,7 @@
     statusBox.textContent = msg;
   }
 
-  // Live US Phone Number Auto-Formatter: (251) 555-0123
+  // Live US Phone Formatter + Strict Real NANP Validator
   function formatUSPhone(val) {
     var d = String(val || "").replace(/\D/g, "");
     if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
@@ -51,7 +204,6 @@
     if (d.length <= 6) return "(" + d.slice(0, 3) + ") " + d.slice(3);
     return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
   }
-
   function isRealUSPhone(val) {
     var d = String(val || "").replace(/\D/g, "");
     if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
@@ -61,27 +213,310 @@
     if (d.slice(3, 6) === "555" && /^01\d\d$/.test(d.slice(6))) return false;
     return true;
   }
-
-  if (phoneInput) {
-    phoneInput.addEventListener("input", function () {
-      var digits = phoneInput.value.replace(/\D/g, "");
-      if (digits.length > 0) phoneInput.value = formatUSPhone(phoneInput.value);
+  if (phoneEl) {
+    phoneEl.addEventListener("input", function () {
+      var digits = phoneEl.value.replace(/\D/g, "");
+      if (digits.length > 0) phoneEl.value = formatUSPhone(phoneEl.value);
     });
   }
 
-  // 1-Tap Timing & Frequency Pill Toggles
+  // 1-Tap Timing & Frequency Chips
   form.querySelectorAll("[data-pill-target]").forEach(function (grp) {
     var hid = document.getElementById(grp.getAttribute("data-pill-target"));
     grp.querySelectorAll("[data-pill-val]").forEach(function (p) {
       p.addEventListener("click", function () {
         fireStart();
         var on = p.getAttribute("aria-pressed") === "true";
-        grp.querySelectorAll("[data-pill-val]").forEach(function (x) {
-          x.setAttribute("aria-pressed", "false");
-        });
+        grp.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
         p.setAttribute("aria-pressed", on ? "false" : "true");
         if (hid) hid.value = on ? "" : p.getAttribute("data-pill-val");
       });
+    });
+  });
+
+  // Live Nearby Address Autocomplete (Biased to Mobile & Baldwin County, AL)
+  var addrTimer = null;
+  var addrSeq = 0;
+
+  function closeAddrList() {
+    if (addrList) { addrList.hidden = true; addrList.innerHTML = ""; }
+    if (addrEl) addrEl.setAttribute("aria-expanded", "false");
+  }
+
+  function formatPhotonFeature(f) {
+    var p = (f && f.properties) || {};
+    var g = (f && f.geometry && f.geometry.coordinates) || [];
+    var street = [p.housenumber, p.street].filter(Boolean).join(" ").trim() || p.name || "";
+    var city = p.city || p.town || p.village || p.locality || p.county || "";
+    var state = p.state === "Alabama" ? "AL" : (p.state || "AL");
+    var zip = p.postcode || "";
+    if (!street && !city) return null;
+    var sub = [city, state].filter(Boolean).join(", ");
+    return {
+      street: street || city,
+      city: city,
+      state: state.length > 2 && state.toLowerCase() === "alabama" ? "AL" : state,
+      zip: zip,
+      sub: sub,
+      full: [street, sub + (zip ? " " + zip : "")].filter(Boolean).join(", "),
+      lat: g.length >= 2 ? String(g[1]) : "",
+      lon: g.length >= 2 ? String(g[0]) : "",
+    };
+  }
+
+  function applySelectedAddress(item) {
+    if (!item) return;
+    if (addrEl) addrEl.value = item.street;
+    if (cityEl) cityEl.value = item.city || "";
+    if (stateEl) stateEl.value = item.state || "AL";
+    if (zipEl && item.zip) zipEl.value = item.zip;
+    if (latEl) latEl.value = item.lat || "";
+    if (lonEl) lonEl.value = item.lon || "";
+    if (addrVerified) {
+      addrVerified.hidden = false;
+      addrVerified.textContent = "Confirmed · " + item.full;
+    }
+    closeAddrList();
+  }
+
+  function renderAddrSuggestions(items) {
+    if (!addrList || !items.length) { closeAddrList(); return; }
+    addrList.innerHTML = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.className = "z-qf-addr-opt";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "z-qf-addr-btn";
+      btn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="z-qf-addr-opt-ico" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg>' +
+        '<span class="z-qf-addr-body"><strong></strong><small></small></span>' +
+        (item.zip ? '<span class="z-qf-addr-zip"></span>' : "");
+      btn.querySelector("strong").textContent = item.street;
+      btn.querySelector("small").textContent = item.sub || "Mobile & Baldwin County, AL";
+      if (item.zip) btn.querySelector(".z-qf-addr-zip").textContent = item.zip;
+      btn.addEventListener("mousedown", function (e) { e.preventDefault(); applySelectedAddress(item); });
+      btn.addEventListener("click", function () { applySelectedAddress(item); });
+      li.appendChild(btn);
+      addrList.appendChild(li);
+    });
+    addrList.hidden = false;
+    if (addrEl) addrEl.setAttribute("aria-expanded", "true");
+  }
+
+  function fetchAddressSuggestions(q) {
+    var seq = ++addrSeq;
+    var query = /\b(al|alabama|365\d\d|366\d\d)\b/i.test(q) ? q : q + " AL";
+    var url =
+      "https://photon.komoot.io/api/?q=" +
+      encodeURIComponent(query) +
+      "&lat=30.6954&lon=-88.0399&limit=6&lang=en";
+    fetch(url, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (seq !== addrSeq) return;
+        var seen = {}, list = [];
+        ((data && data.features) || []).forEach(function (f) {
+          var item = formatPhotonFeature(f);
+          if (!item) return;
+          var key = (item.street + "|" + item.sub + "|" + item.zip).toLowerCase();
+          if (seen[key]) return;
+          seen[key] = true;
+          list.push(item);
+        });
+        list.sort(function (a, b) {
+          var aAl = /\b(al|alabama|365|366)\b/i.test(a.sub + " " + a.zip) ? 0 : 1;
+          var bAl = /\b(al|alabama|365|366)\b/i.test(b.sub + " " + b.zip) ? 0 : 1;
+          return aAl - bAl;
+        });
+        renderAddrSuggestions(list.slice(0, 5));
+      })
+      .catch(function () { closeAddrList(); });
+  }
+
+  if (addrEl) {
+    addrEl.addEventListener("input", function () {
+      if (latEl) latEl.value = "";
+      if (lonEl) lonEl.value = "";
+      if (addrVerified) addrVerified.hidden = true;
+      var v = addrEl.value.trim();
+      clearTimeout(addrTimer);
+      if (v.length < 3) { closeAddrList(); return; }
+      addrTimer = setTimeout(function () { fetchAddressSuggestions(v); }, 200);
+    });
+    addrEl.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAddrList(); });
+    document.addEventListener("click", function (e) {
+      if (addrList && !addrList.hidden && !e.target.closest(".z-qf-addr-wrap")) closeAddrList();
+    });
+  }
+
+  function composeFullAddress() {
+    var st = addrEl ? addrEl.value.trim() : "";
+    var ct = cityEl ? cityEl.value.trim() : "";
+    var sta = stateEl ? stateEl.value.trim() : "AL";
+    var zp = zipEl ? zipEl.value.trim() : "";
+    if (!st && !zp) return "";
+    if (st && ct && st.toLowerCase().indexOf(ct.toLowerCase()) === -1) {
+      return st + ", " + ct + (sta ? ", " + sta : "") + (zp ? " " + zp : "");
+    }
+    if (st && zp && st.indexOf(zp) === -1) return st + ", AL " + zp;
+    return st || ("AL " + zp);
+  }
+
+  function composeSpaceSize() {
+    var beds = bedsEl ? bedsEl.value.trim() : "";
+    var baths = bathsEl ? bathsEl.value.trim() : "";
+    var sqft = sqftEl ? sqftEl.value.trim() : "";
+    var roomStr = [beds, baths].filter(Boolean).join(" / ");
+    var sqftStr = sqft ? (/sq/i.test(sqft) ? sqft : sqft + " sq ft") : "";
+    return [roomStr, sqftStr].filter(Boolean).join(" · ");
+  }
+
+  function validateStep1() {
+    var fn = firstEl ? firstEl.value.trim() : "";
+    var ln = lastEl ? lastEl.value.trim() : "";
+    var ph = phoneEl ? phoneEl.value.trim() : "";
+    var em = emailEl ? emailEl.value.trim() : "";
+    if (fn.length < 2) { showErr("Please enter your first name."); if (firstEl) firstEl.focus(); return false; }
+    if (ln.length < 1) { showErr("Please enter your last name."); if (lastEl) lastEl.focus(); return false; }
+    if (!isRealUSPhone(ph)) { showErr("Please enter a valid 10-digit US phone number."); if (phoneEl) phoneEl.focus(); return false; }
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showErr("Please enter a valid email address (or leave it blank)."); if (emailEl) emailEl.focus(); return false; }
+    return true;
+  }
+
+  function validateStep2() {
+    var svc = svcEl ? svcEl.value.trim() : "";
+    var addr = composeFullAddress();
+    if (!svc) { showErr("Please select a cleaning service above."); return false; }
+    if (addr.length < 4) { showErr("Please enter your property address (or tap a nearby match)."); if (addrEl) addrEl.focus(); return false; }
+    return true;
+  }
+
+  function populateReviewStep() {
+    var fullName = [firstEl.value.trim(), lastEl.value.trim()].filter(Boolean).join(" ");
+    var phone = phoneEl.value.trim();
+    var email = emailEl.value.trim();
+    var fullAddr = composeFullAddress();
+    var svc = svcEl.value.trim();
+    var beds = bedsEl ? bedsEl.value.trim() : "";
+    var baths = bathsEl ? bathsEl.value.trim() : "";
+    var sqft = sqftEl ? sqftEl.value.trim() : "";
+    var when = timeEl ? timeEl.value.trim() : "";
+    var freq = freqEl ? freqEl.value.trim() : "";
+    var zp = zipEl ? zipEl.value.trim() : "";
+
+    if (revName) revName.textContent = fullName;
+    if (revContact) revContact.textContent = [phone, email].filter(Boolean).join(" · ");
+    if (revProperty) revProperty.textContent = svc;
+    if (mapAddrLabel) mapAddrLabel.textContent = fullAddr || "Mobile & Baldwin County, AL";
+    if (covTag) {
+      covTag.textContent = /^36[56]\d\d$/.test(zp)
+        ? "Confirmed Zoiris Service Area · ZIP " + zp
+        : "Mobile & Baldwin County Service Area";
+    }
+
+    // Load crisp aerial satellite location map (no Street View / first-person)
+    if (mapFrame) {
+      var qText = fullAddr || "Mobile, AL";
+      var hasHouseNum = /^\d+\s/.test(qText);
+      var zoom = hasHouseNum ? 19 : 16;
+      var targetQuery = hasHouseNum
+        ? qText
+        : (latEl && lonEl && latEl.value && lonEl.value ? (latEl.value + "," + lonEl.value) : qText);
+      var nextMapUrl =
+        "https://maps.google.com/maps?q=" +
+        encodeURIComponent(targetQuery) +
+        "&t=k&z=" +
+        zoom +
+        "&ie=UTF8&iwloc=&output=embed";
+      if (nextMapUrl !== lastMapUrl) {
+        lastMapUrl = nextMapUrl;
+        mapFrame.setAttribute("src", nextMapUrl);
+      }
+      if (mapStage) mapStage.setAttribute("data-interactive", "false");
+      if (mapUnlock) {
+        mapUnlock.setAttribute("aria-pressed", "false");
+        mapUnlock.textContent = "Explore Map";
+      }
+    }
+
+    if (specChips) {
+      specChips.innerHTML = "";
+      var tags = [
+        beds,
+        baths,
+        sqft ? (/sq/i.test(sqft) ? sqft : sqft + " sq ft") : "",
+        when ? when : "",
+        freq,
+      ].filter(Boolean);
+      tags.forEach(function (t) {
+        var sp = document.createElement("span");
+        sp.className = "z-qf-spec-chip";
+        sp.textContent = t;
+        specChips.appendChild(sp);
+      });
+      specChips.hidden = tags.length === 0;
+    }
+  }
+
+  function goToStep(step) {
+    hideStatus();
+    closeAddrList();
+    currentStep = step;
+
+    panes.forEach(function (p) {
+      p.hidden = Number(p.getAttribute("data-pane")) !== step;
+    });
+    if (stepCounter) stepCounter.textContent = "0" + step + " / 03";
+    if (progressFill) progressFill.style.width = (step === 1 ? "33.33%" : step === 2 ? "66.66%" : "100%");
+
+    document.querySelectorAll(".z-qf-step").forEach(function (b) {
+      var n = Number(b.getAttribute("data-step-jump"));
+      b.setAttribute("data-active", n === step ? "true" : "false");
+      b.setAttribute("data-done", n < step ? "true" : "false");
+      if (n === step) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
+
+    if (step === 3) populateReviewStep();
+
+    // Gentle mobile anchor lock ONLY if top of card drifted off-screen (prevents jarring jumps!)
+    var card = document.getElementById("z-quote-card");
+    if (card) {
+      var rect = card.getBoundingClientRect();
+      if (rect.top < 64 || rect.top > window.innerHeight * 0.5) {
+        var y = rect.top + (window.scrollY || window.pageYOffset || 0) - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
+  }
+
+  var next1 = document.getElementById("zq-next-1");
+  var back2 = document.getElementById("zq-back-2");
+  var next2 = document.getElementById("zq-next-2");
+  var back3 = document.getElementById("zq-back-3");
+
+  if (next1) next1.addEventListener("click", function () { fireStart(); if (validateStep1()) { syncPartialLead(1); goToStep(2); } });
+  if (back2) back2.addEventListener("click", function () { goToStep(1); });
+  if (next2) next2.addEventListener("click", function () { fireStart(); if (validateStep2()) { syncPartialLead(2); goToStep(3); } });
+  if (back3) back3.addEventListener("click", function () { goToStep(2); });
+
+  if (mapUnlock && mapStage) {
+    mapUnlock.addEventListener("click", function () {
+      var next = mapStage.getAttribute("data-interactive") !== "true";
+      mapStage.setAttribute("data-interactive", next ? "true" : "false");
+      mapUnlock.setAttribute("aria-pressed", next ? "true" : "false");
+      mapUnlock.textContent = next ? "Lock Scroll" : "Explore Map";
+    });
+  }
+
+  stepBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = Number(btn.getAttribute("data-step-jump"));
+      if (target < currentStep) { goToStep(target); return; }
+      if (target === 2 && validateStep1()) { syncPartialLead(1); goToStep(2); }
+      if (target === 3 && validateStep1() && validateStep2()) { syncPartialLead(2); goToStep(3); }
     });
   });
 
@@ -94,17 +529,14 @@
     if (capBtn) capBtn.setAttribute("aria-pressed", state === "verified" ? "true" : "false");
     if (capText) capText.textContent = label;
   }
-
   function hexFromBuffer(buf) {
-    var bytes = new Uint8Array(buf);
-    var out = "";
+    var bytes = new Uint8Array(buf), out = "";
     for (var i = 0; i < bytes.length; i++) {
       var h = bytes[i].toString(16);
       out += h.length === 1 ? "0" + h : h;
     }
     return out;
   }
-
   async function solveChallenge(ch) {
     var enc = new TextEncoder();
     var maxN = Number(ch.maxnumber || 18000);
@@ -117,13 +549,12 @@
     }
     return -1;
   }
-
   async function runCaptchaVerification() {
     if (solving || (solvedCaptcha && Date.now() < solvedCaptcha.expiresAt - 15000)) return;
     fireStart();
     solving = true;
     solvedCaptcha = null;
-    if (statusBox) statusBox.hidden = true;
+    hideStatus();
     setCaptchaState("verifying", "Verifying you are human…");
     try {
       var url = form.getAttribute("data-challenge-url");
@@ -149,12 +580,7 @@
       solving = false;
     }
   }
-
-  if (capBtn) {
-    capBtn.addEventListener("click", function () {
-      runCaptchaVerification();
-    });
-  }
+  if (capBtn) capBtn.addEventListener("click", runCaptchaVerification);
 
   function resetCaptchaUI() {
     solvedCaptcha = null;
@@ -167,6 +593,7 @@
       confBox.hidden = true;
       form.hidden = false;
       resetCaptchaUI();
+      goToStep(1);
     });
   }
 
@@ -176,48 +603,45 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     fireStart();
-
-    var fd = new FormData(form);
-    var g = function (k) { return String(fd.get(k) || "").trim(); };
-    var payload = {
-      service: g("service"),
-      fullName: g("fullName"),
-      phone: g("phone"),
-      email: g("email"),
-      serviceAddress: g("serviceAddress"),
-      spaceSize: g("spaceSize"),
-      timeline: g("timeline"),
-      frequency: g("frequency"),
-      smsConsent: !!fd.get("smsConsent"),
-      website_url: g("website_url"),
-      pageUrl: window.location.href,
-      citySlug: pageMeta.city_slug,
-      language: document.documentElement.lang === "es" ? "Spanish" : "English",
-      captcha: solvedCaptcha,
-    };
-
-    if (!payload.service) return showErr("Please choose the cleaning service you are looking for.");
-    if (payload.fullName.length < 2) return showErr("Please enter your full name.");
-    if (!isRealUSPhone(payload.phone)) return showErr("Please enter a valid 10-digit US phone number.");
-    if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-      return showErr("Please enter a valid email address (or leave it blank).");
-    }
+    if (!validateStep1()) { goToStep(1); return; }
+    if (!validateStep2()) { goToStep(2); return; }
     if (!solvedCaptcha || Date.now() >= solvedCaptcha.expiresAt) {
       return showErr("Please tap the 'Verify you are human' CAPTCHA box before submitting.");
     }
 
+    var fullName = [firstEl.value.trim(), lastEl.value.trim()].filter(Boolean).join(" ");
+    var payload = {
+      service: svcEl.value.trim(),
+      fullName: fullName,
+      phone: phoneEl.value.trim(),
+      email: emailEl.value.trim(),
+      serviceAddress: composeFullAddress(),
+      spaceSize: composeSpaceSize(),
+      bedsBaths: [bedsEl.value.trim(), bathsEl.value.trim()].filter(Boolean).join(" / "),
+      approxSqFt: sqftEl.value.trim(),
+      timeline: timeEl ? timeEl.value.trim() : "",
+      frequency: freqEl ? freqEl.value.trim() : "",
+      smsConsent: !!(document.getElementById("zq-consent") && document.getElementById("zq-consent").checked),
+      website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
+      pageUrl: window.location.href,
+      citySlug: pageMeta.city_slug,
+      language: document.documentElement.lang === "es" ? "Spanish" : "English",
+      contactId: partialSession.contactId,
+      opportunityId: partialSession.opportunityId,
+      partialTaskId: partialSession.partialTaskId,
+      captcha: solvedCaptcha,
+    };
+
     if (submitBtn) submitBtn.disabled = true;
     if (submitLbl) submitLbl.textContent = "Sending…";
-    if (statusBox) statusBox.hidden = true;
+    hideStatus();
 
     fetch(form.getAttribute("action"), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
     })
-      .then(function (r) {
-        return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
-      })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
       .then(function (res) {
         if (res.ok && res.data && res.data.ok) {
           fireSubmit();
@@ -225,12 +649,12 @@
             var tEl = document.getElementById("zq-confirm-title");
             var sEl = document.getElementById("zq-confirm-sub");
             var uEl = document.getElementById("zq-confirm-steps");
-            if (tEl) tEl.textContent = "You're All Set, " + payload.fullName.split(" ")[0] + "!";
+            if (tEl) tEl.textContent = "You're All Set, " + firstEl.value.trim() + "!";
             if (sEl) sEl.textContent = res.data.message || "We received your personalized quote request.";
             if (uEl) {
               uEl.innerHTML = "";
               [
-                "✓ Your " + payload.service + " request is with our Zoiris team",
+                "✓ Your " + payload.service + " request for " + payload.serviceAddress + " is with our Zoiris team",
                 res.data.aurora && res.data.aurora.smsSent
                   ? "✓ Aurora just sent a personalized message to " + payload.phone
                   : "✓ A team member will reach out to " + payload.phone + " shortly",
@@ -245,9 +669,19 @@
             confBox.hidden = false;
           }
           form.reset();
+          if (cityEl) cityEl.value = "";
+          if (latEl) latEl.value = "";
+          if (lonEl) lonEl.value = "";
+          if (addrVerified) addrVerified.hidden = true;
+          lastMapUrl = "";
+          if (mapFrame) mapFrame.setAttribute("src", "about:blank");
+          partialSession = { contactId: "", opportunityId: "", partialTaskId: "", lastSig1: "", lastSig2: "" };
+          form.querySelectorAll("[data-counter]").forEach(function (w) { if (w._reset) w._reset(); });
           form.querySelectorAll("[data-pill-val]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-          form.querySelectorAll('input[type="hidden"]').forEach(function (h) { h.value = ""; });
-          if (presetOpt) svcSel.value = presetOpt.value;
+          if (timeEl) timeEl.value = "";
+          if (freqEl) freqEl.value = "";
+          syncServiceTiles(presetOpt ? presetOpt.value : "");
+          if (presetOpt) svcEl.value = presetOpt.value;
           resetCaptchaUI();
         } else {
           if (res.status === 403) resetCaptchaUI();
@@ -259,7 +693,7 @@
       })
       .finally(function () {
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLbl) submitLbl.textContent = "Get my free quote →";
+        if (submitLbl) submitLbl.textContent = "Request My Personalized Quote →";
       });
   });
 })();

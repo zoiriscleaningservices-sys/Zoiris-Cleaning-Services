@@ -5,6 +5,9 @@
     "api/quote.js": {
       "maxDuration": 25
     },
+    "api/partial-lead.js": {
+      "maxDuration": 15
+    },
     "api/challenge.js": {
       "maxDuration": 10
     }

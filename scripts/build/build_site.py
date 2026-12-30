@@ -949,7 +949,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         else:
             scat = "pages"
             ptype = "home" if url_p == "/" else "core_page"
-        inc_quote = url_p not in ("/privacy/", "/terms/")
+        inc_quote = True
         write_page(
             url_path=url_p,
             title=rec["title"],

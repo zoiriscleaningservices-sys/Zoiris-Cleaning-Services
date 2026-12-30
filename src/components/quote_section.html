@@ -1,26 +1,26 @@
 <section id="quote" data-surface="dark" aria-labelledby="quote-heading" class="z-quote-finale relative scroll-mt-20 overflow-x-clip bg-[#131830] py-16 text-white sm:py-24">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-    <div class="absolute top-0 left-1/2 h-[420px] w-[760px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(75,57,184,0.28),rgba(56,189,248,0.12)_50%,transparent_72%)] blur-3xl"></div>
+    <div class="z-qf-ambient-glow"></div>
   </div>
   <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-      <div class="min-w-0 text-center lg:col-span-5 lg:text-left">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="min-w-0 text-center lg:col-span-5 lg:pt-2 lg:text-left">
         <p class="inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-[0.22em] text-[#38BDF8] uppercase lg:justify-start">
           <svg viewBox="0 0 24 24" fill="currentColor" class="size-3" aria-hidden="true"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"></path></svg>
           <span>Personalized Cleaning Estimate</span>
         </p>
-        <h2 id="quote-heading" class="mt-4 break-words font-display text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-white sm:text-5xl">LET'S MAKE YOUR SPACE FEEL NEW AGAIN.</h2>
-        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base lg:mx-0">Share your property details and cleaning goals through our official estimate form, or reach our Mobile &amp; Baldwin County team directly by phone or email. Contract-free scheduling in English &amp; Español.</p>
+        <h2 id="quote-heading" class="mt-4 break-words font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-5xl">LET'S MAKE YOUR SPACE FEEL NEW AGAIN.</h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base lg:mx-0">Share your space in three effortless steps and our Mobile &amp; Baldwin County team will prepare a personalized, contract-free estimate in English or Español.</p>
 
         <div class="mt-7 space-y-3 text-left">
-          <a href="tel:+12512202515" data-cta-loc="quote_call" class="flex items-center justify-between rounded-2xl border border-white/14 bg-white/[0.05] px-5 py-4 transition-colors hover:border-[#38BDF8]/65 hover:bg-white/[0.08]">
+          <a href="tel:+12512202515" data-cta-loc="quote_call" class="flex items-center justify-between rounded-2xl border border-white/14 bg-white/[0.045] px-5 py-4 transition-colors hover:border-[#38BDF8]/65 hover:bg-white/[0.08]">
             <div>
               <p class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#38BDF8] uppercase">Call Direct · English &amp; Español</p>
               <p class="mt-1 font-mono text-base font-semibold text-white">(251) 220-2515</p>
             </div>
             <span class="rounded-full bg-[#4B39B8]/40 px-3 py-1 font-mono text-[11px] text-[#BAE6FD]">Call Now →</span>
           </a>
-          <a href="mailto:zoiriscleaningservices@gmail.com" data-cta-loc="quote_email" class="flex items-center justify-between rounded-2xl border border-white/14 bg-white/[0.05] px-5 py-4 transition-colors hover:border-[#7C3AED]/65 hover:bg-white/[0.08]">
+          <a href="mailto:zoiriscleaningservices@gmail.com" data-cta-loc="quote_email" class="flex items-center justify-between rounded-2xl border border-white/14 bg-white/[0.045] px-5 py-4 transition-colors hover:border-[#7C3AED]/65 hover:bg-white/[0.08]">
             <div class="min-w-0">
               <p class="font-mono text-[10px] font-semibold tracking-[0.18em] text-purple-300 uppercase">Email Directly</p>
               <p class="mt-1 truncate font-mono text-sm font-semibold text-white">zoiriscleaningservices@gmail.com</p>
@@ -35,20 +35,119 @@
       </div>
 
       <div class="min-w-0 lg:col-span-7">
-        <div class="z-qf-card">
-          <div class="z-qf-head">
-            <p class="z-qf-eyebrow">ZOIRIS CLEANING SERVICES</p>
-            <h3 class="z-qf-title">Get a free quote</h3>
-            <p class="z-qf-sub">Tell us about your space — our team will reach out right away with a personalized quote.</p>
+        <div id="z-quote-card" class="z-qf-surface">
+          <div class="z-qf-rail" aria-hidden="true">
+            <div id="zq-progress-fill" class="z-qf-rail-fill" style="width:33.33%"></div>
           </div>
 
-          <form id="z-quote-form" class="z-qf-form" action="https://zoiris-quote-api.vercel.app/api/quote" data-challenge-url="https://zoiris-quote-api.vercel.app/api/challenge" method="post" novalidate>
-            <div class="z-qf-row">
-              <div class="z-qf-field">
-                <label for="zq-service" class="z-qf-label">What are you looking for? <span class="z-qf-req" aria-hidden="true">*</span></label>
-                <div class="z-qf-select-wrap">
-                  <select id="zq-service" name="service" class="z-qf-input z-qf-select" required>
-                    <option value="" disabled selected>Choose a service</option>
+          <div class="z-qf-inner">
+            <div class="z-qf-head">
+              <div class="z-qf-head-top">
+                <p class="z-qf-eyebrow">
+                  <span class="z-qf-live-dot" aria-hidden="true"></span>
+                  <span>Direct Estimate Concierge</span>
+                </p>
+                <span id="zq-step-counter" class="z-qf-step-badge">01 / 03</span>
+              </div>
+
+              <div class="z-qf-steps" role="tablist" aria-label="Estimate steps">
+                <button type="button" class="z-qf-step" data-step-jump="1" data-active="true" aria-current="step">
+                  <span class="z-qf-step-idx">01</span>
+                  <span>Contact</span>
+                </button>
+                <button type="button" class="z-qf-step" data-step-jump="2" data-active="false">
+                  <span class="z-qf-step-idx">02</span>
+                  <span>Your Space</span>
+                </button>
+                <button type="button" class="z-qf-step" data-step-jump="3" data-active="false">
+                  <span class="z-qf-step-idx">03</span>
+                  <span>Confirm</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="z-quote-form" class="z-qf-form" action="https://zoiris-quote-api.vercel.app/api/quote" data-partial-url="https://zoiris-quote-api.vercel.app/api/partial-lead" data-challenge-url="https://zoiris-quote-api.vercel.app/api/challenge" method="post" novalidate>
+              <div class="z-qf-hp" aria-hidden="true">
+                <label for="zq-website">Website</label>
+                <input id="zq-website" name="website_url" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- STEP 1: Contact Information -->
+              <div class="z-qf-pane" data-pane="1">
+                <div class="z-qf-pane-head">
+                  <h3 class="z-qf-pane-title">Who should we prepare this quote for?</h3>
+                  <p class="z-qf-pane-sub">Takes under a minute — private, contract-free, and tailored to your exact space.</p>
+                </div>
+
+                <div class="z-qf-row">
+                  <div class="z-qf-field">
+                    <label for="zq-first" class="z-qf-label">First name <span class="z-qf-req" aria-hidden="true">*</span></label>
+                    <input id="zq-first" name="firstName" type="text" autocomplete="given-name" placeholder="First name" class="z-qf-input" required>
+                  </div>
+                  <div class="z-qf-field">
+                    <label for="zq-last" class="z-qf-label">Last name <span class="z-qf-req" aria-hidden="true">*</span></label>
+                    <input id="zq-last" name="lastName" type="text" autocomplete="family-name" placeholder="Last name" class="z-qf-input" required>
+                  </div>
+                </div>
+
+                <div class="z-qf-row">
+                  <div class="z-qf-field">
+                    <label for="zq-phone" class="z-qf-label">Phone number <span class="z-qf-req" aria-hidden="true">*</span></label>
+                    <input id="zq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(251) 555-0123" class="z-qf-input" required>
+                  </div>
+                  <div class="z-qf-field">
+                    <label for="zq-email" class="z-qf-label">Email <span class="z-qf-opt">optional</span></label>
+                    <input id="zq-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" class="z-qf-input">
+                  </div>
+                </div>
+
+                <div class="z-qf-safe-bar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="z-qf-safe-ico" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                  <span>Your contact details stay strictly with Zoiris Cleaning Services LLC — never sold or shared for marketing. By continuing, you agree to our <a href="/privacy/" target="_blank" rel="noopener" class="z-qf-link">Privacy Policy</a> &amp; <a href="/terms/" target="_blank" rel="noopener" class="z-qf-link">Terms of Service</a>.</span>
+                </div>
+
+                <div class="z-qf-nav">
+                  <button type="button" id="zq-next-1" class="z-qf-submit">Continue to Your Space →</button>
+                </div>
+              </div>
+
+              <!-- STEP 2: Service + Nearby Address Autocomplete + Room Steppers & Timing -->
+              <div class="z-qf-pane" data-pane="2" hidden>
+                <div class="z-qf-pane-head">
+                  <h3 class="z-qf-pane-title">Tell us about your space</h3>
+                  <p class="z-qf-pane-sub">Pick your cleaning type and start typing your address to confirm coverage.</p>
+                </div>
+
+                <div class="z-qf-field">
+                  <span class="z-qf-label">Service needed <span class="z-qf-req" aria-hidden="true">*</span></span>
+                  <div class="z-qf-svc-grid" role="group" aria-label="Primary cleaning services">
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="House Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+                      <span>House Clean</span>
+                    </button>
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="Deep Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><path d="M19 3v3M20.5 4.5h-3"></path></svg>
+                      <span>Deep Clean</span>
+                    </button>
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="Move-In / Move-Out Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+                      <span>Move-In / Out</span>
+                    </button>
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="Airbnb & Vacation Rental Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><circle cx="8" cy="14" r="4"></circle><path d="M11 11l8-8"></path><path d="M16 6l2.5 2.5"></path><path d="M19 3l2 2"></path></svg>
+                      <span>Airbnb Turn</span>
+                    </button>
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="Commercial & Office Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"></path></svg>
+                      <span>Commercial</span>
+                    </button>
+                    <button type="button" class="z-qf-svc-tile" data-svc-tile="Window Cleaning">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" class="z-qf-svc-svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"></rect><path d="M12 4v16M4 12h16"></path></svg>
+                      <span>Windows</span>
+                    </button>
+                  </div>
+                  <select id="zq-service" name="service" class="z-qf-input z-qf-select z-qf-svc-more" aria-label="All 18 cleaning services" required>
+                    <option value="" disabled selected>Or select from all 18 Zoiris services…</option>
                     <option value="House Cleaning" data-slug="house-cleaning">House Cleaning</option>
                     <option value="Recurring Maid Service" data-slug="maid-service">Recurring Maid Service</option>
                     <option value="Deep Cleaning" data-slug="deep-cleaning">Deep Cleaning</option>
@@ -69,101 +168,179 @@
                     <option value="Eco-Friendly Green Cleaning" data-slug="green-eco-friendly-cleaning">Eco-Friendly Green Cleaning</option>
                   </select>
                 </div>
-              </div>
-              <div class="z-qf-field">
-                <label for="zq-name" class="z-qf-label">Full name <span class="z-qf-req" aria-hidden="true">*</span></label>
-                <input id="zq-name" name="fullName" type="text" autocomplete="name" placeholder="Your full name" class="z-qf-input" required>
-              </div>
-            </div>
 
-            <div class="z-qf-row">
-              <div class="z-qf-field">
-                <label for="zq-phone" class="z-qf-label">Phone number <span class="z-qf-req" aria-hidden="true">*</span></label>
-                <input id="zq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(251) 555-0123" class="z-qf-input" required>
-              </div>
-              <div class="z-qf-field">
-                <label for="zq-email" class="z-qf-label">Email <span class="z-qf-opt">(optional)</span></label>
-                <input id="zq-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" class="z-qf-input">
-              </div>
-            </div>
+                <div class="z-qf-row z-qf-row-addr">
+                  <div class="z-qf-field z-qf-addr-wrap">
+                    <label for="zq-address" class="z-qf-label">Property address <span class="z-qf-req" aria-hidden="true">*</span></label>
+                    <div class="z-qf-addr-input-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="z-qf-addr-svg" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg>
+                      <input id="zq-address" name="streetAddress" type="text" autocomplete="off" placeholder="Start typing street address…" class="z-qf-input z-qf-input-pin" aria-autocomplete="list" aria-controls="zq-addr-list" aria-expanded="false" required>
+                    </div>
+                    <ul id="zq-addr-list" class="z-qf-addr-list" role="listbox" hidden></ul>
+                    <p id="zq-addr-verified" class="z-qf-addr-verified" hidden></p>
+                  </div>
+                  <div class="z-qf-field">
+                    <label for="zq-zip" class="z-qf-label">ZIP <span class="z-qf-opt">auto</span></label>
+                    <input id="zq-zip" name="zipCode" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" placeholder="36602" class="z-qf-input">
+                  </div>
+                </div>
+                <input id="zq-city" name="city" type="hidden" value="">
+                <input id="zq-state" name="state" type="hidden" value="AL">
+                <input id="zq-lat" name="lat" type="hidden" value="">
+                <input id="zq-lon" name="lon" type="hidden" value="">
 
-            <div class="z-qf-row">
-              <div class="z-qf-field">
-                <label for="zq-address" class="z-qf-label">Service address <span class="z-qf-opt">(optional)</span></label>
-                <input id="zq-address" name="serviceAddress" type="text" autocomplete="street-address" placeholder="Street, city, ZIP" class="z-qf-input">
-              </div>
-              <div class="z-qf-field">
-                <label for="zq-size" class="z-qf-label">Beds/baths or sq ft <span class="z-qf-opt">(optional)</span></label>
-                <input id="zq-size" name="spaceSize" type="text" placeholder="e.g. 3 bed / 2 bath · 2000 sq ft" class="z-qf-input">
-              </div>
-            </div>
+                <div class="z-qf-row-3">
+                  <div class="z-qf-field">
+                    <span class="z-qf-label">Bedrooms</span>
+                    <input id="zq-beds" name="bedrooms" type="hidden" value="">
+                    <div class="z-qf-counter" data-counter="zq-beds" data-unit="Bed" data-min="0" data-max="8">
+                      <button type="button" class="z-qf-cnt-btn" data-delta="-1" aria-label="Decrease bedrooms">−</button>
+                      <span class="z-qf-cnt-val">—</span>
+                      <button type="button" class="z-qf-cnt-btn" data-delta="1" aria-label="Increase bedrooms">+</button>
+                    </div>
+                  </div>
+                  <div class="z-qf-field">
+                    <span class="z-qf-label">Bathrooms</span>
+                    <input id="zq-baths" name="bathrooms" type="hidden" value="">
+                    <div class="z-qf-counter" data-counter="zq-baths" data-unit="Bath" data-min="0" data-max="7">
+                      <button type="button" class="z-qf-cnt-btn" data-delta="-1" aria-label="Decrease bathrooms">−</button>
+                      <span class="z-qf-cnt-val">—</span>
+                      <button type="button" class="z-qf-cnt-btn" data-delta="1" aria-label="Increase bathrooms">+</button>
+                    </div>
+                  </div>
+                  <div class="z-qf-field">
+                    <label for="zq-sqft" class="z-qf-label">Approx sq ft</label>
+                    <input id="zq-sqft" name="approxSqFt" type="text" inputmode="numeric" placeholder="e.g. 2000" class="z-qf-input">
+                  </div>
+                </div>
 
-            <div class="z-qf-row">
-              <div class="z-qf-field">
-                <span class="z-qf-label">When? <span class="z-qf-opt">(optional)</span></span>
-                <input id="zq-timeline" name="timeline" type="hidden" value="">
-                <div class="z-qf-pills" data-pill-target="zq-timeline">
-                  <button type="button" class="z-qf-pill" data-pill-val="ASAP">ASAP</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="This Week">This Week</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="Next Week">Next Week</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="Flexible">Flexible</button>
+                <div class="z-qf-row">
+                  <div class="z-qf-field">
+                    <span class="z-qf-label">When? <span class="z-qf-opt">optional</span></span>
+                    <input id="zq-timeline" name="timeline" type="hidden" value="">
+                    <div class="z-qf-pills" data-pill-target="zq-timeline">
+                      <button type="button" class="z-qf-pill" data-pill-val="ASAP">ASAP</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="This Week">This Week</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="Next Week">Next Week</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="Flexible">Flexible</button>
+                    </div>
+                  </div>
+                  <div class="z-qf-field">
+                    <span class="z-qf-label">Frequency <span class="z-qf-opt">optional</span></span>
+                    <input id="zq-freq" name="frequency" type="hidden" value="">
+                    <div class="z-qf-pills" data-pill-target="zq-freq">
+                      <button type="button" class="z-qf-pill" data-pill-val="One-Time">One-Time</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="Weekly">Weekly</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="Bi-Weekly">Bi-Weekly</button>
+                      <button type="button" class="z-qf-pill" data-pill-val="Monthly">Monthly</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="z-qf-safe-bar z-qf-safe-bar--compact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="z-qf-safe-ico" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                  <span>Your address &amp; property details are used solely to verify local coverage and prepare your custom estimate. <a href="/privacy/" target="_blank" rel="noopener" class="z-qf-link">Privacy Policy</a> · <a href="/terms/" target="_blank" rel="noopener" class="z-qf-link">Terms of Service</a>.</span>
+                </div>
+
+                <div class="z-qf-nav z-qf-nav-split">
+                  <button type="button" id="zq-back-2" class="z-qf-back">← Back</button>
+                  <button type="button" id="zq-next-2" class="z-qf-submit">Review My Estimate →</button>
                 </div>
               </div>
-              <div class="z-qf-field">
-                <span class="z-qf-label">Frequency <span class="z-qf-opt">(optional)</span></span>
-                <input id="zq-freq" name="frequency" type="hidden" value="">
-                <div class="z-qf-pills" data-pill-target="zq-freq">
-                  <button type="button" class="z-qf-pill" data-pill-val="One-Time">One-Time</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="Weekly">Weekly</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="Bi-Weekly">Bi-Weekly</button>
-                  <button type="button" class="z-qf-pill" data-pill-val="Monthly">Monthly</button>
+
+              <!-- STEP 3: Integrated Concierge Summary + Coverage Badge + CAPTCHA + Instant Submit -->
+              <div class="z-qf-pane" data-pane="3" hidden>
+                <div class="z-qf-pane-head">
+                  <h3 class="z-qf-pane-title">Confirm your request</h3>
+                  <p class="z-qf-pane-sub">Review your details below — we'll follow up promptly with your personalized quote.</p>
                 </div>
+
+                <div id="zq-coverage-banner" class="z-qf-map-card">
+                  <div id="zq-map-stage" class="z-qf-map-stage" data-interactive="false">
+                    <iframe id="zq-map-frame" class="z-qf-map-frame" title="Aerial satellite location map of your property" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="z-qf-map-vignette" aria-hidden="true"></div>
+                    <div class="z-qf-map-hud">
+                      <span class="z-qf-map-chip">
+                        <span class="z-qf-live-dot" aria-hidden="true"></span>
+                        <span>Aerial Property View</span>
+                      </span>
+                      <button type="button" id="zq-map-unlock" class="z-qf-map-toggle" aria-pressed="false">Explore Map</button>
+                    </div>
+                  </div>
+                  <div class="z-qf-cov-strip">
+                    <div class="z-qf-cov-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"></path><path d="M9.5 10.5l1.7 1.7 3.5-3.5"></path></svg>
+                    </div>
+                    <div class="z-qf-cov-body">
+                      <p id="zq-cov-tag" class="z-qf-cov-tag">Active Zoiris Service Area</p>
+                      <p id="zq-map-addr-label" class="z-qf-cov-addr"></p>
+                    </div>
+                    <button type="button" class="z-qf-edit-link" data-step-jump="2">Edit</button>
+                  </div>
+                </div>
+
+                <div class="z-qf-review">
+                  <div class="z-qf-review-sec">
+                    <div class="z-qf-review-head">
+                      <span>Contact</span>
+                      <button type="button" class="z-qf-edit-link" data-step-jump="1">Edit</button>
+                    </div>
+                    <p id="zq-rev-name" class="z-qf-review-val"></p>
+                    <p id="zq-rev-contact" class="z-qf-review-meta"></p>
+                  </div>
+                  <div class="z-qf-review-sec">
+                    <div class="z-qf-review-head">
+                      <span>Cleaning Plan</span>
+                      <button type="button" class="z-qf-edit-link" data-step-jump="2">Edit</button>
+                    </div>
+                    <p id="zq-rev-property" class="z-qf-review-val"></p>
+                    <div id="zq-spec-chips" class="z-qf-spec-chips"></div>
+                  </div>
+                </div>
+
+                <div id="zq-captcha" class="z-qf-captcha" data-state="idle">
+                  <button id="zq-captcha-btn" type="button" class="z-qf-captcha-btn" aria-pressed="false">
+                    <span id="zq-captcha-box" class="z-qf-captcha-box" aria-hidden="true"></span>
+                    <span id="zq-captcha-text" class="z-qf-captcha-label">Verify you are human <span class="z-qf-req">*</span></span>
+                  </button>
+                  <div class="z-qf-captcha-brand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="z-qf-captcha-shield"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                    <span>Anti-Spam<br>CAPTCHA</span>
+                  </div>
+                </div>
+
+                <label for="zq-consent" class="z-qf-consent">
+                  <input id="zq-consent" name="smsConsent" type="checkbox" class="z-qf-checkbox">
+                  <span class="z-qf-consent-text">By checking this box, I consent to receive conversational and service-related SMS messages from Zoiris Cleaning Services LLC at the phone number provided regarding my quote, scheduling, appointment confirmations, and customer support. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Mobile opt-in data is never shared or sold to third parties for marketing. See our <a href="/privacy/" target="_blank" rel="noopener" class="z-qf-link">Privacy Policy</a> &amp; <a href="/terms/" target="_blank" rel="noopener" class="z-qf-link">Terms of Service</a>.</span>
+                </label>
+
+                <div class="z-qf-nav z-qf-nav-split">
+                  <button type="button" id="zq-back-3" class="z-qf-back">← Back</button>
+                  <button id="zq-submit" type="submit" class="z-qf-submit">
+                    <span class="z-qf-submit-label">Request My Personalized Quote →</span>
+                  </button>
+                </div>
+
+                <p class="z-qf-legal-foot">Protected by anti-spam verification · By submitting this request, you acknowledge our <a href="/privacy/" target="_blank" rel="noopener" class="z-qf-link">Privacy Policy</a> &amp; <a href="/terms/" target="_blank" rel="noopener" class="z-qf-link">Terms of Service</a>.</p>
               </div>
-            </div>
 
-            <div class="z-qf-hp" aria-hidden="true">
-              <label for="zq-website">Website</label>
-              <input id="zq-website" name="website_url" type="text" tabindex="-1" autocomplete="off">
-            </div>
+              <div id="zq-status" class="z-qf-status" role="status" aria-live="polite" hidden></div>
+            </form>
 
-            <div id="zq-captcha" class="z-qf-captcha" data-state="idle">
-              <button id="zq-captcha-btn" type="button" class="z-qf-captcha-btn" aria-pressed="false">
-                <span id="zq-captcha-box" class="z-qf-captcha-box" aria-hidden="true"></span>
-                <span id="zq-captcha-text" class="z-qf-captcha-label">Verify you are human <span class="z-qf-req">*</span></span>
-              </button>
-              <div class="z-qf-captcha-brand" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="z-qf-captcha-shield"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
-                <span>Anti-Spam<br>CAPTCHA</span>
+            <div id="zq-confirm" class="z-qf-confirm" hidden>
+              <div class="z-qf-confirm-badge" aria-hidden="true">✓</div>
+              <h4 id="zq-confirm-title" class="z-qf-confirm-title">Quote Request Received</h4>
+              <p id="zq-confirm-sub" class="z-qf-confirm-sub"></p>
+              <ul id="zq-confirm-steps" class="z-qf-confirm-steps"></ul>
+              <div class="z-qf-confirm-actions">
+                <a href="tel:+12512202515" data-cta-loc="quote_confirm_call" class="z-qf-submit z-qf-confirm-call">Call Now · (251) 220-2515</a>
+                <button id="zq-reset-btn" type="button" class="z-qf-reset">Submit another request</button>
               </div>
-            </div>
-
-            <label for="zq-consent" class="z-qf-consent">
-              <input id="zq-consent" name="smsConsent" type="checkbox" class="z-qf-checkbox">
-              <span class="z-qf-consent-text">By checking this box, I agree to receive text messages from Zoiris Cleaning Services LLC regarding my quote, scheduling, and customer support. Msg &amp; data rates may apply. Reply STOP to opt out. See <a href="/terms/" class="z-qf-link">Terms</a> &amp; <a href="/privacy/" class="z-qf-link">Privacy Policy</a>.</span>
-            </label>
-
-            <div id="zq-status" class="z-qf-status" role="status" aria-live="polite" hidden></div>
-
-            <button id="zq-submit" type="submit" class="z-qf-submit">
-              <span class="z-qf-submit-label">Get my free quote →</span>
-            </button>
-
-            <p class="z-qf-call">Prefer to talk? <a href="tel:+12512202515" data-cta-loc="quote_form_phone" class="z-qf-call-link">Call (251) 220-2515</a> · <span class="z-qf-muted">We never sell your number.</span></p>
-          </form>
-
-          <div id="zq-confirm" class="z-qf-confirm" hidden>
-            <div class="z-qf-confirm-badge" aria-hidden="true">✓</div>
-            <h4 id="zq-confirm-title" class="z-qf-confirm-title">Quote Request Received!</h4>
-            <p id="zq-confirm-sub" class="z-qf-confirm-sub"></p>
-            <ul id="zq-confirm-steps" class="z-qf-confirm-steps"></ul>
-            <div class="z-qf-confirm-actions">
-              <a href="tel:+12512202515" data-cta-loc="quote_confirm_call" class="z-qf-submit z-qf-confirm-call">Call Now · (251) 220-2515</a>
-              <button id="zq-reset-btn" type="button" class="z-qf-reset">Submit another request</button>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <script src="/assets/js/zoiris-quote.js" defer></script>
+  <script src="/assets/js/zoiris-quote.js?v=3.2" defer></script>
 </section>

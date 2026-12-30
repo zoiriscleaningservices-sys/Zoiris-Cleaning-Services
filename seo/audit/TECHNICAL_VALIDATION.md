@@ -1,5 +1,5 @@
 # 25-Point Automated SEO Technical Validation Report
-**Last Automated Gate Execution:** `2026-12-30 04:21:20 UTC`
+**Last Automated Gate Execution:** `2026-12-30 05:21:24 UTC`
 **Overall Build Verdict:** **100% PASS (33 / 33 Checks Passed)**
 
 | # | Quality Gate Check | Status | Verified Build Evidence |
@@ -21,12 +21,12 @@
 | 15 | Robots.txt Configuration | **PASS** | Allows public site, declares /sitemap-index.xml, does not advertise private paths |
 | 16 | Mobile Usability & Viewport | **PASS** | 100% responsive viewport + mobile drawer + thumb CTA bar |
 | 17 | Image Optimization & Alt Attributes | **PASS** | 100% valid WebP/asset paths & alt attributes |
-| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 20.06 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
+| 18 | Performance & Minimal Client JS Budget | **PASS** | Single progressive JS bundle: 21.41 KB (down from ~2,210 KB Next.js/MapLibre chunks) |
 | 19 | Hub-and-Spoke Internal Linking | **PASS** | All 1324 indexable pages linked in logical hierarchy |
 | 20 | Accidental Orphan Pages | **PASS** | 0 orphan indexable pages |
 | 21 | Redirect Integrity (1-Hop, 0 Chains, 0 Dead Targets) | **PASS** | All 170 curated legacy redirects resolve in 1 hop to live HTTP-200 pages |
-| 22 | Contact Link Functionality (Call & Email Only; Zero WhatsApp/SMS) | **PASS** | 100% of 1322 commercial pages expose tel: and mailto: with 0 WhatsApp/SMS promos |
-| 23 | GoHighLevel Direct Quote Form Integrity | **PASS** | Native GoHighLevel quote form (z-quote-form -> zoiris-quote-api) verified on all 1322 commercial pages |
+| 22 | Contact Link Functionality (Call & Email Only; Zero WhatsApp/SMS) | **PASS** | 100% of 1324 commercial pages expose tel: and mailto: with 0 WhatsApp/SMS promos |
+| 23 | GoHighLevel Direct Quote Form Integrity | **PASS** | Native GoHighLevel quote form (z-quote-form -> zoiris-quote-api) verified on all 1324 commercial pages |
 | 24 | GA4 / dataLayer Conversion Event Tracking | **PASS** | All 5 zero-PII conversion events verified in zoiris.js (click_to_call, email_click, form_start, form_submit, quote_request) |
 | 25 | Business Fact, Zero-Price & Zero-Hours Gate | **PASS** | 0 prices ($), 0 operating hours/windows, 0 unverified claims, 100% NAP consistency |
 | 26 | Publication Quality Gate (indexable pages score >= 85 or owner-approved) | **PASS** | 1324 indexable pages all >= 85; 0 live pages held noindex pending review |
@@ -34,6 +34,6 @@
 | 28 | Service Eligibility (every indexable service page uses a VERIFIED_OFFERED service) | **PASS** | All service pages map to verified services |
 | 29 | Keyword Cannibalization (one indexable page per intent key) | **PASS** | 0 indexable pages share an intent key |
 | 30 | DOM Integrity (no duplicate element IDs, single quote section & form mount) | **PASS** | 1324 pages clean |
-| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=20544B; all images sized |
+| 31 | Performance Budget (CWV proxy: HTML<=300KB, CSS<=130KB, JS<=30KB, sized images) | **PASS** | css=99138B js=21919B; all images sized |
 | 32 | GA4 Delivery Tag Present | **PASS** | BLOCKED_EXTERNAL: no GA4 Measurement ID provided by owner - dataLayer events only (not counted as delivered) |
 | 33 | Analytics PII Safety (event payload keys whitelisted; no form values) | **PASS** | payload keys=['city_slug', 'event', 'organic_landing_page', 'page_path', 'page_type', 'referrer_host', 'service_slug'] extras=['cta_location', 'form_id'] |
