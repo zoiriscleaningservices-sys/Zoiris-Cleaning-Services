@@ -950,10 +950,92 @@ section[aria-label="Service Highlights"] {
   filter: drop-shadow(0 1px 1px rgba(15, 18, 42, 0.25));
 }
 
-/* Sticky mobile conversion bar safe clearance */
+/* Sticky mobile conversion bar safe clearance + Native App Mobile Feel */
+html {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body {
+  overscroll-behavior-y: none;
+}
 @media (max-width: 1023px) {
   body.has-mobile-cta-bar {
     padding-bottom: 5.5rem;
+  }
+  #z-site-header {
+    padding-top: max(0.55rem, env(safe-area-inset-top)) !important;
+    padding-bottom: 0.45rem !important;
+  }
+  #z-primary-nav {
+    box-shadow: 0 8px 24px -10px rgba(42, 34, 96, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  a:active, button:active {
+    transition-duration: 0.08s;
+  }
+  #z-mobile-drawer {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #z-mobile-drawer nav > a,
+  #z-mobile-drawer details.z-drawer-dd {
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px -8px rgba(42, 34, 96, 0.14);
+  }
+}
+@media (max-width: 767px) {
+  /* Native App-Like First-Screen Fit on iPhone Safari (664px–844px) — Zero Overlap with 3D Dock */
+  #home {
+    min-height: 100svh !important;
+    padding-top: calc(4.35rem + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(5.85rem + env(safe-area-inset-bottom)) !important;
+    justify-content: center !important;
+  }
+  #home .z-hero-logo-float {
+    height: 2.95rem !important;
+    width: auto !important;
+  }
+  #home > div:last-of-type > p:first-of-type {
+    margin-top: 0.55rem !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.18em !important;
+  }
+  #home h1 {
+    margin-top: 0.45rem !important;
+    font-size: 1.92rem !important;
+    line-height: 1.04 !important;
+  }
+  #home h1 + div {
+    margin-top: 0.6rem !important;
+    width: 4.5rem !important;
+  }
+  #home h1 + div + p {
+    margin-top: 0.6rem !important;
+    font-size: 0.855rem !important;
+    line-height: 1.48 !important;
+    max-width: 21.5rem !important;
+  }
+  #home a[href="#reviews"] {
+    margin-top: 0.7rem !important;
+  }
+  #home a[href="#reviews"] + div {
+    margin-top: 0.85rem !important;
+    gap: 0.6rem !important;
+  }
+  #home a[href="#quote"] {
+    padding: 0.82rem 1.7rem !important;
+    font-size: 11px !important;
+  }
+  #home a[href^="tel:"],
+  #home a[href="#services"] {
+    min-height: 36px !important;
+    padding: 0.35rem 0.9rem !important;
+    font-size: 11px !important;
+  }
+  /* Inner Page Heroes: Clean Safe Clearance Above 3D Floating Mobile Dock */
+  #top {
+    min-height: auto !important;
+    padding-top: calc(5.25rem + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom)) !important;
   }
 }
 

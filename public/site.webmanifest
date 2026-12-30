@@ -1,0 +1,24 @@
+{
+  "name": "Zoiris Cleaning Services",
+  "short_name": "Zoiris",
+  "description": "Residential, commercial, exterior & car detailing services across Mobile & Baldwin County, Alabama.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#E9ECF6",
+  "theme_color": "#4835B5",
+  "icons": [
+    {
+      "src": "/images/zoiris-logo-96.webp",
+      "sizes": "96x96",
+      "type": "image/webp"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
