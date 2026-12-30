@@ -174,7 +174,7 @@ def extended_checks(dist_dir, content_pages, all_dist_paths):
         raw = p["raw"]
         ids = re.findall(r'\sid="([^"]+)"', raw)
         dup = [i for i, c in Counter(ids).items() if c > 1]
-        if dup or raw.count('id="quote"') > 1 or raw.count("z-lc-mount") > 1:
+        if dup or raw.count('id="quote"') > 1 or raw.count('id="z-quote-form"') > 1:
             dom_bad.append(f"{p['url_path']} dup_ids={dup[:3]}")
     out.append((30, "DOM Integrity (no duplicate element IDs, single quote section & form mount)", not dom_bad,
                 f"{len(content_pages)} pages clean" if not dom_bad else str(dom_bad[:5])))
@@ -454,7 +454,7 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     ]
     missing_form = [
         p["url_path"] for p in commercial_pages
-        if 'id="quote"' not in p["raw"] or "m3o0woPsEENXRbsLsiGM" not in p["raw"]
+        if 'id="quote"' not in p["raw"] or 'id="z-quote-form"' not in p["raw"] or "zoiris-quote-api.vercel.app/api/quote" not in p["raw"]
     ]
 
     # Sitemap validation
@@ -483,7 +483,7 @@ def run_qa_gate(dist_dir: str = DIST_DIR) -> bool:
     record(20, "Accidental Orphan Pages", len(orphans) == 0, "0 orphan indexable pages" if not orphans else str(orphans))
     record(21, "Redirect Integrity (1-Hop, 0 Chains, 0 Dead Targets)", len(bad_redirects) == 0, f"All {len(redirect_pages)} curated legacy redirects resolve in 1 hop to live HTTP-200 pages" if not bad_redirects else str(bad_redirects[:5]))
     record(22, "Contact Link Functionality (Call & Email Only; Zero WhatsApp/SMS)", len(missing_contact) == 0, f"100% of {len(commercial_pages)} commercial pages expose tel: and mailto: with 0 WhatsApp/SMS promos" if not missing_contact else str(missing_contact[:5]))
-    record(23, "LeadConnector Quote Form Integrity", len(missing_form) == 0, f"LeadConnector form m3o0woPsEENXRbsLsiGM verified on all {len(commercial_pages)} commercial pages" if not missing_form else str(missing_form[:5]))
+    record(23, "GoHighLevel Direct Quote Form Integrity", len(missing_form) == 0, f"Native GoHighLevel quote form (z-quote-form -> zoiris-quote-api) verified on all {len(commercial_pages)} commercial pages" if not missing_form else str(missing_form[:5]))
     record(24, "GA4 / dataLayer Conversion Event Tracking", len(missing_events) == 0, f"All 5 zero-PII conversion events verified in zoiris.js ({', '.join(req_events)})" if not missing_events else str(missing_events))
     record(25, "Business Fact, Zero-Price & Zero-Hours Gate", len(price_violations) == 0 and len(hours_violations) == 0 and len(claim_violations) == 0 and len(nap_errors) == 0 and len(js_bad_claims) == 0, "0 prices ($), 0 operating hours/windows, 0 unverified claims, 100% NAP consistency" if not (price_violations or hours_violations or claim_violations or nap_errors or js_bad_claims) else f"prices={price_violations[:2]} hours={hours_violations[:2]} claims={claim_violations[:2]} nap={nap_errors[:2]} js={js_bad_claims}")
 

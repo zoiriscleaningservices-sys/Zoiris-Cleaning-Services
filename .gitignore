@@ -12,3 +12,9 @@ Thumbs.db
 /.cache/
 /.build-cache/
 /intel/
+
+# Serverless API local deployment metadata & env secrets (never commit tokens)
+.vercel/
+.env
+.env.*
+!.env.example

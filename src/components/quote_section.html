@@ -35,20 +35,85 @@
       </div>
 
       <div class="min-w-0 lg:col-span-7">
-        <div class="rounded-3xl border border-white/15 bg-white p-3 text-[#090A14] sm:p-5">
-          <div class="mb-3 flex items-center justify-between border-b border-slate-200 px-2 pb-3">
-            <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">Official Zoiris Estimate Request</span>
-            <span class="font-mono text-[11px] text-slate-600">English &amp; Español</span>
-          </div>
-          <div id="z-lc-mount" class="z-lc-frame-wrap">
-            <noscript>
-              <iframe src="https://api.leadconnectorhq.com/widget/form/m3o0woPsEENXRbsLsiGM" title="Zoiris Cleaning Services Official Website Estimate Form" style="width:100%;min-height:680px;border:none"></iframe>
-            </noscript>
-            <div class="flex min-h-[320px] flex-col items-center justify-center p-6 text-center">
-              <p class="font-display text-lg font-semibold text-[#090A14]">Loading Official Estimate Form…</p>
-              <p class="mt-2 max-w-md text-xs text-slate-600">If your connection blocks embedded forms, call <a href="tel:+12512202515" class="font-semibold text-[#4B39B8] underline">(251) 220-2515</a> or <a href="https://api.leadconnectorhq.com/widget/form/m3o0woPsEENXRbsLsiGM" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#4B39B8] underline">open the form directly here</a>.</p>
+        <div class="z-qf-card">
+          <p class="z-qf-eyebrow">ZOIRIS CLEANING SERVICES</p>
+          <h3 class="z-qf-title">Get a free quote</h3>
+          <p class="z-qf-sub">Tell us about your space and our team will get back to you promptly with a personalized quote.</p>
+
+          <form id="z-quote-form" class="z-qf-form" action="https://zoiris-quote-api.vercel.app/api/quote" method="post" novalidate>
+            <div class="z-qf-field">
+              <label for="zq-service" class="z-qf-label">What are you looking for? <span class="z-qf-req" aria-hidden="true">*</span></label>
+              <div class="z-qf-select-wrap">
+                <select id="zq-service" name="service" class="z-qf-input z-qf-select" required>
+                  <option value="" disabled selected>Choose a service</option>
+                  <option value="House Cleaning" data-slug="house-cleaning">House Cleaning</option>
+                  <option value="Recurring Maid Service" data-slug="maid-service">Recurring Maid Service</option>
+                  <option value="Deep Cleaning" data-slug="deep-cleaning">Deep Cleaning</option>
+                  <option value="Move-In / Move-Out Cleaning" data-slug="move-in-move-out-cleaning">Move-In / Move-Out Cleaning</option>
+                  <option value="Airbnb &amp; Vacation Rental Cleaning" data-slug="airbnb-cleaning">Airbnb &amp; Vacation Rental Cleaning</option>
+                  <option value="Commercial &amp; Office Cleaning" data-slug="commercial-cleaning">Commercial &amp; Office Cleaning</option>
+                  <option value="Post-Construction Cleanup" data-slug="post-construction-cleanup">Post-Construction Cleanup</option>
+                  <option value="Apartment &amp; Condo Cleaning" data-slug="apartment-condo-cleaning">Apartment &amp; Condo Cleaning</option>
+                  <option value="Spring &amp; Seasonal Cleaning" data-slug="spring-seasonal-cleaning">Spring &amp; Seasonal Cleaning</option>
+                  <option value="Real Estate Listing Cleaning" data-slug="real-estate-listing-cleaning">Real Estate Listing Cleaning</option>
+                  <option value="Carpet &amp; Upholstery Cleaning" data-slug="carpet-cleaning">Carpet &amp; Upholstery Cleaning</option>
+                  <option value="Window Cleaning" data-slug="window-cleaning">Window Cleaning</option>
+                  <option value="Pressure &amp; Soft Washing" data-slug="pressure-washing">Pressure &amp; Soft Washing</option>
+                  <option value="Tile &amp; Grout Cleaning" data-slug="tile-grout-cleaning">Tile &amp; Grout Cleaning</option>
+                  <option value="Oven &amp; Refrigerator Cleaning" data-slug="oven-refrigerator-cleaning">Oven &amp; Refrigerator Cleaning</option>
+                  <option value="Garage &amp; Patio Cleaning" data-slug="garage-patio-cleaning">Garage &amp; Patio Cleaning</option>
+                  <option value="Event &amp; Party Cleanup" data-slug="event-party-cleanup">Event &amp; Party Cleanup</option>
+                  <option value="Eco-Friendly Green Cleaning" data-slug="green-eco-friendly-cleaning">Eco-Friendly Green Cleaning</option>
+                </select>
+              </div>
             </div>
-          </div>
+
+            <div class="z-qf-field">
+              <label for="zq-name" class="z-qf-label">Full name <span class="z-qf-req" aria-hidden="true">*</span></label>
+              <input id="zq-name" name="fullName" type="text" autocomplete="name" placeholder="Your full name" class="z-qf-input" required>
+            </div>
+
+            <div class="z-qf-row">
+              <div class="z-qf-field">
+                <label for="zq-phone" class="z-qf-label">Phone number <span class="z-qf-req" aria-hidden="true">*</span></label>
+                <input id="zq-phone" name="phone" type="tel" autocomplete="tel" placeholder="(251) 555-0123" class="z-qf-input" required>
+              </div>
+              <div class="z-qf-field">
+                <label for="zq-email" class="z-qf-label">Email address <span class="z-qf-req" aria-hidden="true">*</span></label>
+                <input id="zq-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" class="z-qf-input" required>
+              </div>
+            </div>
+
+            <div class="z-qf-field">
+              <label for="zq-address" class="z-qf-label">Service address <span class="z-qf-req" aria-hidden="true">*</span></label>
+              <input id="zq-address" name="serviceAddress" type="text" autocomplete="street-address" placeholder="Street, city, ZIP" class="z-qf-input" required>
+            </div>
+
+            <div class="z-qf-field">
+              <label for="zq-sqft" class="z-qf-label">Approximate square footage <span class="z-qf-opt">(optional)</span></label>
+              <input id="zq-sqft" name="approxSqFt" type="text" inputmode="numeric" placeholder="e.g. 2000" class="z-qf-input">
+            </div>
+
+            <div class="z-qf-hp" aria-hidden="true">
+              <label for="zq-website">Website</label>
+              <input id="zq-website" name="website_url" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label for="zq-consent" class="z-qf-consent">
+              <input id="zq-consent" name="smsConsent" type="checkbox" class="z-qf-checkbox">
+              <span class="z-qf-consent-text">By checking this box, I agree to receive text messages from Zoiris Cleaning Services LLC at the phone number provided, including quote follow-ups, appointment confirmations and reminders, customer support, and occasional special offers and discounts. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/terms/" class="z-qf-link">Terms</a> and <a href="/privacy/" class="z-qf-link">Privacy Policy</a>.</span>
+            </label>
+
+            <p class="z-qf-legal">By submitting this form you agree to our <a href="/terms/" class="z-qf-link">Terms and Conditions</a> and <a href="/privacy/" class="z-qf-link">Privacy Policy</a>. We never sell or share your phone number for marketing.</p>
+
+            <div id="zq-status" class="z-qf-status" role="status" aria-live="polite" hidden></div>
+
+            <button id="zq-submit" type="submit" class="z-qf-submit">
+              <span class="z-qf-submit-label">Get my free quote →</span>
+            </button>
+
+            <p class="z-qf-call">Prefer to talk? <a href="tel:+12512202515" data-cta-loc="quote_form_phone" class="z-qf-call-link">Call (251) 220-2515</a></p>
+          </form>
         </div>
       </div>
     </div>

@@ -144,7 +144,7 @@ def score_corpus(docs, meta, coverage_by_slug, verified_services, verified_zctas
         comp_pts = 7 if not req else round(7 * have / len(req), 1)
         if req and have < len(req):
             reasons.append(f"missing sections: {[r for r in req if not markers.get(r, r in txt)]}")
-        conv = sum([("tel:+12512202515" in html), ("mailto:zoiriscleaningservices@gmail.com" in html), ('id="quote"' in html and "m3o0woPsEENXRbsLsiGM" in html), ("#quote" in html)])
+        conv = sum([("tel:+12512202515" in html), ("mailto:zoiriscleaningservices@gmail.com" in html), ('id="quote"' in html and 'id="z-quote-form"' in html), ("#quote" in html)])
         p_conv = round(10 * conv / 4, 1)
         tech = all([
             len(re.findall(r"<title>", html)) == 1,

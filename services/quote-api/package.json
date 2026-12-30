@@ -1,0 +1,7 @@
+{
+  "name": "zoiris-quote-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serverless GoHighLevel v2 quote lead relay for Zoiris Cleaning Services LLC"
+}
