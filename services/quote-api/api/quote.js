@@ -601,15 +601,27 @@ export default async function handler(req, res) {
           })
         : Promise.resolve(null);
 
-    const postCompletionComment = ghlRequest(token, "/conversations/messages", "POST", {
-      type: "InternalComment",
-      contactId,
-      message: `STEP 3 QUOTE COMPLETED (${targetStageName})\n${structuredSummary}`,
-      mentions: [ASSIGNED_USER_ID],
-    }).catch(() => null);
+    // Internal-only CRM completion card (NEVER sent to any client phone or email!)
+    const postCompletionComment = (async () => {
+      try {
+        const r = await ghlRequest(token, "/conversations/messages", "POST", {
+          type: "InternalComment",
+          contactId,
+          message: `[CRM ONLY] Quote request completed (${targetStageName})\n${structuredSummary}`,
+          mentions: [ASSIGNED_USER_ID],
+        });
+        const convId = r?.conversationId || r?.conversation?.id || "";
+        if (convId) {
+          await ghlRequest(token, `/conversations/${convId}`, "PUT", {
+            locationId: LOCATION_ID,
+            unreadCount: 1,
+          }).catch(() => null);
+        }
+      } catch {}
+    })();
 
-    // Run ALL downstream CRM & instant SMS/Email actions in parallel for fastest possible delivery (<1.5s)!
-    const [oppRes, noteRes, taskRes, outreachRes, alertRes] = await Promise.allSettled([
+    // Run ALL downstream CRM & clean client SMS/Email actions in parallel (ZERO internal lead-card SMS sent to any contact!)
+    const [oppRes, noteRes, taskRes, outreachRes] = await Promise.allSettled([
       oppAction,
       ghlRequest(token, `/contacts/${contactId}/notes`, "POST", {
         body: structuredSummary,
@@ -623,20 +635,6 @@ export default async function handler(req, res) {
         assignedTo: ASSIGNED_USER_ID,
       }),
       customerOutreach,
-      sendOwnerAlert(token, {
-        contactId,
-        phone,
-        phoneRaw,
-        fullName,
-        emailRaw,
-        service,
-        parsedAddr,
-        sizeSummary,
-        timeline,
-        frequency,
-        targetStageName,
-        smsConsent,
-      }),
       cleanupPartialTag,
       cleanupPartialTask,
       postCompletionComment,
@@ -644,8 +642,8 @@ export default async function handler(req, res) {
 
     const customerSmsSent = smsConsent && outreachRes.status === "fulfilled";
     const customerEmailSent = !smsConsent && Boolean(emailRaw) && outreachRes.status === "fulfilled";
-    const ownerAlertSent = alertRes.status === "fulfilled" && Boolean(alertRes.value);
-    console.log(JSON.stringify({ event: "quote_submitted", contactId, matchedBy, customerSmsSent, customerEmailSent, ownerAlertSent }));
+    const ownerAlertSent = false;
+    console.log(JSON.stringify({ event: "quote_submitted", contactId, matchedBy, customerSmsSent, customerEmailSent }));
 
     return res.status(200).json({
       ok: true,

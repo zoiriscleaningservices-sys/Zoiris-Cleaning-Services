@@ -1,16 +1,15 @@
-// Zoiris Cleaning Services LLC — Real-Time Step-by-Step CRM Lead Capture + Instant Alerts + 2-Min Auto-Recovery
-// Step 1 Continue (<1s):
-//   1. Creates/updates assigned Contact (Zoiris Cleaning) with First Name, Last Name, Phone, Email.
-//   2. Upserts active Opportunity in Pipeline "Zoiris Cleaning Services -> New Lead" (NEVER empty even on repeat phone!).
-//   3. Posts internal-only "LIVE STEP 1 LEAD" into Conversations + marks Conversation UNREAD (Row #1 in Unread & All!).
-//   4. Sends instant Step 1 Owner SMS Alert (for all customer phones) + Owner Email Alert to zoiriscleaningservices@gmail.com.
-//   5. Arms 2-minute Vercel Fluid Compute waitUntil() abandoned-lead Aurora SMS/Email recovery.
-// Step 2 Continue (<1s):
-//   1. Enriches that exact Contact & Opportunity with Service, Street Address, ZIP, Beds/Baths/SqFt, Timing & Frequency.
-//   2. Posts internal-only "LIVE STEP 2 UPDATE" into the same Conversation + marks UNREAD.
-//   3. Sends instant Step 2 Owner Update (SMS for customer phones + Email to zoiriscleaningservices@gmail.com).
+// Zoiris Cleaning Services LLC — Real-Time Step-by-Step CRM Lead Capture + Warm Step 1 Client Welcome
+// - Step 1 Continue (<1s):
+//     1. Saves First Name, Last Name, Phone, optional Email into GoHighLevel Contact (assigned to Zoiris Cleaning),
+//        upserts Opportunity in Pipeline "Zoiris Cleaning Services -> New Lead", creates Note & Follow-Up Task,
+//        posts yellow INTERNAL-ONLY CRM card in Conversations, and marks Conversation UNREAD (Row #1).
+//     2. If visitor opted into SMS on Step 1: immediately sends ONE sweet, warm, organic welcome SMS from Aurora
+//        (ZERO internal step/lead jargon is EVER sent to any client or phone number!).
+// - Step 2 Real-Time Field Sync & Continue (<1s):
+//     1. Updates that exact same Contact, Address, Custom Fields & Opportunity live in GoHighLevel CRM.
+//     2. On Continue (non-silent), posts yellow INTERNAL-ONLY CRM card in Conversations & marks UNREAD.
+//     3. Sends ZERO extra messages to the client on Step 2.
 
-import { waitUntil } from "@vercel/functions";
 import { getCorsOrigin, setCors } from "./_captcha.js";
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
@@ -19,12 +18,8 @@ const GHL_VERSION = "2021-07-28";
 const LOCATION_ID = process.env.GHL_LOCATION_ID || "MpbUmdHRCJjL5urxlQWn";
 const PIPELINE_ID = process.env.GHL_PIPELINE_ID || "cacYugLlZW9QmfdN78KG";
 const STAGE_NEW_LEAD = process.env.GHL_STAGE_NEW_LEAD || "ef2f7a21-4f5b-4421-b542-852c26418840";
-const STAGE_AI_QUALIFYING = process.env.GHL_STAGE_AI_QUALIFYING || "efd8edba-fe3b-44b2-a540-dccbbf87d8c2";
 const ASSIGNED_USER_ID = process.env.GHL_ASSIGNED_USER_ID || "BptLqlXtBM8QOosdJGA7";
 const FROM_SMS_NUMBER = process.env.GHL_FROM_NUMBER || "+12512202515";
-const OWNER_ALERT_PHONE = process.env.GHL_OWNER_PHONE || "+12519308621";
-const OWNER_ALERT_EMAIL = process.env.GHL_OWNER_EMAIL || "zoiriscleaningservices@gmail.com";
-const RECOVERY_DELAY_MS = Number(process.env.PARTIAL_RECOVERY_DELAY_MS || 120000);
 
 const CF_TYPE_OF_CLEANING = "9cBhIPAAhClzxKTb4NcV";
 const CF_CLEANING_TIMELINE = "dxyfUzhcSpNcyzAR62Qh";
@@ -141,6 +136,17 @@ function inferPropertyType(serviceLabel) {
   return "Residential Home";
 }
 
+// Sweet, warm, organic client greeting sent right after Step 1 (NEVER exposes internal CRM/step info)
+function buildStep1ClientGreeting(firstName, isSpanish) {
+  const name = firstName ? titleCase(firstName) : "";
+  if (isSpanish) {
+    const greet = name ? `¡Hola ${name}!` : "¡Hola!";
+    return `${greet} Gracias por comunicarte con Zoiris Cleaning Services. Soy Aurora — puedes terminar de compartir los detalles de tu limpieza en nuestra página, o simplemente responder aquí cuando gustes y con gusto te ayudamos directamente.`;
+  }
+  const greet = name ? `Hi ${name},` : "Hi there,";
+  return `${greet} thank you for reaching out to Zoiris Cleaning Services! This is Aurora — feel free to finish sharing your cleaning details on our page, or simply reply right here anytime and I'll be happy to help you directly.`;
+}
+
 async function ghlRequest(token, path, method = "GET", body = null) {
   const opts = {
     method,
@@ -149,7 +155,7 @@ async function ghlRequest(token, path, method = "GET", body = null) {
       Version: GHL_VERSION,
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "ZoirisQuoteAPI/3.5",
+      "User-Agent": "ZoirisQuoteAPI/4.0",
     },
   };
   if (body !== null) opts.body = JSON.stringify(body);
@@ -242,7 +248,6 @@ async function findOrUpsertPartialContact(token, phone, email, existingContactId
   return { contactId: up?.contact?.id || up?.id, matchedBy: "upsert" };
 }
 
-// Guaranteed Opportunity Upsert — NEVER returns empty even when the contact already has an open opportunity!
 async function upsertLiveOpportunity(token, contactId, existingOpportunityId, name, stageId, source) {
   if (existingOpportunityId && /^[A-Za-z0-9]{10,40}$/.test(existingOpportunityId)) {
     try {
@@ -272,7 +277,7 @@ async function upsertLiveOpportunity(token, contactId, existingOpportunityId, na
     const oid = up?.opportunity?.id || up?.id;
     if (oid) return oid;
   } catch {
-    // Fallback: search existing open opportunity for this contact & update it, or POST fresh
+    // Fallback below
   }
 
   try {
@@ -291,7 +296,7 @@ async function upsertLiveOpportunity(token, contactId, existingOpportunityId, na
       return openOpp.id;
     }
   } catch {
-    // Fallback to POST
+    // Fallback below
   }
 
   try {
@@ -311,9 +316,8 @@ async function upsertLiveOpportunity(token, contactId, existingOpportunityId, na
   }
 }
 
-// Posts an internal-only comment into GoHighLevel Conversations AND marks the conversation UNREAD
-// so the lead jumps straight to Row #1 of BOTH "Conversations -> Unread" AND "Conversations -> All"!
-async function postInternalInboxUpdate(token, contactId, message) {
+// Internal-only CRM visibility inside Conversations (yellow internal note — NEVER visible to the client)
+async function postInternalCrmNote(token, contactId, message) {
   let conversationId = "";
   try {
     const r = await ghlRequest(token, "/conversations/messages", "POST", {
@@ -345,7 +349,6 @@ async function postInternalInboxUpdate(token, contactId, message) {
     }
   }
 
-  // Mark conversation UNREAD so it immediately lights up in Unread + Inbox!
   let unreadMarked = false;
   if (!conversationId) {
     const convSearch = await ghlRequest(
@@ -366,186 +369,6 @@ async function postInternalInboxUpdate(token, contactId, message) {
     }
   }
   return { posted: true, unreadMarked, conversationId };
-}
-
-function buildPartialRecoveryMessage({ firstName, service, address, isSpanish }) {
-  const name = firstName ? titleCase(firstName) : "";
-  if (isSpanish) {
-    const greet = name ? `¡Hola ${name}!` : "¡Hola!";
-    if (service && address) {
-      return `${greet} Soy Aurora de Zoiris Cleaning Services — vi que comenzaste tu solicitud de ${service.toLowerCase()} en ${address} antes de finalizar el formulario. ¿Quieres que te preparemos tu presupuesto personalizado y sin contrato? Solo responde aquí o dinos la mejor hora para llamarte.`;
-    }
-    return `${greet} Soy Aurora de Zoiris Cleaning Services — vi que comenzaste una solicitud de presupuesto en nuestra página y quería asegurarme de ayudarte personalmente. ¿Qué tipo de limpieza necesitas y en qué área de Mobile o Baldwin County está la propiedad?`;
-  }
-  const greet = name ? `Hi ${name},` : "Hi there,";
-  if (service && address) {
-    return `${greet} this is Aurora with Zoiris Cleaning Services — I saw you started looking into ${service.toLowerCase()} at ${address} before the form got interrupted. Would you like us to finish putting together your personalized, contract-free quote? Just reply right here or let me know a good time to call!`;
-  }
-  if (service) {
-    return `${greet} this is Aurora with Zoiris Cleaning Services — I saw you started a ${service.toLowerCase()} quote request on our site and wanted to make sure everything went through okay. What neighborhood or address in Mobile/Baldwin County is the property in, and roughly how big is it? Happy to get your quote started right here!`;
-  }
-  return `${greet} this is Aurora with Zoiris Cleaning Services — I saw you started a cleaning quote request on our website and wanted to check in personally to make sure we got you taken care of. What type of cleaning are you looking for, and what area in Mobile/Baldwin County is the property in?`;
-}
-
-async function getOwnerAlertContactId(token) {
-  const digitsOwner = OWNER_ALERT_PHONE.replace(/\D/g, "").slice(-10);
-  const searchOwner = await ghlRequest(token, `/contacts/?locationId=${LOCATION_ID}&query=${encodeURIComponent(digitsOwner)}&limit=5`).catch(() => null);
-  const existingOwner = (searchOwner?.contacts || []).find((c) => normalizeRealPhone(c.phone) === OWNER_ALERT_PHONE);
-  if (existingOwner?.id) return existingOwner.id;
-  const createdOwner = await ghlRequest(token, "/contacts/", "POST", {
-    locationId: LOCATION_ID,
-    firstName: "Zoiris Owner",
-    lastName: "Lead Alerts",
-    phone: OWNER_ALERT_PHONE,
-    email: OWNER_ALERT_EMAIL,
-    source: "Internal System Alerts",
-    tags: ["status:do-not-follow-up"],
-  }).catch(() => null);
-  return createdOwner?.contact?.id || createdOwner?.id || "";
-}
-
-async function sendOwnerAlerts(token, { contactId, phone, subject, messageText }) {
-  let smsSent = false;
-  let emailSent = false;
-  try {
-    const ownerContactId = await getOwnerAlertContactId(token);
-    if (!ownerContactId) return { smsSent, emailSent };
-
-    const ops = [];
-    // Instant Owner SMS Alert for all real customer numbers (skip self-test SMS collision on owner's own phone)
-    if (phone !== OWNER_ALERT_PHONE && ownerContactId !== contactId) {
-      ops.push(
-        ghlRequest(token, "/conversations/messages", "POST", {
-          type: "SMS",
-          contactId: ownerContactId,
-          message: messageText,
-          fromNumber: FROM_SMS_NUMBER,
-          toNumber: OWNER_ALERT_PHONE,
-        }).then(() => { smsSent = true; }).catch((e) => console.error("Owner SMS error:", e.message))
-      );
-    }
-
-    // Instant Owner Email Alert to zoiriscleaningservices@gmail.com (fires on EVERY lead including self-tests!)
-    if (OWNER_ALERT_EMAIL) {
-      ops.push(
-        ghlRequest(token, "/conversations/messages", "POST", {
-          type: "Email",
-          contactId: ownerContactId,
-          emailTo: OWNER_ALERT_EMAIL,
-          subject,
-          html: `<div style="font-family:system-ui,-apple-system,sans-serif;line-height:1.5;color:#111827"><h3 style="margin:0 0 8px;color:#4B39B8">${subject}</h3><pre style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px">${messageText}</pre><p style="font-size:12px;color:#64748b">Open Zadapt CRM → Conversations → Unread or Incomplete Form Leads to view or call immediately.</p></div>`,
-        }).then(() => { emailSent = true; }).catch(() => {})
-      );
-    }
-
-    await Promise.allSettled(ops);
-  } catch (err) {
-    console.error("Owner alert error:", err.message);
-  }
-  return { smsSent, emailSent };
-}
-
-async function runAbandonmentRecovery(token, ctx) {
-  try {
-    await new Promise((resolve) => setTimeout(resolve, RECOVERY_DELAY_MS));
-
-    const fresh = await ghlRequest(token, `/contacts/${ctx.contactId}`, "GET").catch(() => null);
-    const contact = fresh?.contact;
-    if (!contact) return;
-
-    const tags = Array.isArray(contact.tags) ? contact.tags.map((t) => String(t).toLowerCase()) : [];
-    if (!tags.includes("source:website-partial") || tags.includes("ai:aurora-partial-sent")) {
-      console.log(JSON.stringify({ event: "partial_recovery_skipped", contactId: ctx.contactId, reason: "completed_or_already_sent" }));
-      return;
-    }
-
-    const cfs = Array.isArray(contact.customFields) ? contact.customFields : [];
-    const cfMap = {};
-    for (const f of cfs) cfMap[f.id] = f.value || f.field_value || "";
-    const latestService = cleanStr(String(cfMap[CF_TYPE_OF_CLEANING] || ctx.service || ""), 120);
-    const latestAddress = cleanStr(contact.address1 || ctx.address || "", 240);
-    const latestEmail = cleanStr(contact.email || ctx.emailRaw || "", 160);
-    const hasSmsOptIn = ctx.smsConsent || tags.includes("sms:opted-in");
-
-    const recoveryText = buildPartialRecoveryMessage({
-      firstName: contact.firstName || ctx.firstName,
-      service: latestService,
-      address: latestAddress,
-      isSpanish: ctx.isSpanish,
-    });
-
-    const nextTags = Array.from(new Set([...(contact.tags || []), "ai:aurora-active", "ai:aurora-partial-sent"]));
-    await ghlRequest(token, `/contacts/${ctx.contactId}`, "PUT", { tags: nextTags }).catch(() => null);
-
-    let smsSent = false;
-    let emailSent = false;
-
-    if (hasSmsOptIn) {
-      try {
-        await ghlRequest(token, "/conversations/messages", "POST", {
-          type: "SMS",
-          contactId: ctx.contactId,
-          message: recoveryText,
-          fromNumber: FROM_SMS_NUMBER,
-          toNumber: ctx.phone,
-        });
-        smsSent = true;
-      } catch (e) {
-        console.error("Partial recovery SMS error:", e.message);
-      }
-    } else if (latestEmail) {
-      try {
-        await ghlRequest(token, "/conversations/messages", "POST", {
-          type: "Email",
-          contactId: ctx.contactId,
-          subject: ctx.isSpanish
-            ? "Tu solicitud de presupuesto en Zoiris Cleaning Services"
-            : "Quick check-in on your Zoiris Cleaning Services quote",
-          html: `<p>${recoveryText.replace(/\n/g, "<br>")}</p><p>You can reply directly to this email or call us anytime at <strong>(251) 220-2515</strong>.<br>— Aurora, Zoiris Cleaning Services LLC</p>`,
-        });
-        emailSent = true;
-      } catch (e) {
-        console.error("Partial recovery Email error:", e.message);
-      }
-    }
-
-    const outreachSummary = smsSent
-      ? "Auto-Recovery: Aurora sent personalized SMS follow-up (stopped before Step 3)."
-      : emailSent
-        ? "Auto-Recovery: Sent personalized Email follow-up (stopped before Step 3 — call directly too)."
-        : "Stopped before Step 3 (no SMS opt-in or email) — call directly now.";
-
-    const finishOps = [
-      postInternalInboxUpdate(token, ctx.contactId, `[AUTO-RECOVERY] ${ctx.fullName} did not finish Step 3. ${outreachSummary}`),
-      sendOwnerAlerts(token, {
-        contactId: ctx.contactId,
-        phone: ctx.phone,
-        subject: `Incomplete Lead Auto-Recovery: ${ctx.fullName}`,
-        messageText: [
-          "Incomplete Lead Update (2-Min Auto-Recovery)",
-          `Name: ${ctx.fullName}`,
-          `Phone: ${ctx.phoneRaw}`,
-          latestService ? `Service: ${latestService}` : "",
-          latestAddress ? `Address: ${latestAddress}` : "",
-          outreachSummary,
-        ].filter(Boolean).join("\n"),
-      }),
-    ];
-
-    if (ctx.opportunityId) {
-      finishOps.push(
-        ghlRequest(token, `/opportunities/${ctx.opportunityId}`, "PUT", {
-          pipelineStageId: STAGE_AI_QUALIFYING,
-          status: "open",
-        }).catch(() => null)
-      );
-    }
-
-    await Promise.allSettled(finishOps);
-    console.log(JSON.stringify({ event: "partial_recovery_complete", contactId: ctx.contactId, smsSent, emailSent }));
-  } catch (err) {
-    console.error("Partial recovery fatal error:", err.message);
-  }
 }
 
 export default async function handler(req, res) {
@@ -612,12 +435,12 @@ export default async function handler(req, res) {
   const parsedAddr = parseAddress(serviceAddress);
 
   const summaryLines = [
-    `LIVE WEBSITE LEAD — STEP ${step} OF 3`,
+    `CRM ONLY — Website Quote Progress (Step ${step} of 3)`,
     `Name: ${fullName}`,
     `Phone: ${phoneRaw || phone}`,
     `Email: ${emailRaw || "Not provided"}`,
-    `SMS Opt-In: ${smsConsent ? "Yes (Auto-recovery armed)" : "Not checked yet"}`,
-    service ? `Service: ${service}` : "Service: Choosing on Step 2 right now...",
+    `SMS Opt-In: ${smsConsent ? "Yes" : "No"}`,
+    service ? `Service: ${service}` : "Service: Choosing on Step 2...",
     parsedAddr.raw ? `Address: ${parsedAddr.raw}` : "",
     spaceSize ? `Space Size: ${spaceSize}` : "",
     timeline || frequency ? `Timing: ${[frequency, timeline].filter(Boolean).join(" / ")}` : "",
@@ -640,7 +463,7 @@ export default async function handler(req, res) {
   if (ghlTimelinePick) customFields.push({ id: CF_CLEANING_TIMELINE, field_value: ghlTimelinePick });
 
   const tags = ["source:website-partial", isSpanish ? "lang:spanish" : "lang:english"];
-  if (smsConsent) tags.push("sms:opted-in");
+  if (smsConsent) tags.push("sms:opted-in", "ai:aurora-active");
 
   const contactPayload = {
     locationId: LOCATION_ID,
@@ -663,16 +486,9 @@ export default async function handler(req, res) {
     const { contactId, matchedBy } = await findOrUpsertPartialContact(token, phone, emailRaw, existingContactId, contactPayload);
     if (!contactId) throw new Error("GHL returned no contactId");
 
-    // When starting a fresh Step 1 session on a repeat phone, clear stale recovery guard tag so auto-recovery works cleanly again
-    if (step === 1) {
-      await ghlRequest(token, `/contacts/${contactId}/tags`, "DELETE", {
-        tags: ["ai:aurora-partial-sent"],
-      }).catch(() => null);
-    }
-
     const oppTitle = service
       ? `${fullName} - ${service} (${parsedAddr.city || parsedAddr.postalCode || "Step 2"})`
-      : `${fullName} - Step 1 Website Lead`;
+      : `${fullName} - Website Quote (Step 1)`;
 
     const opportunityId = await upsertLiveOpportunity(
       token,
@@ -683,7 +499,7 @@ export default async function handler(req, res) {
       "Website Quote Form (Partial)"
     );
 
-    // Real-time background Step 2 field-by-field sync: updates Contact, Custom Fields & Opportunity silently without alert spam
+    // Real-time background Step 2 field-by-field sync: updates Contact, Custom Fields & Opportunity silently
     if (silent) {
       console.log(JSON.stringify({ event: "partial_step2_live_sync", contactId, opportunityId, service, address: parsedAddr.raw }));
       return res.status(200).json({
@@ -701,52 +517,36 @@ export default async function handler(req, res) {
     const dueDate = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     let partialTaskId = existingTaskId;
 
-    const inboxComment =
+    // Internal-only yellow CRM comment (NEVER sent to the client!)
+    const internalCard =
       step === 1
-        ? `LIVE STEP 1 LEAD ON WEBSITE\nName: ${fullName}\nPhone: ${phoneRaw || phone}${emailRaw ? `\nEmail: ${emailRaw}` : ""}\nSMS Opt-In: ${smsConsent ? "Yes" : "Not checked yet"}${pageUrl ? `\nPage: ${pageUrl}` : ""}\nVisitor just clicked Continue to Step 2.`
-        : `LIVE STEP 2 SPACE DETAILS\nName: ${fullName} (${phoneRaw || phone})\nService: ${service || "Not selected"}\nAddress: ${parsedAddr.raw || "Not entered"}${spaceSize ? `\nSize: ${spaceSize}` : ""}${timeline || frequency ? `\nTiming: ${[frequency, timeline].filter(Boolean).join(" / ")}` : ""}\nVisitor moved to Step 3 (Confirm).`;
+        ? `[CRM ONLY] Contact info captured on Step 1\nName: ${fullName}\nPhone: ${phoneRaw || phone}${emailRaw ? `\nEmail: ${emailRaw}` : ""}\nSMS Opt-In: ${smsConsent ? "Yes (Sweet Aurora welcome sent)" : "No"}${pageUrl ? `\nPage: ${pageUrl}` : ""}`
+        : `[CRM ONLY] Property details saved on Step 2\nService: ${service || "Not selected"}\nAddress: ${parsedAddr.raw || "Not entered"}${spaceSize ? `\nSize: ${spaceSize}` : ""}${timeline || frequency ? `\nTiming: ${[frequency, timeline].filter(Boolean).join(" / ")}` : ""}`;
 
-    const ownerSubject =
-      step === 1
-        ? `LIVE Step 1 Lead: ${fullName} (${phoneRaw || phone})`
-        : `LIVE Step 2 Space Details: ${fullName} — ${service || "Cleaning"}`;
-
-    const ownerMsg =
-      step === 1
-        ? [
-            "LIVE WEBSITE LEAD — STEP 1 (Contact Info)",
-            `Name: ${fullName}`,
-            `Phone: ${phoneRaw || phone}`,
-            emailRaw ? `Email: ${emailRaw}` : "",
-            pageUrl ? `Page: ${pageUrl}` : "",
-            "Visitor clicked Continue to Step 2 — saved in CRM now.",
-          ].filter(Boolean).join("\n")
-        : [
-            "LIVE WEBSITE LEAD — STEP 2 (Space Details)",
-            `Name: ${fullName}`,
-            `Phone: ${phoneRaw || phone}`,
-            `Service: ${service || "Not selected"}`,
-            parsedAddr.raw ? `Address: ${parsedAddr.raw}` : "",
-            spaceSize ? `Size: ${spaceSize}` : "",
-            timeline || frequency ? `Timing: ${[frequency, timeline].filter(Boolean).join(" / ")}` : "",
-            "Visitor moved to Step 3 (Confirm).",
-          ].filter(Boolean).join("\n");
+    // Sweet, organic welcome SMS sent ONLY to the client on Step 1 when SMS consent is checked (skip if this is a repeat call within the same session)
+    const shouldSendStep1Welcome = step === 1 && smsConsent && !existingContactId && !body.skipClientSms;
 
     const parallelOps = [
-      postInternalInboxUpdate(token, contactId, inboxComment),
+      postInternalCrmNote(token, contactId, internalCard),
       ghlRequest(token, `/contacts/${contactId}/notes`, "POST", {
         body: summaryText,
         userId: ASSIGNED_USER_ID,
       }),
-      !body.skipOwnerAlert
-        ? sendOwnerAlerts(token, { contactId, phone, subject: ownerSubject, messageText: ownerMsg })
-        : Promise.resolve({ smsSent: false, emailSent: false }),
+      shouldSendStep1Welcome
+        ? ghlRequest(token, "/conversations/messages", "POST", {
+            type: "SMS",
+            contactId,
+            message: buildStep1ClientGreeting(firstName, isSpanish),
+            fromNumber: FROM_SMS_NUMBER,
+            toNumber: phone,
+          })
+        : Promise.resolve(null),
     ];
 
     if (!partialTaskId) {
       parallelOps.push(
         ghlRequest(token, `/contacts/${contactId}/tasks`, "POST", {
-          title: `Incomplete Quote Follow-Up: ${fullName} (Step ${step})`,
+          title: `Quote Follow-Up: ${fullName} (Step ${step})`,
           body: summaryText,
           dueDate,
           completed: false,
@@ -757,28 +557,9 @@ export default async function handler(req, res) {
 
     const results = await Promise.allSettled(parallelOps);
     const inboxInfo = results[0]?.status === "fulfilled" ? results[0].value : { posted: false, unreadMarked: false };
-    const ownerInfo = results[2]?.status === "fulfilled" ? results[2].value : { smsSent: false, emailSent: false };
+    const welcomeSmsSent = shouldSendStep1Welcome && results[2]?.status === "fulfilled";
     if (!partialTaskId && results[3]?.status === "fulfilled") {
       partialTaskId = results[3].value?.task?.id || results[3].value?.id || "";
-    }
-
-    if (step === 1 && !body.skipRecovery) {
-      waitUntil(
-        runAbandonmentRecovery(token, {
-          contactId,
-          opportunityId,
-          firstName,
-          fullName,
-          phone,
-          phoneRaw: phoneRaw || phone,
-          emailRaw,
-          smsConsent,
-          service,
-          address: parsedAddr.raw,
-          pageUrl,
-          isSpanish,
-        })
-      );
     }
 
     console.log(JSON.stringify({
@@ -788,10 +569,9 @@ export default async function handler(req, res) {
       opportunityId,
       matchedBy,
       smsConsent,
+      welcomeSmsSent,
       inboxCommentPosted: Boolean(inboxInfo?.posted),
       unreadMarked: Boolean(inboxInfo?.unreadMarked),
-      ownerSmsSent: Boolean(ownerInfo?.smsSent),
-      ownerEmailSent: Boolean(ownerInfo?.emailSent),
     }));
 
     return res.status(200).json({
@@ -802,11 +582,9 @@ export default async function handler(req, res) {
       opportunityId,
       partialTaskId,
       matchedBy,
+      welcomeSmsSent,
       inboxCommentPosted: Boolean(inboxInfo?.posted),
       unreadMarked: Boolean(inboxInfo?.unreadMarked),
-      ownerSmsSent: Boolean(ownerInfo?.smsSent),
-      ownerEmailSent: Boolean(ownerInfo?.emailSent),
-      recoveryArmed: step === 1 && !body.skipRecovery,
     });
   } catch (err) {
     console.error("Partial lead capture error:", err.message);
