@@ -689,6 +689,10 @@ section[aria-label="Service Highlights"] {
 .z-qf-select {
   padding-right: 2.15rem;
   cursor: pointer;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
 }
 .z-qf-hp {
   position: absolute;

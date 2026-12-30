@@ -306,7 +306,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
     var vh = window.innerHeight || 800, revealTargets = [];
-    document.querySelectorAll("main > section:not(#home):not(#top):not([aria-label='Service Highlights'])").forEach(function (sec) {
+    document.querySelectorAll("main > section:not(#home):not(#top):not(#quote):not([aria-label='Service Highlights'])").forEach(function (sec) {
       var idx = 0;
       sec.querySelectorAll("h2, .grid > *, details.z-faq-details").forEach(function (el) {
         if (el.querySelector("#z-quote-form, #z-home-map-stage")) return;
