@@ -1,12 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "fluid": true,
   "functions": {
     "api/quote.js": {
-      "maxDuration": 25
+      "maxDuration": 30
     },
     "api/partial-lead.js": {
-      "maxDuration": 15
+      "maxDuration": 300
     },
     "api/challenge.js": {
       "maxDuration": 10

@@ -3,5 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Serverless GoHighLevel v2 quote lead relay for Zoiris Cleaning Services LLC"
+  "description": "Serverless GoHighLevel v2 quote lead relay for Zoiris Cleaning Services LLC",
+  "dependencies": {
+    "@vercel/functions": "^4.0.9"
+  }
 }

@@ -9,6 +9,8 @@
   var lastEl = document.getElementById("zq-last");
   var phoneEl = document.getElementById("zq-phone");
   var emailEl = document.getElementById("zq-email");
+  var consent1El = document.getElementById("zq-consent-1");
+  var consent3El = document.getElementById("zq-consent");
   var svcEl = document.getElementById("zq-service");
   var svcTiles = form.querySelectorAll("[data-svc-tile]");
   var addrEl = document.getElementById("zq-address");
@@ -59,6 +61,19 @@
     lastSig2: "",
   };
 
+  if (consent1El && consent3El) {
+    consent1El.addEventListener("change", function () {
+      consent3El.checked = consent1El.checked;
+    });
+    consent3El.addEventListener("change", function () {
+      consent1El.checked = consent3El.checked;
+    });
+  }
+
+  function isSmsOptedIn() {
+    return Boolean((consent3El && consent3El.checked) || (consent1El && consent1El.checked));
+  }
+
   function syncPartialLead(stepNum) {
     var partialUrl = form.getAttribute("data-partial-url");
     if (!partialUrl) return;
@@ -73,10 +88,11 @@
     var size = composeSpaceSize();
     var when = timeEl ? timeEl.value.trim() : "";
     var freq = freqEl ? freqEl.value.trim() : "";
+    var smsOk = isSmsOptedIn();
 
     var sig = stepNum === 1
-      ? [fn, ln, ph, em].join("|")
-      : [fn, ln, ph, em, svc, addr, size, when, freq].join("|");
+      ? [fn, ln, ph, em, smsOk].join("|")
+      : [fn, ln, ph, em, smsOk, svc, addr, size, when, freq].join("|");
     if (stepNum === 1 && sig === partialSession.lastSig1) return;
     if (stepNum === 2 && sig === partialSession.lastSig2) return;
     if (stepNum === 1) partialSession.lastSig1 = sig;
@@ -89,6 +105,7 @@
       fullName: [fn, ln].filter(Boolean).join(" "),
       phone: ph,
       email: em,
+      smsConsent: smsOk,
       service: stepNum >= 2 ? svc : "",
       serviceAddress: stepNum >= 2 ? addr : "",
       spaceSize: stepNum >= 2 ? size : "",
@@ -621,7 +638,7 @@
       approxSqFt: sqftEl.value.trim(),
       timeline: timeEl ? timeEl.value.trim() : "",
       frequency: freqEl ? freqEl.value.trim() : "",
-      smsConsent: !!(document.getElementById("zq-consent") && document.getElementById("zq-consent").checked),
+      smsConsent: isSmsOptedIn(),
       website_url: (document.getElementById("zq-website") && document.getElementById("zq-website").value) || "",
       pageUrl: window.location.href,
       citySlug: pageMeta.city_slug,

@@ -297,7 +297,18 @@ async function findOrCreateLeadContact(token, phone, email, payload) {
   if (existingByPhone?.id) {
     const updateBody = { ...payload };
     delete updateBody.locationId;
-    await ghlRequest(token, `/contacts/${existingByPhone.id}`, "PUT", updateBody);
+    try {
+      await ghlRequest(token, `/contacts/${existingByPhone.id}`, "PUT", updateBody);
+    } catch (err) {
+      const msg = String(err.message || "").toLowerCase();
+      if (updateBody.email && (msg.includes("duplicate") || msg.includes("already exists") || err.status === 400)) {
+        const noEmailBody = { ...updateBody };
+        delete noEmailBody.email;
+        await ghlRequest(token, `/contacts/${existingByPhone.id}`, "PUT", noEmailBody);
+      } else {
+        throw err;
+      }
+    }
     return { contactId: existingByPhone.id, matchedBy: "phone" };
   }
 
@@ -565,17 +576,36 @@ export default async function handler(req, res) {
           source: "Website Quote Form",
         });
 
-    // Clear partial tag & complete partial follow-up task now that Step 3 is finished!
+    // Clear partial tags & complete partial follow-up task now that Step 3 is finished!
     const cleanupPartialTag = ghlRequest(token, `/contacts/${contactId}/tags`, "DELETE", {
-      tags: ["source:website-partial"],
+      tags: ["source:website-partial", "ai:aurora-partial-sent"],
     }).catch(() => null);
 
     const cleanupPartialTask = partialTaskId && /^[A-Za-z0-9]{10,40}$/.test(partialTaskId)
       ? ghlRequest(token, `/contacts/${contactId}/tasks/${partialTaskId}`, "PUT", { completed: true }).catch(() => null)
       : Promise.resolve(null);
 
-    // Run ALL downstream CRM & instant SMS actions in parallel for fastest possible delivery (<1.5s)!
-    const [oppRes, noteRes, taskRes, smsRes, alertRes] = await Promise.allSettled([
+    const customerOutreach = smsConsent
+      ? ghlRequest(token, "/conversations/messages", "POST", {
+          type: "SMS",
+          contactId,
+          message: auroraPlan.message,
+          fromNumber: FROM_SMS_NUMBER,
+          toNumber: phone,
+        })
+      : emailRaw
+        ? ghlRequest(token, "/conversations/messages", "POST", {
+            type: "Email",
+            contactId,
+            subject: isSpanish
+              ? `Recibimos tu solicitud de ${service} — Zoiris Cleaning Services`
+              : `We received your ${service} quote request — Zoiris Cleaning Services`,
+            html: `<p>${auroraPlan.message.replace(/\n/g, "<br>")}</p><p>You can reply directly to this email or call us at <strong>(251) 220-2515</strong>.<br>— Aurora, Zoiris Cleaning Services LLC</p>`,
+          })
+        : Promise.resolve(null);
+
+    // Run ALL downstream CRM & instant SMS/Email actions in parallel for fastest possible delivery (<1.5s)!
+    const [oppRes, noteRes, taskRes, outreachRes, alertRes] = await Promise.allSettled([
       oppAction,
       ghlRequest(token, `/contacts/${contactId}/notes`, "POST", {
         body: structuredSummary,
@@ -588,15 +618,7 @@ export default async function handler(req, res) {
         completed: false,
         assignedTo: ASSIGNED_USER_ID,
       }),
-      smsConsent
-        ? ghlRequest(token, "/conversations/messages", "POST", {
-            type: "SMS",
-            contactId,
-            message: auroraPlan.message,
-            fromNumber: FROM_SMS_NUMBER,
-            toNumber: phone,
-          })
-        : Promise.resolve(null),
+      customerOutreach,
       sendOwnerAlert(token, {
         contactId,
         phone,
@@ -615,8 +637,10 @@ export default async function handler(req, res) {
       cleanupPartialTask,
     ]);
 
-    const customerSmsSent = smsConsent && smsRes.status === "fulfilled";
+    const customerSmsSent = smsConsent && outreachRes.status === "fulfilled";
+    const customerEmailSent = !smsConsent && Boolean(emailRaw) && outreachRes.status === "fulfilled";
     const ownerAlertSent = alertRes.status === "fulfilled" && Boolean(alertRes.value);
+    console.log(JSON.stringify({ event: "quote_submitted", contactId, matchedBy, customerSmsSent, customerEmailSent, ownerAlertSent }));
 
     return res.status(200).json({
       ok: true,
