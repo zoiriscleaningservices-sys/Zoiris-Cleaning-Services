@@ -556,7 +556,7 @@
     panes.forEach(function (p) {
       p.hidden = Number(p.getAttribute("data-pane")) !== step;
     });
-    if (stepCounter) stepCounter.textContent = "0" + step + " / 03";
+    if (stepCounter) stepCounter.textContent = "Step " + step + " of 3";
     if (progressFill) progressFill.style.width = (step === 1 ? "33.33%" : step === 2 ? "66.66%" : "100%");
 
     document.querySelectorAll(".z-qf-step").forEach(function (b) {
@@ -791,7 +791,7 @@
       })
       .finally(function () {
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLbl) submitLbl.textContent = "Request My Personalized Quote →";
+        if (submitLbl) submitLbl.textContent = "Get My Free Quote →";
       });
   });
 })();

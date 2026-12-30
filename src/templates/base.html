@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#090A14"/>
+  <meta name="theme-color" content="#E9ECF6"/>
   <title>{{TITLE}}</title>
   <meta name="description" content="{{META_DESCRIPTION}}"/>
   <meta name="robots" content="{{ROBOTS}}"/>
@@ -38,15 +38,26 @@
   {{GA4_HEAD_SCRIPT}}
   {{JSON_LD_SCRIPT}}
 </head>
-<body class="has-mobile-cta-bar min-h-screen bg-[#131830] text-[#0D0F18] antialiased selection:bg-[#4B39B8]/25 selection:text-[#090A14]" data-page-type="{{PAGE_TYPE}}" data-city-slug="{{CITY_SLUG}}" data-service-slug="{{SERVICE_SLUG}}">
-  <div class="z-page-canvas relative min-h-screen w-full max-w-full overflow-x-clip bg-[#F8F7F4]">
+<body class="has-mobile-cta-bar min-h-screen bg-[#E9ECF6] text-[#1A1B2E] antialiased selection:bg-[#4835B5]/18 selection:text-[#1A1B2E]" data-page-type="{{PAGE_TYPE}}" data-city-slug="{{CITY_SLUG}}" data-service-slug="{{SERVICE_SLUG}}">
+  <div class="z-page-canvas relative min-h-screen w-full max-w-full overflow-x-clip bg-[#E9ECF6]">
     {{HEADER_HTML}}
     <main class="z-unified-main">
       {{MAIN_HTML}}
       {{SERVICE_STANDARDS_HTML}}
       {{QUOTE_SECTION_HTML}}
+      {{POST_QUOTE_HTML}}
     </main>
     {{FOOTER_HTML}}
+    <button id="z-back-to-top" type="button" aria-label="Back to top" title="Back to top" class="z-btt" data-visible="false">
+      <svg class="z-btt-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="z-btt-track" cx="24" cy="24" r="21"></circle>
+        <circle id="z-btt-prog" class="z-btt-prog" cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"></circle>
+      </svg>
+      <svg class="z-btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
+    </button>
     {{MOBILE_CTA_BAR_HTML}}
   </div>
   <script src="/assets/js/zoiris.js" defer></script>

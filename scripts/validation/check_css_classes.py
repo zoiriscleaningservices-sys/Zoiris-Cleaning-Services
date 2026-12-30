@@ -31,6 +31,7 @@ def main():
     if os.path.isdir(dist_dir):
         files += glob.glob(os.path.join(dist_dir, "**", "*.html"), recursive=True)
     missing = {}
+    checked = {}
     for f in files:
         raw = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in raw.lower():
@@ -39,7 +40,11 @@ def main():
             for c in attr.split():
                 if c in ALLOW or c.startswith("lucide-") or c.startswith("z-"):
                     continue
-                if "." + esc(c) not in CSS:
+                ok = checked.get(c)
+                if ok is None:
+                    ok = ("." + esc(c)) in CSS
+                    checked[c] = ok
+                if not ok:
                     missing.setdefault(c, set()).add(os.path.relpath(f, REPO))
     for c, fs in sorted(missing.items()):
         print(f"MISSING CSS CLASS: {c} <- {', '.join(sorted(fs)[:5])}")

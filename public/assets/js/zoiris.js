@@ -66,7 +66,7 @@
   }
   window.zoirisTrack = trackConversion;
 
-  // 2. Delegated Click Conversion Tracking (Zero PII)
+  // 2. Click Tracking (Zero PII)
   document.addEventListener("click", function (ev) {
     var link = ev.target && ev.target.closest ? ev.target.closest("a") : null;
     if (!link) return;
@@ -83,7 +83,7 @@
     }
   }, { passive: true });
 
-  // 2b. Mobile & Desktop Smart Scroll Direct to Quote Card (#z-quote-card on mobile so form is immediately visible!)
+  // 2b. Smart Scroll to Quote Card
   function scrollToQuoteForm() {
     var drawerEl = document.getElementById("z-mobile-drawer");
     var menuEl = document.getElementById("z-mobile-menu-btn");
@@ -112,7 +112,7 @@
     setTimeout(scrollToQuoteForm, 120);
   }
 
-  // 3. Quote Form Conversion Hooks (Zero PII; form & CAPTCHA logic in deferred zoiris-quote.js)
+  // 3. Quote Form Hooks (Zero PII)
   var formStarted = false;
   window.zoirisFormStart = function () {
     if (!formStarted) { formStarted = true; trackConversion("form_start", { form_id: "zoiris-ghl-quote" }); }
@@ -122,22 +122,25 @@
     trackConversion("form_submit", { form_id: "zoiris-ghl-quote" });
   };
 
-  // 4. Header Scroll Glassmorphism & Top Progress Bar (rAF-throttled, zero startup forced reflow)
+  // 4. Header Scroll & Post-Hero Back-to-Top
   var navPill = document.getElementById("z-primary-nav");
   var headerEl = document.getElementById("z-site-header");
-  var progressBar = document.getElementById("z-scroll-progress");
+  var heroEl = document.getElementById("home") || document.getElementById("top");
+  var bttBtn = document.getElementById("z-back-to-top");
+  var bttProg = document.getElementById("z-btt-prog");
+  var BTT_CIRC = 131.95;
   var scrollTicking = false;
   var headerScrolled = false;
   function applyScroll() {
     scrollTicking = false;
     var y = window.scrollY || window.pageYOffset || 0;
-    if (progressBar) {
-      if (y <= 0) {
-        progressBar.style.transform = "scaleX(0)";
-      } else {
+    if (bttBtn) {
+      var heroEnd = heroEl ? Math.max(420, heroEl.offsetHeight - 160) : 520;
+      bttBtn.setAttribute("data-visible", y >= heroEnd ? "true" : "false");
+      if (bttProg) {
         var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         var pct = Math.min(1, Math.max(0, y / maxScroll));
-        progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+        bttProg.style.strokeDashoffset = (BTT_CIRC * (1 - pct)).toFixed(2);
       }
     }
     if (!navPill || !headerEl) return;
@@ -145,14 +148,19 @@
     if (wantScrolled === headerScrolled) return;
     headerScrolled = wantScrolled;
     if (wantScrolled) {
-      headerEl.classList.remove("py-4", "sm:py-6");
-      headerEl.classList.add("py-2.5", "sm:py-3");
-      navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-white/15 bg-[#090A14]/95 px-3.5 py-2 text-white shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-5";
+      headerEl.classList.remove("py-3", "sm:py-4");
+      headerEl.classList.add("py-2", "sm:py-2.5");
+      navPill.className = "flex items-center justify-between gap-2 rounded-full border border-[#4835B5]/15 bg-white/98 px-3.5 py-2 text-[#1A1B2E] shadow-md backdrop-blur-xl transition-all duration-300 sm:px-5";
     } else {
-      headerEl.classList.add("py-4", "sm:py-6");
-      headerEl.classList.remove("py-2.5", "sm:py-3");
-      navPill.className = "flex items-center justify-between gap-2 rounded-full transition-colors duration-300 border border-transparent bg-transparent px-1 py-1 text-white sm:px-2";
+      headerEl.classList.add("py-3", "sm:py-4");
+      headerEl.classList.remove("py-2", "sm:py-2.5");
+      navPill.className = "flex items-center justify-between gap-2 rounded-full border border-[#4835B5]/12 bg-white/95 px-3.5 py-2 text-[#1A1B2E] shadow-sm backdrop-blur-xl transition-all duration-300 sm:px-5";
     }
+  }
+  if (bttBtn) {
+    bttBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
   function onScroll() {
     if (!scrollTicking) {
@@ -180,7 +188,7 @@
       if (e.target === drawer || (e.target.closest && e.target.closest("a"))) setDrawer(false);
     });
   }
-  // 5b. Desktop Context-Aware Services & Locations Dropdown Menus (Click + Keyboard + Hover)
+  // 5b. Desktop Nav Mega-Menus
   var navDds = document.querySelectorAll(".z-nav-dd");
   function closeAllNavDds(except) {
     navDds.forEach(function (wrap) {
@@ -225,7 +233,7 @@
     if (e.key === "Escape") { setDrawer(false); closeAllNavDds(null); }
   });
 
-  // 6. Progressive FAQ Button Accordions (works for both harvested SSR button accordions & <details>)
+  // 6. FAQ Accordions
   document.querySelectorAll("#faq button[aria-expanded]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var expanded = btn.getAttribute("aria-expanded") === "true";
@@ -239,7 +247,7 @@
     });
   });
 
-  // 7. Lazy-Loaded 3D Aerial Satellite Maps (0 KB upfront LCP cost; loads on scroll with all Zoiris pins & arcs)
+  // 7. Lazy Satellite Maps
   var satLoader = null;
   function loadSatelliteEngine(cb) {
     if (window.zoirisInitSatellite) { cb(window.zoirisInitSatellite); return; }
@@ -354,35 +362,92 @@
     }
   }
 
-  // 9. Before/After Kitchen Comparison Slider
-  document.querySelectorAll("#transformation").forEach(function (sec) {
-    var slider = sec.querySelector('.compare[role="slider"]');
-    if (!slider) return;
-    var beam = slider.querySelector(".compare-beam"), seam = slider.querySelector(".compare-seam"), clipBox = slider.querySelector('[style*="clip-path"]'), presetBtns = sec.querySelectorAll("button"), dragging = false;
-    function setPct(p) {
-      var c = Math.max(4, Math.min(96, p));
-      if (beam) beam.style.left = c + "%";
-      if (seam) seam.style.left = c + "%";
-      if (clipBox) clipBox.style.clipPath = "inset(0 " + (100 - c).toFixed(2) + "% 0 0)";
-      slider.setAttribute("aria-valuenow", String(Math.round(c)));
-      slider.setAttribute("aria-valuetext", Math.round(c) + "% After");
-    }
-    function upd(x) { var r = slider.getBoundingClientRect(); if (r.width) setPct(((x - r.left) / r.width) * 100); }
-    slider.addEventListener("pointerdown", function (e) { dragging = true; if (slider.setPointerCapture) { try { slider.setPointerCapture(e.pointerId); } catch (_) {} } upd(e.clientX); });
-    slider.addEventListener("pointermove", function (e) { if (dragging) upd(e.clientX); });
-    slider.addEventListener("pointerup", function () { dragging = false; });
-    slider.addEventListener("pointercancel", function () { dragging = false; });
-    slider.addEventListener("keydown", function (e) { var c = parseFloat(slider.getAttribute("aria-valuenow") || "50"); if (e.key === "ArrowLeft") { e.preventDefault(); setPct(c - 5); } if (e.key === "ArrowRight") { e.preventDefault(); setPct(c + 5); } });
-    presetBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var l = (btn.textContent || "").trim().toLowerCase();
-        if (l.indexOf("before") !== -1 || l.indexOf("antes") !== -1) setPct(8);
-        else if (l.indexOf("50") !== -1) setPct(50);
-        else if (l.indexOf("after") !== -1 || l.indexOf("despu") !== -1) setPct(92);
-        presetBtns.forEach(function (b) { b.className = b === btn ? "rounded-full px-4 py-1.5 text-xs font-semibold transition-all bg-[#090A14] text-white" : "rounded-full px-4 py-1.5 text-xs font-semibold transition-all text-[#4C5166] hover:text-[#0D0F18]"; });
+  // 9. Interactive Editorial Craft Switcher (#gulf-coast-overview)
+  var craftSec = document.getElementById("gulf-coast-overview");
+  if (craftSec) {
+    var craftTabs = craftSec.querySelectorAll("[data-craft-tab]");
+    var craftPanels = craftSec.querySelectorAll("[data-craft-panel]");
+    craftTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var idx = tab.getAttribute("data-craft-tab");
+        craftTabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.setAttribute("data-active", on ? "true" : "false");
+        });
+        craftPanels.forEach(function (p) {
+          p.hidden = p.getAttribute("data-craft-panel") !== idx;
+        });
       });
     });
-  });
+  }
+
+  // 9b. Interactive 01 / 02 / 03 Zoiris Standard Switcher (#standard)
+  var stdSec = document.getElementById("standard");
+  if (stdSec) {
+    var STD_DATA = [
+      {
+        num: "01 / 03",
+        badge: "Surface-Mindful Methods",
+        kicker: "Detailed Residential Surfaces",
+        title: "Care engineered for natural stone, glass & woodwork.",
+        desc: "Every surface responds differently to humidity, coastal dust, and daily wear. Our crews pair non-abrasive microfiber techniques with surface-appropriate solutions to preserve marble, quartz, cabinetry, and glass clarity without harsh residue.",
+        cap: "Architectural stone, glass & fixture precision"
+      },
+      {
+        num: "02 / 03",
+        badge: "Dedicated Pro Tools",
+        kicker: "Professional Cleaning Equipment",
+        title: "Color-coded textiles & HEPA filtration for every zone.",
+        desc: "Kitchens, baths, and living areas never share the same cloths. We bring commercial-grade sealed HEPA vacuums, zone-separated microfiber systems, and gentle degreasers so dust and coastal grit leave your home for good.",
+        cap: "Commercial tools & zone-separated textiles"
+      },
+      {
+        num: "03 / 03",
+        badge: "Consistent Walkthroughs",
+        kicker: "Beautiful Finished Interiors",
+        title: "Calm, spotless rooms ready to live and work in.",
+        desc: "Before our team locks up, every room is checked against your custom scope — crisp lines, dry fixtures, fresh floors, and direct communication in English or Español whenever you want to adjust priorities.",
+        cap: "Calm, livable clarity after every visit"
+      }
+    ];
+    var slides = stdSec.querySelectorAll("[data-std-slide]");
+    var bar = stdSec.querySelector("[data-std-bar]");
+    var elNum = stdSec.querySelector("[data-std-count]");
+    var elBadge = stdSec.querySelector("[data-std-badge]");
+    var elKick = stdSec.querySelector("[data-std-kicker]");
+    var elTitle = stdSec.querySelector("[data-std-title]");
+    var elDesc = stdSec.querySelector("[data-std-desc]");
+    var elMobCap = stdSec.querySelector("[data-std-mobcap]");
+    function setStd(idx) {
+      var d = STD_DATA[idx] || STD_DATA[0];
+      slides.forEach(function (s) {
+        var on = Number(s.getAttribute("data-std-slide")) === idx;
+        s.style.opacity = on ? "1" : "0";
+        s.style.zIndex = on ? "10" : "0";
+        s.style.pointerEvents = on ? "auto" : "none";
+      });
+      if (bar) bar.style.transform = "scaleX(" + ((idx + 1) / 3).toFixed(4) + ")";
+      if (elNum) elNum.textContent = d.num;
+      if (elBadge) elBadge.textContent = d.badge;
+      if (elKick) elKick.textContent = d.kicker;
+      if (elTitle) elTitle.textContent = d.title;
+      if (elDesc) elDesc.textContent = d.desc;
+      if (elMobCap) elMobCap.textContent = d.cap;
+      stdSec.querySelectorAll("[data-std-btn]").forEach(function (btn) {
+        var on = Number(btn.getAttribute("data-std-btn")) === idx;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("data-active", on ? "true" : "false");
+      });
+    }
+    stdSec.querySelectorAll("[data-std-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setStd(Number(btn.getAttribute("data-std-btn") || 0));
+      });
+    });
+    setStd(0);
+  }
 
   // 10. Bilingual EN / ES Quick Switcher on Homepage
   var langBtns = document.querySelectorAll("[data-lang-switch]");
@@ -403,9 +468,9 @@
         var active = b.getAttribute("data-lang-switch") === lang;
         b.setAttribute("aria-pressed", active ? "true" : "false");
         if (active) {
-          b.classList.add("bg-gradient-to-r", "from-[#4B39B8]", "to-[#00A8FF]", "text-white");
+          b.classList.add("bg-[#4835B5]", "text-white");
         } else {
-          b.classList.remove("bg-gradient-to-r", "from-[#4B39B8]", "to-[#00A8FF]");
+          b.classList.remove("bg-[#4835B5]", "text-white");
         }
       });
       var dict = lang === "es" ? ES_MAP : EN_MAP;

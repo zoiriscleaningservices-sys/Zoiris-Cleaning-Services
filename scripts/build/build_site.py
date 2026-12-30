@@ -498,6 +498,177 @@ def render_breadcrumbs_li(breadcrumbs: list) -> str:
     return "".join(parts)
 
 
+def _brighten_dark_block(block: str) -> str:
+    """Convert dark #090A14 / #131830 blocks outside the Hero into clean bright Zoiris Logo surfaces."""
+    # Preserve white text inside purple primary CTA buttons by temporarily tagging them
+    btn_tokens = []
+    def _save_btn(m):
+        btn_tokens.append(m.group(0))
+        return f"__Z_BTN_{len(btn_tokens)-1}__"
+    block = re.sub(
+        r'<a\b[^>]*bg-\[#(?:4B39B8|4835B5)\][^>]*>.*?</a>|<button\b[^>]*bg-\[#(?:4B39B8|4835B5)\][^>]*>.*?</button>',
+        _save_btn, block, flags=re.S
+    )
+    block = block.replace('data-surface="dark"', 'data-surface="light"')
+    block = block.replace('bg-[#090A14] py-20 text-white sm:py-28', 'py-16 text-[#1A1B2E] sm:py-24')
+    block = block.replace('bg-[#090A14] py-16 text-white sm:py-24', 'py-16 text-[#1A1B2E] sm:py-24')
+    block = block.replace('bg-[#131830] py-16 text-white sm:py-24', 'py-16 text-[#1A1B2E] sm:py-24')
+    block = block.replace('border-white/12 bg-white/[0.04]', 'border-[#4835B5]/15 bg-white shadow-sm')
+    block = block.replace('border-white/15 bg-white/[0.05]', 'border-[#D4E3F5] bg-white shadow-sm')
+    block = block.replace('border-white/15 bg-white/[0.04]', 'border-[#D4E3F5] bg-white shadow-sm')
+    block = block.replace('border-white/12', 'border-[#D4E3F5]')
+    block = block.replace('border-white/10', 'border-[#E4E0EE]')
+    block = block.replace('border-white/15', 'border-[#D4E3F5]')
+    block = block.replace('text-[#38BDF8]', 'text-[#285890]')
+    block = block.replace('text-[#BAE6FD]', 'text-[#4835B5]')
+    block = block.replace('text-slate-100', 'text-[#1A1B2E]')
+    block = block.replace('text-slate-200', 'text-[#2D3142]')
+    block = block.replace('text-slate-300', 'text-[#3B3F54]')
+    block = block.replace('hover:text-white', 'hover:text-[#4835B5]')
+    block = block.replace('text-white', 'text-[#1A1B2E]')
+    for idx, tok in enumerate(btn_tokens):
+        tok = tok.replace('bg-[#4B39B8]', 'bg-[#4835B5]').replace('hover:bg-[#5E49D6]', 'hover:bg-[#3A2999]')
+        block = block.replace(f"__Z_BTN_{idx}__", tok)
+    return block
+
+
+def _brighten_city_map_section(sec: str) -> str:
+    """Brighten #city-map outer section while keeping white badge/button legible inside the dark satellite viewport."""
+    # Split before the satellite viewport container
+    m_stage = re.search(r'<div\s+class\x3d"relative mt-(?:8|10)\b', sec)
+    if not m_stage:
+        return _brighten_dark_block(sec)
+    head = sec[:m_stage.start()]
+    stage = sec[m_stage.start():]
+    head = head.replace('data-surface="dark"', 'data-surface="light"')
+    head = head.replace('bg-[#090A14] py-20 text-white sm:py-28', 'pt-6 pb-16 text-[#1A1B2E] sm:pt-8 sm:pb-24')
+    head = head.replace('bg-[#131830] py-16 text-white sm:py-24', 'pt-6 pb-16 text-[#1A1B2E] sm:pt-8 sm:pb-24')
+    head = head.replace('bg-[#131830] py-16 text-white sm:py-20', 'pt-6 pb-16 text-[#1A1B2E] sm:pt-8 sm:pb-24')
+    head = head.replace('text-[#38BDF8]', 'text-[#285890]')
+    head = head.replace('text-white', 'text-[#1A1B2E]')
+    head = head.replace('text-slate-300', 'text-[#4B4F66]')
+    # Wrap stage cleanly in rounded border matching homepage map, keeping purple CTA button
+    stage = stage.replace('border border-white/15 bg-[#0D1120] shadow-[0_32px_90px_-30px_rgba(0,0,0,0.85)]', 'rounded-3xl border border-[#4835B5]/15 bg-[#1A2242] shadow-lg')
+    stage = stage.replace('border-white/15 bg-[#0D1120]', 'border-[#4835B5]/15 bg-[#1A2242] shadow-lg')
+    stage = stage.replace('bg-[#4B39B8]', 'bg-[#4835B5]').replace('hover:bg-[#5E49D6]', 'hover:bg-[#3A2999]')
+    # Darken faint footer caption line beneath the satellite viewport (outside the map overlay)
+    stage = stage.replace('text-slate-400', 'text-[#4B4F66]').replace('text-[#38BDF8] hover:underline', 'text-[#285890] hover:text-[#4835B5] hover:underline').replace('text-[#38BDF8] transition-colors', 'text-[#285890] transition-colors')
+    return head + stage
+
+
+def _extract_balanced_section(html_str: str, sec_id: str):
+    """Extract a <section id="sec_id"...>...</section> block cleanly."""
+    pat = re.compile(rf'<section\b[^>]*\bid="{re.escape(sec_id)}"[^>]*>.*?</section>', re.S)
+    m = pat.search(html_str)
+    if not m:
+        return html_str, ""
+    return html_str[:m.start()] + html_str[m.end():], m.group(0)
+
+
+def harmonize_inner_page(main_html: str, post_quote_html: str, page_type: str):
+    """Unify all inner pages to the crisp bright Zoiris logo palette (zero black mid-page slabs) and move territory/map sections cleanly above the footer."""
+    if page_type == "home":
+        return main_html, post_quote_html
+
+    # 1. Separate Hero (<section id="top"...>...</section>) so full-bleed hero photography stays crisp
+    m_hero = re.match(r'\s*<section\b[^>]*\bid="top"[^>]*>.*?</section>', main_html, re.S)
+    hero_part = m_hero.group(0) if m_hero else ""
+    body_part = main_html[m_hero.end():] if m_hero else main_html
+
+    if hero_part:
+        hero_part = re.sub(r'<div\s+aria-hidden="true"\s+class\x3d"z-beam-line[^"]*"></div>', '', hero_part)
+        hero_part = re.sub(r'<div\s+class\x3d"z-beam-line[^"]*"\s+aria-hidden="true"></div>', '', hero_part)
+        hero_part = hero_part.replace('bg-[#4B39B8]', 'bg-[#4835B5]').replace('hover:bg-[#5E49D6]', 'hover:bg-[#3A2999]')
+
+    # 2. Extract #city-map and coverage/ZIP sections out of main body so they sit neatly in post_quote_html right on top of the Footer
+    extracted_top = []
+    extracted_maps = []
+    extracted_dirs = []
+
+    body_part, zip_chk = _extract_balanced_section(body_part, "zip-check")
+    if zip_chk:
+        zip_chk = zip_chk.replace('07 / Area Verification', 'Area Verification').replace('bg-[#090A14]', 'bg-[#4835B5]').replace('hover:bg-[#4B39B8]', 'hover:bg-[#3A2999]').replace('text-[#4B39B8]', 'text-[#4835B5]')
+        extracted_top.append(zip_chk)
+
+    body_part, cmap = _extract_balanced_section(body_part, "city-map")
+    if cmap:
+        extracted_maps.append(_brighten_city_map_section(cmap))
+
+    for dir_id in ("neighborhood-and-zip-directory", "z-expanded-communities-2026", "mobile-community-hubs", "z-expanded-mobile-2026", "baldwin-community-hubs", "z-expanded-baldwin-2026"):
+        body_part, dsec = _extract_balanced_section(body_part, dir_id)
+        if dsec:
+            extracted_dirs.append(dsec)
+
+    # 3. Brighten #scope dark section on master service pages
+    def _fix_scope(m):
+        return _brighten_dark_block(m.group(0))
+    body_part = re.sub(r'<section\b[^>]*\bid="scope"[^>]*>.*?</section>', _fix_scope, body_part, flags=re.S)
+
+    # 4. Brighten standalone dark #reviews Google 5.0 rating banner (same crisp white card as homepage)
+    def _fix_rev_banner(m):
+        b = m.group(0)
+        b = b.replace('border border-[#0D0F18]/12 bg-[#090A14] p-6 text-center text-white shadow-[0_28px_68px_-32px_rgba(9,10,20,0.45)]', 'border border-[#E6E2F0] bg-white p-6 text-center text-[#1A1B2E] shadow-sm')
+        b = b.replace('text-[#38BDF8] uppercase">Verified Google Business Rating', 'text-[#285890] uppercase">Verified Google Business Rating')
+        b = b.replace('font-display text-3xl font-semibold tracking-tight text-white">5.0', 'font-display text-3xl font-semibold tracking-tight text-[#1A1B2E]">5.0')
+        b = b.replace('font-mono text-xs text-slate-300">Based on', 'font-mono text-xs text-[#4B4F66]">Based on')
+        b = b.replace('bg-[#4B39B8] px-6 py-3.5 text-xs font-semibold tracking-[0.12em] text-white uppercase shadow-[0_14px_34px_-10px_rgba(75,57,184,0.8)] transition-colors hover:bg-[#5E49D6]', 'bg-[#4835B5] px-6 py-3.5 text-xs font-semibold tracking-[0.12em] text-white uppercase shadow-sm transition-colors hover:bg-[#3A2999]')
+        return b
+    body_part = re.sub(
+        r'<div\s+class\x3d"z-chamfer-sm mt-10 flex flex-col items-center justify-between gap-6 border border-\[#0D0F18\]/12 bg-\[#090A14\][^"]*">.*?</a></div>',
+        _fix_rev_banner, body_part, flags=re.S
+    )
+
+    # 5. Brighten dark lg:col-span-5 insight/scoping sidebar boxes inside light sections
+    def _fix_dark_sidebar(m):
+        blk = m.group(0)
+        blk = blk.replace('border-[#0D0F18]/12 bg-[#090A14] p-7 text-white', 'border-[#D4E3F5] bg-[#EFF4FB] p-7 text-[#1A1B2E]')
+        blk = blk.replace('border-[#0D0F18]/12 bg-[#131830] p-7 text-white', 'border-[#D4E3F5] bg-[#EFF4FB] p-7 text-[#1A1B2E]')
+        return _brighten_dark_block(blk)
+    body_part = re.sub(
+        r'<div\s+class\x3d"z-chamfer-sm flex flex-col justify-between border border-\[#0D0F18\]/12 bg-\[#(?:090A14|131830)\] p-7 text-white[^"]*">.*?(?=<div class\x3d"mt-16"|<div id="local-services"|</section>)',
+        _fix_dark_sidebar, body_part, flags=re.S
+    )
+
+    # 6. Global light-surface polish on body_part & post_quote_html (zero black buttons, zero black 01/02/03 squares, zero neon beams)
+    def _polish_light(chunk: str) -> str:
+        chunk = re.sub(r'<div[^>]*class\x3d"[^"]*z-beam-line[^"]*"[^>]*></div>', '', chunk)
+        chunk = chunk.replace('bg-[#090A14] font-mono text-xs font-semibold text-[#38BDF8]', 'rounded-xl border border-[#DDD6F3] bg-[#F3F0FA] font-mono text-xs font-bold text-[#4835B5]')
+        chunk = chunk.replace('rounded-full bg-[#090A14]', 'rounded-full bg-[#4835B5]')
+        chunk = chunk.replace('hover:bg-[#090A14]', 'hover:bg-[#4835B5]')
+        chunk = chunk.replace('overflow-hidden bg-[#090A14]', 'overflow-hidden bg-[#EAF2FA]')
+        chunk = chunk.replace('overflow-hidden bg-[#131830]', 'overflow-hidden bg-[#EAF2FA]')
+        chunk = chunk.replace('bg-[#4B39B8]', 'bg-[#4835B5]')
+        chunk = chunk.replace('hover:bg-[#4B39B8]', 'hover:bg-[#3A2999]')
+        chunk = chunk.replace('hover:bg-[#5E49D6]', 'hover:bg-[#3A2999]')
+        chunk = chunk.replace('text-[#4B39B8]', 'text-[#4835B5]')
+        chunk = chunk.replace('border-[#4B39B8]', 'border-[#4835B5]')
+        chunk = chunk.replace('hover:border-[#4B39B8]', 'hover:border-[#4835B5]')
+        chunk = chunk.replace('hover:text-[#4B39B8]', 'hover:text-[#4835B5]')
+        return chunk
+
+    body_part = _polish_light(body_part)
+    extra_post = "".join(extracted_top) + post_quote_html + "".join(extracted_maps) + "".join(_polish_light(x) for x in extracted_dirs)
+    return hero_part + body_part, extra_post
+
+
+def build_clean_city_map_card(title: str, subtitle: str, eyebrow: str, lat: float, lng: float, zoom: int = 12) -> str:
+    """Clean bright satellite map card placed at the bottom of city & ZIP pages right above the footer."""
+    return (
+        f'<section id="city-map" data-surface="light" class="pt-4 pb-16 text-[#1A1B2E] sm:pt-6 sm:pb-24">'
+        f'<div class="mx-auto max-w-6xl px-5 text-center sm:px-6 lg:px-8">'
+        f'<p class="font-mono text-xs font-semibold tracking-[0.2em] text-[#285890] uppercase">{esc(eyebrow)}</p>'
+        f'<h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[#1A1B2E] sm:text-4xl">{esc(title)}</h2>'
+        f'<p class="mt-2 text-sm text-[#4B4F66]">{esc(subtitle)}</p>'
+        f'<div class="mt-7 overflow-hidden rounded-3xl border border-[#4835B5]/15 bg-white p-2 shadow-lg sm:p-3">'
+        f'<div class="relative h-[320px] w-full overflow-hidden rounded-2xl bg-[#1A2242] sm:h-[400px]">'
+        f'<div class="flex h-full w-full flex-col items-center justify-center p-6 text-white">'
+        f'<p class="font-mono text-xs font-semibold text-[#BAE6FD]">{lat}° N · {abs(lng)}° W</p>'
+        f'<p class="mt-2 font-display text-xl font-semibold text-white">{esc(title)}</p>'
+        f'<button type="button" data-map-trigger="true" data-lat="{lat}" data-lng="{lng}" data-zoom="{zoom}" class="mt-5 rounded-full bg-[#4835B5] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md hover:bg-[#3A2999]">Load Interactive Satellite Map</button>'
+        f'</div></div></div></div></section>'
+    )
+
+
 def render_faq_details(faqs: list) -> str:
     items = []
     for idx, f in enumerate(faqs):
@@ -606,27 +777,110 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     active_locations = [l for l in sorted(locations, key=lambda x: x["slug"]) if coverage_status.get(l["slug"]) == "VERIFIED_ACTIVE"]
     loc_by_slug = {l["slug"]: l for l in active_locations}
 
-    SERVICE_MENU_ORDER = [
-        ("house-cleaning", "House Cleaning & Maid"),
-        ("deep-cleaning", "Deep Cleaning"),
-        ("move-out-cleaning", "Move-In & Move-Out"),
-        ("apartment-condo-cleaning", "Apartment & Condo"),
-        ("spring-seasonal-cleaning", "Spring & Seasonal"),
-        ("real-estate-listing-cleaning", "Real Estate & Open House"),
-        ("tile-grout-cleaning", "Tile & Grout Care"),
-        ("commercial-cleaning", "Commercial & Office"),
-        ("vacation-rental-cleaning", "Airbnb & Rentals"),
-        ("post-construction-cleanup", "Post-Construction"),
-        ("pressure-washing", "Pressure & Soft Wash"),
-        ("window-cleaning", "Window Cleaning"),
-        ("carpet-cleaning", "Carpet & Upholstery"),
-        ("gutter-cleaning", "Gutter Cleaning"),
-        ("luxury-estate-cleaning", "Luxury Estate Care"),
-        ("medical-dental-facility-cleaning", "Medical & Dental"),
-        ("janitorial-cleaning-services", "Janitorial Care"),
-        ("floor-stripping-waxing", "Floor Stripping & Wax"),
+    # Crisp custom SVG icon primitives for 3-column Services & Locations Mega-Menus
+    def _svg(paths: str) -> str:
+        return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
+
+    SVC_ICONS = {
+        "house-cleaning": _svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/>'),
+        "deep-cleaning": _svg('<path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8-4.8-1.7 4.8-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>'),
+        "move-out-cleaning": _svg('<path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'),
+        "vacation-rental-cleaning": _svg('<circle cx="8" cy="14" r="4"/><path d="m11 11 9-9"/><path d="m16 6 2.5 2.5"/><path d="m19 3 2 2"/>'),
+        "apartment-condo-cleaning": _svg('<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>'),
+        "spring-seasonal-cleaning": _svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'),
+        "luxury-estate-cleaning": _svg('<path d="M6 4h12l4 5-10 12L2 9l4-5z"/><path d="M2 9h20"/>'),
+        "commercial-cleaning": _svg('<path d="M3 21h18"/><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M15 9h3a1 1 0 0 1 1 1v11"/><path d="M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/>'),
+        "medical-dental-facility-cleaning": _svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>'),
+        "industrial-warehouse-cleaning": _svg('<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10"/>'),
+        "property-management-cleaning": _svg('<path d="M3 21h18"/><path d="M4 21V10l5-4 5 4v11"/><path d="M14 13h6v8"/><path d="M8 14h2M8 17h2"/>'),
+        "post-construction-cleanup": _svg('<path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 15h20"/><path d="M12 7V4"/><path d="M6 15v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/>'),
+        "janitorial-cleaning-services": _svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="m9 12 2 2 4-4"/>'),
+        "real-estate-listing-cleaning": _svg('<path d="M4 10 12 3l8 7"/><path d="M6 9v11h12V9"/><path d="M9 14h6"/>'),
+        "floor-stripping-waxing": _svg('<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 4 9-4"/>'),
+        "car-detailing": _svg('<path d="M5 17H3v-5l2.3-4.6A2 2 0 0 1 7.1 6h9.8a2 2 0 0 1 1.8 1.4L21 12v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M4.5 12h15"/>'),
+        "pressure-washing": _svg('<path d="M2 9c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/><path d="M2 14c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/><path d="M2 19c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/>'),
+        "junk-removal": _svg('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/>'),
+        "window-cleaning": _svg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/>'),
+        "carpet-cleaning": _svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M2 8h2M2 12h2M2 16h2M20 8h2M20 12h2M20 16h2M8 9h8M8 15h8"/>'),
+        "tile-grout-cleaning": _svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+        "gutter-cleaning": _svg('<path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>'),
+    }
+
+    LOC_ICONS = {
+        "skyline": _svg('<path d="M3 21h18"/><path d="M6 21V9h4v12"/><path d="M11 21V5l2.5-2.5L16 5v16"/><path d="M16 12h3v9"/>'),
+        "downtown": _svg('<path d="M3 21h18"/><path d="M4 9h16L12 4 4 9z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9"/>'),
+        "oak": _svg('<path d="M12 21v-7"/><circle cx="12" cy="9" r="5"/><path d="M7.5 11.5A4 4 0 0 1 8 5.5"/><path d="M16.5 11.5A4 4 0 0 0 16 5.5"/>'),
+        "home": _svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),
+        "compass": _svg('<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>'),
+        "anchor": _svg('<circle cx="12" cy="5" r="2"/><path d="M12 7v13"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/>'),
+        "bay": _svg('<path d="M12 4v2M5.6 7.6l1.4 1.4M18.4 7.6l-1.4 1.4"/><path d="M7 14a5 5 0 0 1 10 0"/><path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>'),
+        "sail": _svg('<path d="M12 3v13"/><path d="M12 3l7 11h-7"/><path d="M12 6l-5 8h5"/><path d="M3 18h18l-2 3H5l-2-3z"/>'),
+        "fort": _svg('<path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3z"/>'),
+        "town": _svg('<path d="M3 21h18"/><path d="M4 21v-9l4-3 4 3v9"/><path d="M12 21v-7l4-3 4 3v7"/>'),
+        "pine": _svg('<path d="M12 3 6 11h4l-5 7h14l-5-7h4L12 3z"/><path d="M12 18v3"/>'),
+        "drop": _svg('<path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>'),
+        "beach": _svg('<circle cx="12" cy="8" r="3.5"/><path d="M12 2v1.5M5.5 5.5l1 1M18.5 5.5l-1 1"/><path d="M2 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>'),
+        "wave": _svg('<path d="M2 11c2.5-3 5.5-3 8 0s5.5 3 8 0 2.5-1.5 4 0"/><path d="M2 16c2.5-3 5.5-3 8 0s5.5 3 8 0 2.5-1.5 4 0"/>'),
+        "lighthouse": _svg('<path d="M9 21 10.5 9h3L15 21"/><path d="M10 9V6l2-2 2 2v3"/><path d="M6 21h12"/><path d="M7 7l-2-1M17 7l2-1"/>'),
+        "map": _svg('<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/>'),
+        "pin": _svg('<path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>'),
+    }
+
+    def _loc_icon_for(slug: str) -> str:
+        s = (slug or "").lower()
+        if s == "mobile-al": return LOC_ICONS["skyline"]
+        if "downtown" in s: return LOC_ICONS["downtown"]
+        if "midtown" in s or "oakleigh" in s or "dauphin-way" in s or "ashland" in s: return LOC_ICONS["oak"]
+        if "gulf-shores" in s or "fort-morgan" in s: return LOC_ICONS["beach"]
+        if "orange-beach" in s or "ono-island" in s: return LOC_ICONS["wave"]
+        if "dauphin-island" in s: return LOC_ICONS["lighthouse"]
+        if "fairhope" in s: return LOC_ICONS["sail"]
+        if "daphne" in s or "lake-forest" in s or "malbis" in s: return LOC_ICONS["bay"]
+        if "spanish-fort" in s or "stonebridge" in s: return LOC_ICONS["fort"]
+        if "point-clear" in s or "montrose" in s or "dog-river" in s: return LOC_ICONS["drop"]
+        if "theodore" in s or "grand-bay" in s or "bayou" in s or "coden" in s: return LOC_ICONS["anchor"]
+        if "saraland" in s or "semmes" in s or "satsuma" in s or "chickasaw" in s: return LOC_ICONS["compass"]
+        if "foley" in s or "elberta" in s or "magnolia" in s: return LOC_ICONS["town"]
+        if "robertsdale" in s or "loxley" in s or "silverhill" in s or "summerdale" in s or "bay-minette" in s: return LOC_ICONS["pine"]
+        return LOC_ICONS["home"]
+
+    SERVICE_CATEGORIES = [
+        ("Residential Cleaning", False, [
+            ("house-cleaning", "House Cleaning"),
+            ("deep-cleaning", "Deep Cleaning"),
+            ("move-out-cleaning", "Move-In / Move-Out"),
+            ("vacation-rental-cleaning", "Airbnb Cleaning"),
+            ("apartment-condo-cleaning", "Apartment & Condo"),
+            ("spring-seasonal-cleaning", "Spring & Seasonal"),
+            ("luxury-estate-cleaning", "Luxury Estate Care"),
+        ]),
+        ("Commercial & Facilities", True, [
+            ("commercial-cleaning", "Commercial & Office"),
+            ("medical-dental-facility-cleaning", "Medical & Dental"),
+            ("industrial-warehouse-cleaning", "Industrial & Warehouse"),
+            ("property-management-cleaning", "Property Management"),
+            ("post-construction-cleanup", "Post-Construction"),
+            ("janitorial-cleaning-services", "Janitorial Care"),
+            ("real-estate-listing-cleaning", "Real Estate & Open House"),
+            ("floor-stripping-waxing", "Floor Stripping & Wax"),
+        ]),
+        ("Exterior & Specialty", False, [
+            ("car-detailing", "Car Detailing"),
+            ("pressure-washing", "Pressure Washing"),
+            ("junk-removal", "Junk Removal"),
+            ("window-cleaning", "Window Cleaning"),
+            ("carpet-cleaning", "Carpet & Upholstery"),
+            ("tile-grout-cleaning", "Tile & Grout Care"),
+            ("gutter-cleaning", "Gutter Cleaning"),
+        ]),
     ]
-    SERVICE_MENU_ORDER = [(sl, lb) for sl, lb in SERVICE_MENU_ORDER if sl in services]
+
+    SERVICE_MENU_ORDER = [
+        (sl, lb)
+        for _, _, items in SERVICE_CATEGORIES
+        for sl, lb in items
+        if sl in services
+    ]
 
     def haversine_mi(lat1, lng1, lat2, lng2):
         r = 3958.8
@@ -662,21 +916,32 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 return sp["urlPath"]
         return services[svc_slug]["canonicalUrl"]
 
-    GLOBAL_FEATURED_LOCS = [
-        ("mobile-al", "Mobile County"),
-        ("spring-hill-mobile-al", "Mobile · 36608"),
-        ("cottage-hill-mobile-al", "West Mobile"),
-        ("west-mobile-al", "Mobile · 36695"),
-        ("saraland-al", "North Mobile"),
-        ("semmes-al", "Mobile County"),
-        ("daphne-al", "Eastern Shore"),
-        ("lake-forest-daphne-al", "Daphne"),
-        ("fairhope-al", "Eastern Shore"),
-        ("spanish-fort-al", "Eastern Shore"),
-        ("foley-al", "South Baldwin"),
-        ("gulf-shores-al", "Pleasure Island"),
-        ("orange-beach-al", "Pleasure Island"),
-        ("ono-island-al", "Orange Beach"),
+    GLOBAL_LOC_COLUMNS = [
+        ("Mobile Metro & Bay", False, [
+            ("mobile-al", "Mobile, AL", "Primary Hub", "skyline"),
+            ("downtown-mobile-al", "Downtown & LoDa", "Historic Core", "downtown"),
+            ("midtown-mobile-al", "Midtown & Oakleigh", "Historic Homes", "oak"),
+            ("spring-hill-mobile-al", "Spring Hill", "Mobile · 36608", "home"),
+            ("west-mobile-al", "West Mobile", "Mobile · 36695", "home"),
+            ("saraland-al", "Saraland & Semmes", "North Mobile", "compass"),
+            ("theodore-al", "Theodore & Grand Bay", "South Mobile", "anchor"),
+        ]),
+        ("Eastern Shore & Baldwin", True, [
+            ("daphne-al", "Daphne, AL", "Jubilee City", "bay"),
+            ("fairhope-al", "Fairhope, AL", "Bayfront & Pier", "sail"),
+            ("spanish-fort-al", "Spanish Fort, AL", "Eastern Shore", "fort"),
+            ("foley-al", "Foley, AL", "South Baldwin", "town"),
+            ("robertsdale-al", "Robertsdale & Loxley", "Central Baldwin", "pine"),
+            ("point-clear-al", "Point Clear & Montrose", "Mobile Bay", "drop"),
+        ]),
+        ("Gulf Beaches & Coverage", False, [
+            ("gulf-shores-al", "Gulf Shores, AL", "Beach Rentals", "beach"),
+            ("orange-beach-al", "Orange Beach, AL", "Pleasure Island", "wave"),
+            ("dauphin-island-al", "Dauphin Island, AL", "Barrier Island", "lighthouse"),
+            ("__county_mobile__", "Mobile County Hub", "All Mobile Areas", "map"),
+            ("__county_baldwin__", "Baldwin County Hub", "All Baldwin Areas", "map"),
+            ("__zips__", f"{len(zips_list)} Verified ZIP Codes", "Browse by ZIP", "pin"),
+        ]),
     ]
 
     # Load components & templates
@@ -694,13 +959,122 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     mobile_bar_comp = read_text(os.path.join(SRC_DIR, "components", "mobile_cta_bar.html"))
     footer_comp = read_text(os.path.join(SRC_DIR, "components", "footer.html"))
 
+    def _build_services_mega(nav_loc):
+        cols_html = []
+        mob_links = []
+        for cat_title, is_blue, items in SERVICE_CATEGORIES:
+            head_cls = "z-nav-cat-head z-nav-cat-head--blue" if is_blue else "z-nav-cat-head"
+            ico_cls = "z-nav-ico z-nav-ico--blue" if is_blue else "z-nav-ico"
+            rows = []
+            for sslug, slabel in items:
+                if sslug not in services:
+                    continue
+                surl = service_url_for(nav_loc, sslug)
+                svg = SVC_ICONS.get(sslug, SVC_ICONS["house-cleaning"])
+                rows.append(
+                    f'<a href="{esc(surl)}" class="z-nav-dd-item">'
+                    f'<span class="{ico_cls}">{svg}</span>'
+                    f'<span class="z-nav-dd-txt"><span>{esc(slabel)}</span></span></a>'
+                )
+                mob_lbl = f"{slabel} in {nav_loc['name']}" if nav_loc else slabel
+                mob_links.append(f'<a href="{esc(surl)}" class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#3B3F54] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(mob_lbl)} →</a>')
+            cols_html.append(
+                f'<div class="z-nav-cat"><p class="{head_cls}">{esc(cat_title)}</p>'
+                f'<div class="z-nav-cat-list">{"".join(rows)}</div></div>'
+            )
+        return "".join(cols_html), mob_links
+
+    def _build_locations_mega(nav_loc):
+        mob_links = []
+        if nav_loc:
+            loc_name = nav_loc["name"]
+            near = nearest_for(nav_loc, limit=8)
+            col1_rows = []
+            col2_rows = []
+            for idx, (dist, o) in enumerate(near):
+                svg = _loc_icon_for(o["slug"])
+                ico_cls = "z-nav-ico" if idx < 4 else "z-nav-ico z-nav-ico--blue"
+                row = (
+                    f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item">'
+                    f'<span class="{ico_cls}">{svg}</span>'
+                    f'<span class="z-nav-dd-txt"><span>{esc(o["name"])}</span>'
+                    f'<span class="z-nav-dd-sub">{dist:.1f} mi away</span></span></a>'
+                )
+                (col1_rows if idx < 4 else col2_rows).append(row)
+                mob_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#3B3F54] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>')
+
+            loc_zips = [z for z in (nav_loc.get("zipCodes") or zips_by_hub.get(nav_loc["slug"], [])) if z in valid_zip_codes]
+            col3_rows = [
+                f'<a href="{esc(nav_loc["urlPath"])}" class="z-nav-dd-item"><span class="z-nav-ico">{_loc_icon_for(nav_loc["slug"])}</span><span class="z-nav-dd-txt"><span>{esc(loc_name)}, AL Home</span><span class="z-nav-dd-sub">Local Hub</span></span></a>'
+            ]
+            for z in loc_zips[:2]:
+                col3_rows.append(
+                    f'<a href="/zip/{esc(z)}/" class="z-nav-dd-item"><span class="z-nav-ico z-nav-ico--blue">{LOC_ICONS["pin"]}</span><span class="z-nav-dd-txt"><span>ZIP {esc(z)}</span><span class="z-nav-dd-sub">Verified Territory</span></span></a>'
+                )
+            col3_rows.append(
+                f'<a href="/counties/{esc(nav_loc["countySlug"])}/" class="z-nav-dd-item"><span class="z-nav-ico">{LOC_ICONS["map"]}</span><span class="z-nav-dd-txt"><span>{esc(nav_loc["county"])}</span><span class="z-nav-dd-sub">County Directory</span></span></a>'
+            )
+            col3_rows.append(
+                f'<a href="/locations/" class="z-nav-dd-item"><span class="z-nav-ico z-nav-ico--blue">{LOC_ICONS["compass"]}</span><span class="z-nav-dd-txt"><span>All {len(active_locations)} Locations</span><span class="z-nav-dd-sub">Mobile &amp; Baldwin</span></span></a>'
+            )
+            mob_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#4835B5]">Browse All {len(active_locations)} Locations →</a>')
+            cols_html = (
+                f'<div class="z-nav-cat"><p class="z-nav-cat-head">Nearest to {esc(loc_name)}</p><div class="z-nav-cat-list">{"".join(col1_rows)}</div></div>'
+                f'<div class="z-nav-cat"><p class="z-nav-cat-head z-nav-cat-head--blue">Surrounding Areas</p><div class="z-nav-cat-list">{"".join(col2_rows)}</div></div>'
+                f'<div class="z-nav-cat"><p class="z-nav-cat-head">{esc(loc_name)} Coverage</p><div class="z-nav-cat-list">{"".join(col3_rows)}</div></div>'
+            )
+            zip_foot = " ".join(f'<a href="/zip/{esc(z)}/">ZIP {esc(z)}</a>' for z in loc_zips[:2])
+            loc_foot = (
+                f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All {len(active_locations)} Locations</a></span>'
+                f'<a href="/" class="z-nav-dd-cta">Main Site ↗</a>'
+            )
+            return cols_html, mob_links, loc_foot
+
+        cols = []
+        for col_title, is_blue, entries in GLOBAL_LOC_COLUMNS:
+            head_cls = "z-nav-cat-head z-nav-cat-head--blue" if is_blue else "z-nav-cat-head"
+            ico_cls = "z-nav-ico z-nav-ico--blue" if is_blue else "z-nav-ico"
+            rows = []
+            for slug_key, label, sub, ico_key in entries:
+                if slug_key == "__county_mobile__":
+                    href = "/counties/mobile-county-al/"
+                elif slug_key == "__county_baldwin__":
+                    href = "/counties/baldwin-county-al/"
+                elif slug_key == "__zips__":
+                    href = "/zip/"
+                else:
+                    o = loc_by_slug.get(slug_key)
+                    if not o:
+                        continue
+                    href = o["urlPath"]
+                    mob_links.append(f'<a href="{esc(href)}" class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#3B3F54] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(label)} →</a>')
+                rows.append(
+                    f'<a href="{esc(href)}" class="z-nav-dd-item">'
+                    f'<span class="{ico_cls}">{LOC_ICONS[ico_key]}</span>'
+                    f'<span class="z-nav-dd-txt"><span>{esc(label)}</span>'
+                    f'<span class="z-nav-dd-sub">{esc(sub)}</span></span></a>'
+                )
+            cols.append(
+                f'<div class="z-nav-cat"><p class="{head_cls}">{esc(col_title)}</p>'
+                f'<div class="z-nav-cat-list">{"".join(rows)}</div></div>'
+            )
+        mob_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#4835B5]">All {len(active_locations)} Locations &amp; {len(zips_list)} ZIPs →</a>')
+        loc_foot = (
+            f'<a href="/locations/">Browse All {len(active_locations)} Locations &amp; Neighborhoods →</a>'
+            f'<a href="/zip/" class="z-nav-dd-cta">Check {len(zips_list)} ZIP Codes →</a>'
+        )
+        return "".join(cols), mob_links, loc_foot
+
     def render_nav_and_footer(nav_loc, is_home=False):
         lang_toggle = (
-            '<div role="group" aria-label="Language switcher" class="hidden items-center rounded-full border border-white/18 bg-white/[0.06] p-0.5 text-[11px] font-semibold text-white/85 lg:inline-flex">'
-            '<button type="button" data-lang-switch="en" aria-pressed="true" class="rounded-full bg-gradient-to-r from-[#4B39B8] to-[#00A8FF] px-2.5 py-1 uppercase text-white">EN</button>'
-            '<button type="button" data-lang-switch="es" aria-pressed="false" class="rounded-full px-2.5 py-1 uppercase hover:text-white">ES</button>'
+            '<div role="group" aria-label="Language switcher" class="hidden items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] p-0.5 text-[11px] font-semibold text-[#4B4F66] lg:inline-flex">'
+            '<button type="button" data-lang-switch="en" aria-pressed="true" class="rounded-full bg-[#4835B5] px-2.5 py-1 uppercase text-white">EN</button>'
+            '<button type="button" data-lang-switch="es" aria-pressed="false" class="rounded-full px-2.5 py-1 uppercase hover:text-[#4835B5]">ES</button>'
             '</div>'
         ) if is_home else ""
+
+        svc_mega_html, mob_svc_links = _build_services_mega(nav_loc)
+        loc_mega_html, mob_loc_links, loc_foot = _build_locations_mega(nav_loc)
 
         if nav_loc:
             loc_name = nav_loc["name"]
@@ -714,49 +1088,30 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             svc_all_href = f"{home_href}#local-services"
             svc_all_lbl = f"All {loc_name} Services"
 
-            svc_links = []
-            mob_svc_links = []
-            for sslug, slabel in SERVICE_MENU_ORDER:
-                surl = service_url_for(nav_loc, sslug)
-                svc_links.append(f'<a href="{esc(surl)}" class="z-nav-dd-item"><span>{esc(slabel)}</span><span class="z-nav-dd-meta">→</span></a>')
-                mob_svc_links.append(f'<a href="{esc(surl)}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(slabel)} in {esc(loc_name)} →</a>')
-
             near = nearest_for(nav_loc, limit=8)
             loc_head = f"Neighborhoods &amp; Areas Near {loc_name}"
             loc_all_href = f"/counties/{nav_loc['countySlug']}/"
             loc_all_lbl = nav_loc["county"]
-            loc_links = []
-            mob_loc_links = []
-            for dist, o in near:
-                loc_links.append(f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item"><span>{esc(o["name"])}</span><span class="z-nav-dd-meta">{dist:.1f} mi</span></a>')
-                mob_loc_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>')
-
             loc_zips = [z for z in (nav_loc.get("zipCodes") or zips_by_hub.get(nav_loc["slug"], [])) if z in valid_zip_codes]
-            zip_foot = " ".join(f'<a href="/zip/{esc(z)}/">ZIP {esc(z)}</a>' for z in loc_zips[:2])
-            loc_foot = (
-                f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All {len(active_locations)} Locations</a></span>'
-                f'<a href="/">Main Site ↗</a>'
-            )
-            mob_loc_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">Browse All {len(active_locations)} Locations →</a>')
 
             ft_brand = f"ZOIRIS · {loc_name.upper()}, AL"
             ft_tag = f"Contract-free residential & commercial cleaning serving {loc_name} and {nav_loc['county']}, AL · English & Español."
             ft_exp_head = f"Explore {loc_name}"
             ft_exp_html = (
-                f'<li><a href="{esc(home_href)}" class="inline-flex min-h-[36px] items-center hover:text-white">{esc(loc_name)}, AL Home</a></li>'
-                f'<li><a href="{esc(service_url_for(nav_loc, "house-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">House Cleaning in {esc(loc_name)}</a></li>'
-                f'<li><a href="{esc(service_url_for(nav_loc, "deep-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Deep Cleaning in {esc(loc_name)}</a></li>'
-                f'<li><a href="{esc(service_url_for(nav_loc, "move-out-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Move-Out Cleaning in {esc(loc_name)}</a></li>'
-                f'<li><a href="{esc(service_url_for(nav_loc, "commercial-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-white">Commercial Cleaning</a> · <a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Guides</a></li>'
+                f'<li><a href="{esc(home_href)}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">{esc(loc_name)}, AL Home</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "house-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">House Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "deep-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Deep Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "move-out-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Move-Out Cleaning in {esc(loc_name)}</a></li>'
+                f'<li><a href="{esc(service_url_for(nav_loc, "commercial-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Commercial Cleaning</a> · <a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Guides</a></li>'
             )
             ft_mkt_head = f"Nearby {loc_name} Areas"
             ft_pills = [
-                f'<a href="{esc(o["urlPath"])}" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">{esc(o["name"])}</a>'
+                f'<a href="{esc(o["urlPath"])}" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">{esc(o["name"])}</a>'
                 for _, o in near[:6]
             ]
             if loc_zips:
-                ft_pills.append(f'<a href="/zip/{esc(loc_zips[0])}/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">ZIP {esc(loc_zips[0])}</a>')
-            ft_pills.append('<a href="/locations/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#38BDF8]/40 bg-[#4B39B8]/40 px-3.5 font-semibold text-white hover:bg-[#5E49D6]">All Areas →</a>')
+                ft_pills.append(f'<a href="/zip/{esc(loc_zips[0])}/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">ZIP {esc(loc_zips[0])}</a>')
+            ft_pills.append('<a href="/locations/" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F3F0FA] px-3.5 font-semibold text-[#4835B5] hover:bg-[#4835B5] hover:text-white">All Areas →</a>')
         else:
             home_href = "/"
             logo_sub = "Cleaning Services"
@@ -766,49 +1121,31 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             mob_home_lbl = "Home"
             svc_head = f"All {len(services)} Cleaning Services"
             svc_all_href = "/services/"
-            svc_all_lbl = "Services Directory"
-
-            svc_links = []
-            mob_svc_links = []
-            for sslug, slabel in SERVICE_MENU_ORDER:
-                surl = services[sslug]["canonicalUrl"]
-                svc_links.append(f'<a href="{esc(surl)}" class="z-nav-dd-item"><span>{esc(slabel)}</span><span class="z-nav-dd-meta">→</span></a>')
-                mob_svc_links.append(f'<a href="{esc(surl)}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(slabel)} →</a>')
-
+            svc_all_lbl = f"View All {len(services)} Services"
             loc_head = "Mobile &amp; Baldwin County"
             loc_all_href = "/locations/"
             loc_all_lbl = f"All {len(active_locations)} Locations"
-            loc_links = []
-            mob_loc_links = []
-            for lslug, lmeta in GLOBAL_FEATURED_LOCS:
-                o = loc_by_slug.get(lslug)
-                if not o:
-                    continue
-                loc_links.append(f'<a href="{esc(o["urlPath"])}" class="z-nav-dd-item"><span>{esc(o["name"])}</span><span class="z-nav-dd-meta">{esc(lmeta)}</span></a>')
-                mob_loc_links.append(f'<a href="{esc(o["urlPath"])}" class="rounded-lg px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/[0.06] hover:text-white">{esc(o["name"])}, AL →</a>')
-            loc_foot = f'<a href="/counties/mobile-county-al/">Mobile County</a> · <a href="/counties/baldwin-county-al/">Baldwin County</a> · <a href="/zip/">{len(zips_list)} ZIP Codes →</a>'
-            mob_loc_links.append(f'<a href="/locations/" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#38BDF8]">All {len(active_locations)} Locations &amp; {len(zips_list)} ZIPs →</a>')
 
             ft_brand = "ZOIRIS CLEANING SERVICES"
             ft_tag = "Contract-free residential & commercial cleaning across Mobile and Baldwin County, Alabama · English & Español."
             ft_exp_head = "Explore"
             ft_exp_html = (
-                f'<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-white">All {len(services)} Cleaning Services</a></li>'
-                f'<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-white">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-white">{len(zips_list)} ZIP Codes</a></li>'
-                '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-white">Cleaning Guides &amp; Checklists</a></li>'
-                '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-white">Visual Showcase</a></li>'
-                '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-white">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-white">Contact</a></li>'
+                f'<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">All {len(services)} Cleaning Services</a></li>'
+                f'<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">{len(zips_list)} ZIP Codes</a></li>'
+                '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cleaning Guides &amp; Checklists</a></li>'
+                '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Visual Showcase</a></li>'
+                '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Contact</a></li>'
             )
             ft_mkt_head = "Primary Markets"
             ft_pills = [
-                '<a href="/mobile-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Mobile, AL</a>',
-                '<a href="/daphne-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Daphne, AL</a>',
-                '<a href="/fairhope-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Fairhope, AL</a>',
-                '<a href="/spanish-fort-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Spanish Fort</a>',
-                '<a href="/foley-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Foley, AL</a>',
-                '<a href="/gulf-shores-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Gulf Shores</a>',
-                '<a href="/orange-beach-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 hover:border-[#38BDF8] hover:text-white">Orange Beach</a>',
-                '<a href="/counties/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#38BDF8]/40 bg-[#4B39B8]/40 px-3.5 font-semibold text-white hover:bg-[#5E49D6]">All Areas →</a>',
+                '<a href="/mobile-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Mobile, AL</a>',
+                '<a href="/daphne-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Daphne, AL</a>',
+                '<a href="/fairhope-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Fairhope, AL</a>',
+                '<a href="/spanish-fort-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Spanish Fort</a>',
+                '<a href="/foley-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Foley, AL</a>',
+                '<a href="/gulf-shores-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Gulf Shores</a>',
+                '<a href="/orange-beach-al/" class="inline-flex min-h-[36px] items-center rounded-full border border-[#E4E0EE] bg-[#F8F7FC] px-3.5 font-medium text-[#3B3F54] hover:border-[#4835B5] hover:text-[#4835B5]">Orange Beach</a>',
+                '<a href="/counties/" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F3F0FA] px-3.5 font-semibold text-[#4835B5] hover:bg-[#4835B5] hover:text-white">All Areas →</a>',
             ]
 
         hdr = (
@@ -822,11 +1159,11 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{SERVICES_DD_HEADING}}", esc(svc_head))
             .replace("{{SERVICES_DD_ALL_HREF}}", esc(svc_all_href))
             .replace("{{SERVICES_DD_ALL_LABEL}}", esc(svc_all_lbl))
-            .replace("{{SERVICES_DD_LINKS_HTML}}", "".join(svc_links))
+            .replace("{{SERVICES_DD_LINKS_HTML}}", svc_mega_html)
             .replace("{{LOCATIONS_DD_HEADING}}", loc_head)
             .replace("{{LOCATIONS_DD_ALL_HREF}}", esc(loc_all_href))
             .replace("{{LOCATIONS_DD_ALL_LABEL}}", esc(loc_all_lbl))
-            .replace("{{LOCATIONS_DD_LINKS_HTML}}", "".join(loc_links))
+            .replace("{{LOCATIONS_DD_LINKS_HTML}}", loc_mega_html)
             .replace("{{LOCATIONS_DD_FOOT_HTML}}", loc_foot)
             .replace("{{MOBILE_DRAWER_TITLE}}", esc(mob_title))
             .replace("{{MOBILE_HOME_LABEL}}", esc(mob_home_lbl))
@@ -859,7 +1196,8 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
     def write_page(url_path: str, title: str, desc: str, robots: str, main_html: str, page_type: str, sitemap_cat: str,
                    og_img: str = "/images/precision-cleaning-detail.jpg", og_alt: str = "Zoiris Cleaning Services in Mobile and Baldwin County, Alabama",
                    hero_desk: str = "", hero_mob: str = "", geo_place: str = "Mobile, Alabama", geo_lat: float = 30.6954, geo_lng: float = -88.0399,
-                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = "", nav_loc: dict = None, zip_code: str = ""):
+                   breadcrumbs: list = None, faqs: list = None, service_obj: dict = None, city_obj: dict = None, include_quote: bool = True, standards_html: str = "", post_quote_html: str = "", nav_loc: dict = None, zip_code: str = ""):
+        main_html, post_quote_html = harmonize_inner_page(main_html, post_quote_html, page_type)
         out_f = url_path_to_dist_file(dist_dir, url_path)
         # Publication gate: pages that have not passed the quality rubric (or owner review) stay live for users but are not indexable.
         gate = quality_decisions.get(url_path)
@@ -872,7 +1210,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         fp = writer.page_fingerprint({
             "url": url_path, "title": title, "desc": desc, "robots": robots, "main": main_html, "type": page_type,
             "og": [og_img, og_alt], "hero": [hero_desk, hero_mob], "geo": [geo_place, geo_lat, geo_lng],
-            "bc": breadcrumbs, "faqs": faqs, "quote": include_quote, "standards": standards_html, "ga4": ga4_script,
+            "bc": breadcrumbs, "faqs": faqs, "quote": include_quote, "standards": standards_html, "post_quote": post_quote_html, "ga4": ga4_script,
             "nav_loc": nav_loc["slug"] if nav_loc else "", "nav_spokes": len(nav_loc["spokes"]) if nav_loc else len(active_locations),
             "svc": {k: service_obj.get(k) for k in ("slug", "name", "kicker")} if service_obj else None,
             "city": {k: city_obj.get(k) for k in ("slug", "name", "county", "geo", "verifiedOperationalCoverage")} if city_obj else None,
@@ -928,6 +1266,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{MAIN_HTML}}", main_html)
             .replace("{{SERVICE_STANDARDS_HTML}}", standards_html)
             .replace("{{QUOTE_SECTION_HTML}}", quote_comp if include_quote else "")
+            .replace("{{POST_QUOTE_HTML}}", post_quote_html)
             .replace("{{FOOTER_HTML}}", ftr)
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
         )
@@ -967,6 +1306,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             breadcrumbs=rec["breadcrumbs"],
             faqs=rec["faqs"],
             include_quote=inc_quote,
+            post_quote_html=rec.get("postQuoteHtml", ""),
         )
 
     # 2. Build 14 Master Service Pages (from /data/services/*.json)
@@ -1000,36 +1340,40 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             unpublished.extend((sp["urlPath"], "parent_unverified") for sp in loc["spokes"])
             continue
         c_place = f"{loc['name']}, Alabama"
+        loc_zips_all = loc.get("zipCodes") or zips_by_hub.get(loc["slug"], [])
+        loc_valid_zips = [z for z in loc_zips_all if z in valid_zip_codes]
+        zips_pills_clean = "".join(
+            (f'<a href="/zip/{esc(z)}/" class="rounded-full border border-[#DDD6F3] bg-[#F3F0FA] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#4835B5] transition-colors hover:border-[#4835B5] hover:bg-[#4835B5] hover:text-white">ZIP {esc(z)} →</a>'
+             if z in valid_zip_codes else
+             f'<span class="rounded-full border border-[#E4E0EE] bg-[#FAF9FC] px-3 py-1 font-mono text-xs font-semibold text-[#1A1B2E]">{esc(z)}</span>')
+            for z in loc_zips_all
+        )
+        near_pills_clean = "".join(
+            f'<a href="{esc(o["urlPath"])}" class="rounded-full border border-[#D4E3F5] bg-[#EFF4FB] px-3.5 py-1.5 text-xs font-semibold text-[#285890] transition-colors hover:border-[#4835B5] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>'
+            for dist, o in nearest_for(loc, limit=8)
+        )
+        hub_post_quote = ""
+
         if loc.get("isGeneratedHub"):
             # Render from generated_city_hub.html template (e.g. Grand Bay, Spring Hill, Cottage Hill, etc.)
             nh_html = "".join(f"<li>✓ {esc(n)}</li>" for n in loc["neighborhoods"])
             cor_html = "".join(f"<li>• {esc(c)}</li>" for c in loc["corridors"])
-            zips_html = "".join(
-                (f'<a href="/zip/{esc(z)}/" class="rounded-full border border-[#4B39B8]/25 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-[#4B39B8] transition-colors hover:border-[#4B39B8] hover:bg-[#4B39B8] hover:text-white">{esc(z)} →</a>'
-                 if z in valid_zip_codes else
-                 f'<span class="rounded-full border border-[#0D0F18]/15 bg-white px-3 py-1 font-mono text-xs font-semibold text-[#090A14]">{esc(z)}</span>')
-                for z in loc["zipCodes"]
-            )
             deep_paras = loc.get("localParagraphs") or []
             deep_dive_html = (
-                '<div class="mx-auto mt-10 max-w-4xl rounded-3xl border border-[#0D0F18]/10 bg-white p-7 shadow-sm sm:p-9">'
-                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#4B39B8] uppercase">{esc(loc.get("localGuideEyebrow", "Local Property & Cleaning Brief"))}</p>'
-                f'<h3 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">{esc(loc.get("localGuideHeading", "How Our Crews Care for " + loc["name"] + " Properties"))}</h3>'
+                '<div class="mt-7 rounded-3xl border border-[#4835B5]/15 bg-white p-7 shadow-sm sm:p-8">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#4835B5] uppercase">{esc(loc.get("localGuideEyebrow", "Local Property & Cleaning Brief"))}</p>'
+                f'<h3 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E]">{esc(loc.get("localGuideHeading", "How Our Crews Care for " + loc["name"] + " Properties"))}</h3>'
                 '<div class="mt-4 space-y-3.5 text-[15px] leading-relaxed text-[#2D3142]">'
                 + "".join(f"<p>{esc(p)}</p>" for p in deep_paras)
                 + "</div></div>"
             ) if deep_paras else ""
             cards_html = "".join(
-                f'<a href="{esc(sp["urlPath"])}" class="z-chamfer-sm z-card-lift block border border-[#0D0F18]/12 bg-white p-6 shadow-sm transition-all hover:border-[#4B39B8]">'
-                f'<p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(loc["name"])}, AL</p>'
-                f'<h3 class="mt-2 font-display text-xl font-semibold text-[#090A14]">{esc(sp["serviceName"])}</h3>'
+                f'<a href="{esc(sp["urlPath"])}" class="z-chamfer-sm z-card-lift block border border-[#4835B5]/15 bg-white p-6 shadow-sm transition-all hover:border-[#4835B5]">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">{esc(loc["name"])}, AL</p>'
+                f'<h3 class="mt-2 font-display text-xl font-semibold text-[#1A1B2E]">{esc(sp["serviceName"])}</h3>'
                 f'<p class="mt-2 text-sm leading-relaxed text-[#3B3F54]">{esc(sp["heroLead"])}</p>'
-                f'<span class="mt-4 inline-block font-mono text-xs font-semibold text-[#4B39B8]">Explore Service →</span></a>'
+                f'<span class="mt-4 inline-block font-mono text-xs font-semibold text-[#4835B5]">Explore Service →</span></a>'
                 for sp in loc["spokes"]
-            )
-            near_html = "".join(
-                f'<a href="{esc(o["urlPath"])}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>'
-                for dist, o in nearest_for(loc, limit=8)
             )
             hub_main = (
                 hub_tpl
@@ -1047,19 +1391,37 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 .replace("{{CLIMATE_HEADLINE}}", esc(loc["climateHeadline"]))
                 .replace("{{CLIMATE_BODY}}", esc(loc["climateBody"]))
                 .replace("{{HOUSING_MIX}}", esc(loc["housingMix"]))
-                .replace("{{NEIGHBORHOODS_HTML}}", nh_html)
-                .replace("{{CORRIDORS_HTML}}", cor_html)
-                .replace("{{ZIPS_HTML}}", zips_html)
                 .replace("{{CITY_SPOKE_CARDS_HTML}}", cards_html)
-                .replace("{{NEARBY_LOCATIONS_HTML}}", near_html)
-                .replace("{{GEO_LAT}}", str(loc["geo"]["lat"]))
-                .replace("{{GEO_LNG}}", str(loc["geo"]["lng"]))
-                .replace("{{GEO_LNG_ABS}}", str(abs(loc["geo"]["lng"])))
                 .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(loc["faqs"]))
+            )
+            # Organized Service Area, Neighborhoods, ZIPs & Satellite Map cleanly at the bottom right on top of the Footer
+            hub_post_quote = (
+                f'<section id="local-coverage-footer" data-surface="light" class="pt-14 pb-6 text-[#1A1B2E] sm:pt-20 sm:pb-8">'
+                f'<div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">'
+                f'<div class="rounded-3xl border border-[#4835B5]/15 bg-white p-6 shadow-md sm:p-9">'
+                f'<div class="border-b border-[#E6E2F0] pb-5">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Service Territory · {esc(loc["county"])}</p>'
+                f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">{esc(loc["name"])}, AL Neighborhoods, ZIP Codes &amp; Nearby Coverage</h2>'
+                f'</div>'
+                f'<div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">'
+                f'<div><h3 class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Key Neighborhoods</h3><ul class="mt-3 space-y-2 text-sm text-[#2D3142]">{nh_html}</ul></div>'
+                f'<div><h3 class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">Major Corridors</h3><ul class="mt-3 space-y-2 text-sm text-[#2D3142]">{cor_html}</ul></div>'
+                f'</div>'
+                + (f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap gap-2">{zips_pills_clean}</div></div>' if zips_pills_clean else '')
+                + f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">Nearby Verified Communities</p><div class="mt-3 flex flex-wrap gap-2">{near_pills_clean}</div></div>'
+                f'</div></div></section>'
+                + build_clean_city_map_card(
+                    title=f'{loc["name"]}, Alabama Service Area',
+                    subtitle=f'Coordinates {loc["geo"]["lat"]}° N, {abs(loc["geo"]["lng"])}° W · Active Verified Territory',
+                    eyebrow="Live Aerial Satellite Territory",
+                    lat=loc["geo"]["lat"],
+                    lng=loc["geo"]["lng"],
+                    zoom=12,
+                )
             )
         else:
             hub_main = loc["mainContentHtml"]
-            # Automatically append service cards for ALL spokes not already linked in hub_main so EVERY hub shows all 14 local services!
+            # Append any missing local service cards cleanly into hub_main (so all 18 services are discoverable)
             extra_by_href = {el["href"]: el for el in (loc.get("extraSpokeLinks") or [])}
             auto_cards = []
             seen_hrefs = set()
@@ -1072,54 +1434,61 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 lbl = el["label"] if el else f'{sp.get("serviceName") or services.get(sp["serviceSlug"], {}).get("name", sp["serviceSlug"])} in {loc["name"]}'
                 smry = el["summary"] if el else (sp.get("heroLead") or sp.get("metaDescription") or "")
                 auto_cards.append(
-                    f'<a href="{esc(u)}" class="z-card-lift rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
-                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(loc["name"])}, AL · Dedicated Service</p>'
-                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(lbl)} →</h3>'
+                    f'<a href="{esc(u)}" class="z-card-lift rounded-2xl border border-[#4835B5]/15 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4835B5]">'
+                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#285890] uppercase">{esc(loc["name"])}, AL · Dedicated Service</p>'
+                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#1A1B2E]">{esc(lbl)} →</h3>'
                     f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(smry)}</p></a>'
                 )
             if auto_cards:
-                hub_main += (
-                    f'<section data-surface="light" class="bg-[#F8F7F4] py-12 text-[#0D0F18]">'
+                suite_sec = (
+                    f'<section data-surface="light" class="py-12 text-[#1A1B2E]">'
                     f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
-                    f'<h2 class="font-display text-2xl font-semibold text-[#090A14]">Complete Local Service Suite in {esc(loc["name"])}, AL</h2>'
+                    f'<h2 class="font-display text-2xl font-semibold text-[#1A1B2E]">Complete Local Service Suite in {esc(loc["name"])}, AL</h2>'
                     f'<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{"".join(auto_cards)}</div></div></section>'
                 )
+                # Insert right before #reviews (right after #local-services) so FAQs flow directly into #quote!
+                m_rev = re.search(r'<section\b[^>]*\bid="reviews"', hub_main)
+                if m_rev:
+                    hub_main = hub_main[:m_rev.start()] + suite_sec + hub_main[m_rev.start():]
+                else:
+                    hub_main += suite_sec
+            # Remove duplicate "PRIMARY ZIP CODES COVERED" strip inside top #overview so ZIP codes live cleanly & exclusively in the organized bottom Service Area card above Footer!
+            hub_main = re.sub(
+                r'<div[^>]*>\s*<p[^>]*>Primary ZIP Codes Covered</p>.*?</div>\s*</div>(?=\s*</div>\s*<div[^>]*lg:col-span-5)',
+                '', hub_main, flags=re.S | re.I
+            )
+            hub_main = re.sub(
+                r'<div[^>]*border-t[^>]*>\s*<p[^>]*>Primary ZIP Codes Covered</p>\s*<div[^>]*>.*?</div>\s*</div>',
+                '', hub_main, flags=re.S | re.I
+            )
+            # Place Child Neighborhood Hubs, Verified ZIP Codes & Nearby Communities cleanly inside ONE organized card at the bottom right above the Footer (on top of the extracted #city-map!)
+            child_block = ""
             if loc.get("childCommunityLinks"):
                 child_cards = "".join(
-                    f'<a href="{esc(ch["href"])}" class="z-card-lift rounded-2xl border border-[#0D0F18]/12 bg-white p-5 text-left shadow-sm transition-all hover:border-[#4B39B8]">'
-                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">{esc(ch.get("tag", "Neighborhood Hub"))}</p>'
-                    f'<h3 class="mt-1 font-display text-lg font-semibold text-[#090A14]">{esc(ch["name"])} →</h3>'
-                    f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(ch["summary"])}</p></a>'
+                    f'<a href="{esc(ch["href"])}" class="z-card-lift rounded-2xl border border-[#E4E0EE] bg-[#FAF9FC] p-4 text-left transition-all hover:border-[#4835B5] hover:bg-white">'
+                    f'<p class="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#285890] uppercase">{esc(ch.get("tag", "Neighborhood Hub"))}</p>'
+                    f'<h3 class="mt-1 font-display text-base font-semibold text-[#1A1B2E]">{esc(ch["name"])} →</h3>'
+                    f'<p class="mt-1 text-xs leading-relaxed text-[#4B4F66]">{esc(ch["summary"])}</p></a>'
                     for ch in loc["childCommunityLinks"]
                 )
-                hub_main += (
-                    f'<section data-surface="light" class="bg-white py-12 text-[#0D0F18]">'
-                    f'<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
-                    f'<p class="font-mono text-xs font-semibold tracking-[0.2em] text-[#4B39B8] uppercase">Hyper-Local Neighborhood &amp; Community Hubs</p>'
-                    f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#090A14]">Explore Dedicated Neighborhood Pages Near {esc(loc["name"])}, AL</h2>'
-                    f'<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{child_cards}</div></div></section>'
+                child_block = (
+                    f'<div class="mt-6 border-t border-[#E6E2F0] pt-6">'
+                    f'<p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Dedicated Neighborhood &amp; Community Hubs</p>'
+                    f'<div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">{child_cards}</div></div>'
                 )
-            # Verified ZIP Codes + Nearby Communities semantic cross-link strip on legacy hubs
-            legacy_zips = [z for z in (loc.get("zipCodes") or zips_by_hub.get(loc["slug"], [])) if z in valid_zip_codes]
-            near_pills = "".join(
-                f'<a href="{esc(o["urlPath"])}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(o["name"])}, AL ({dist:.1f} mi) →</a>'
-                for dist, o in nearest_for(loc, limit=8)
+            hub_post_quote = (
+                f'<section id="local-coverage-footer" data-surface="light" class="pt-14 pb-6 text-[#1A1B2E] sm:pt-20 sm:pb-8">'
+                f'<div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">'
+                f'<div class="rounded-3xl border border-[#4835B5]/15 bg-white p-6 shadow-md sm:p-9">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Service Territory · {esc(loc["county"])}</p>'
+                f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">{esc(loc["name"])}, AL Verified Coverage, ZIP Codes &amp; Nearby Communities</h2>'
+                f'<p class="z-aeo-answer mt-4 rounded-2xl border border-[#E4E0EE] bg-[#FAF9FC] p-4 text-sm leading-relaxed text-[#2D3142]">'
+                f'Zoiris Cleaning Services serves {esc(loc["name"])}, Alabama ({esc(loc["county"])}) with {len(services)} contract-free residential and commercial cleaning services, bilingual English &amp; Español support, and personalized estimates at (251) 220-2515.</p>'
+                + (f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap gap-2">{zips_pills_clean}</div></div>' if zips_pills_clean else '')
+                + f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">Nearby Verified Communities</p><div class="mt-3 flex flex-wrap gap-2">{near_pills_clean}</div></div>'
+                + child_block
+                + f'</div></div></section>'
             )
-            zip_pills = "".join(
-                f'<a href="/zip/{esc(z)}/" class="rounded-full border border-[#4B39B8]/25 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-[#4B39B8] transition-colors hover:border-[#4B39B8] hover:bg-[#4B39B8] hover:text-white">ZIP {esc(z)} →</a>'
-                for z in legacy_zips
-            )
-            if zip_pills or near_pills:
-                hub_main += (
-                    f'<section data-surface="light" class="bg-[#F8F7F4] py-12 text-[#0D0F18]">'
-                    f'<div class="mx-auto max-w-5xl px-5 text-center sm:px-6">'
-                    f'<p class="z-aeo-answer mx-auto mb-8 max-w-3xl rounded-2xl border border-[#4B39B8]/25 bg-white p-5 text-left text-sm leading-relaxed text-[#2D3142]">'
-                    f'Zoiris Cleaning Services serves {esc(loc["name"])}, Alabama ({esc(loc["county"])}) with {len(services)} contract-free residential and commercial cleaning services, bilingual English &amp; Español support, and personalized estimates at (251) 220-2515.</p>'
-                    + (f'<p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">{zip_pills}</div>' if zip_pills else '')
-                    + f'<p class="mt-8 font-mono text-xs font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">Nearby Verified Communities</p>'
-                    f'<div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">{near_pills}</div>'
-                    f'</div></section>'
-                )
 
         write_page(
             url_path=loc["urlPath"],
@@ -1139,6 +1508,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             breadcrumbs=loc["breadcrumbs"],
             faqs=loc["faqs"],
             city_obj=loc,
+            post_quote_html=hub_post_quote,
             nav_loc=loc,
         )
 
@@ -1159,16 +1529,17 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             loc_zips_for_sp = loc.get("zipCodes") or zips_by_hub.get(loc["slug"], [])
             st_html = render_standards_component(standards_comp, parent_svc, city_name=loc["name"], zip_codes=loc_zips_for_sp) if parent_svc else ""
 
+            sp_post_quote = ""
             if sp.get("isGeneratedGapSpoke"):
                 sib_html = "".join(
-                    f'<a href="{esc(shref)}" class="rounded-full border border-[#0D0F18]/15 bg-white px-4 py-2 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(sname)} in {esc(loc["name"])} →</a>'
+                    f'<a href="{esc(shref)}" class="rounded-full border border-[#E4E0EE] bg-[#FAF9FC] px-3.5 py-1.5 text-xs font-semibold text-[#1A1B2E] transition-colors hover:border-[#4835B5] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(sname)} in {esc(loc["name"])} →</a>'
                     for sname, shref in sibling_links if shref != sp["urlPath"]
                 )
                 paras_html = "".join(f"<p>{esc(p)}</p>" for p in sp["localParagraphs"])
                 hl_items = sp.get("localHighlights") or []
                 hl_html = (
-                    '<div class="mt-7 rounded-2xl border border-[#4B39B8]/25 bg-white p-6">'
-                    f'<p class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#4B39B8] uppercase">{esc(sp.get("localHighlightsLabel", "Local Property & Surface Priorities"))}</p>'
+                    '<div class="mt-7 rounded-2xl border border-[#4835B5]/18 bg-white p-6 shadow-sm">'
+                    f'<p class="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#4835B5] uppercase">{esc(sp.get("localHighlightsLabel", "Local Property & Surface Priorities"))}</p>'
                     '<ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#2D3142]">'
                     + "".join(f"<li>• {esc(x)}</li>" for x in hl_items)
                     + "</ul></div>"
@@ -1192,11 +1563,11 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     "tile-grout-cleaning": ("/guides/tile-and-grout-care-humid-gulf-coast-homes/", "Read: Tile & Grout Care Guide for Humid Gulf Coast Homes →"),
                 }
                 gpair = guide_map.get(sp["serviceSlug"])
-                guide_html = f'<p><a href="{esc(gpair[0])}" class="text-[#BAE6FD] underline hover:text-white">{esc(gpair[1])}</a></p>' if gpair else ""
+                guide_html = f'<p><a href="{esc(gpair[0])}" class="font-semibold text-[#4835B5] underline hover:text-[#285890]">{esc(gpair[1])}</a></p>' if gpair else ""
                 sp_zlinks = [z for z in loc_zips_for_sp if z in valid_zip_codes]
                 if sp_zlinks:
                     guide_html += "".join(
-                        f'<p><a href="/zip/{esc(z)}/" class="text-[#BAE6FD] underline hover:text-white">ZIP {esc(z)} Local Service Territory →</a></p>'
+                        f'<p><a href="/zip/{esc(z)}/" class="font-semibold text-[#4835B5] underline hover:text-[#285890]">ZIP {esc(z)} Local Service Territory →</a></p>'
                         for z in sp_zlinks[:2]
                     )
                 sp_main = (
@@ -1213,7 +1584,6 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     .replace("{{LOCAL_HEADING}}", esc(sp["localHeading"]))
                     .replace("{{LOCAL_PARAGRAPHS_HTML}}", paras_html)
                     .replace("{{LOCAL_HIGHLIGHTS_HTML}}", hl_html)
-                    .replace("{{LOCAL_NEIGHBORHOODS_NOTE}}", esc(sp["localNeighborhoodsNote"]))
                     .replace("{{SCOPING_HEADING}}", esc(sp.get("scopingHeading", "Personalized Scoping — Zero Locked Contracts")))
                     .replace("{{SCOPING_BULLETS_HTML}}", scoping_bullets)
                     .replace("{{PARENT_SERVICE_URL}}", esc(parent_svc["canonicalUrl"] if parent_svc else "/services/"))
@@ -1222,18 +1592,39 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     .replace("{{COUNTY_URL}}", esc(f"/counties/{loc['countySlug']}/"))
                     .replace("{{COUNTY_NAME}}", esc(loc["county"]))
                     .replace("{{RELATED_GUIDE_LINK_HTML}}", guide_html)
-                    .replace("{{SIBLING_SERVICES_HTML}}", sib_html)
                     .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(sp["faqs"]))
+                )
+                sp_post_quote = (
+                    f'<section id="local-coverage-footer" data-surface="light" class="pt-14 pb-16 text-[#1A1B2E] sm:pt-20 sm:pb-20">'
+                    f'<div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">'
+                    f'<div class="rounded-3xl border border-[#4835B5]/15 bg-white p-6 shadow-md sm:p-9">'
+                    f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Service Coverage · {esc(loc["name"])}, AL</p>'
+                    f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">Neighborhoods, ZIP Codes &amp; Related Services in {esc(loc["name"])}, AL</h2>'
+                    f'<p class="mt-3 text-sm leading-relaxed text-[#3B3F54]">{esc(sp["localNeighborhoodsNote"])}</p>'
+                    + (f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap gap-2">{zips_pills_clean}</div></div>' if zips_pills_clean else '')
+                    + f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">More Cleaning Services in {esc(loc["name"])}, AL</p><div class="mt-3 flex flex-wrap gap-2">{sib_html}</div></div>'
+                    f'</div></div></section>'
                 )
             else:
                 sp_main = sp["mainContentHtml"]
-                # Also link any new sibling gap spokes on existing city-service pages
+                # Place sibling services & verified city ZIPs cleanly at the bottom right above the Footer
+                extra_sib = ""
                 if loc.get("extraSpokeLinks"):
-                    sib_bar = "".join(
-                        f'<a href="{esc(el["href"])}" class="rounded-full border border-[#4B39B8]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8]">{esc(el["label"])} →</a>'
+                    extra_sib = "".join(
+                        f'<a href="{esc(el["href"])}" class="rounded-full border border-[#E4E0EE] bg-[#FAF9FC] px-3.5 py-1.5 text-xs font-semibold text-[#1A1B2E] transition-colors hover:border-[#4835B5] hover:bg-[#F3F0FA] hover:text-[#4835B5]">{esc(el["label"])} →</a>'
                         for el in loc["extraSpokeLinks"]
                     )
-                    sp_main += f'<div class="bg-[#F6F4EF] px-5 py-6 text-center"><div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2.5">{sib_bar}</div></div>'
+                if extra_sib or zips_pills_clean:
+                    sp_post_quote = (
+                        f'<section id="local-coverage-footer" data-surface="light" class="pt-14 pb-16 text-[#1A1B2E] sm:pt-20 sm:pb-20">'
+                        f'<div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">'
+                        f'<div class="rounded-3xl border border-[#4835B5]/15 bg-white p-6 shadow-md sm:p-9">'
+                        f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Service Coverage · {esc(loc["name"])}, AL</p>'
+                        f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">{esc(loc["name"])}, AL Service Area &amp; Related Cleaning Options</h2>'
+                        + (f'<div class="mt-5 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap gap-2">{zips_pills_clean}</div></div>' if zips_pills_clean else '')
+                        + (f'<div class="mt-5 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">More Services in {esc(loc["name"])}, AL</p><div class="mt-3 flex flex-wrap gap-2">{extra_sib}</div></div>' if extra_sib else '')
+                        + f'</div></div></section>'
+                    )
 
             write_page(
                 url_path=sp["urlPath"],
@@ -1255,6 +1646,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 service_obj=parent_svc,
                 city_obj=loc,
                 standards_html=st_html,
+                post_quote_html=sp_post_quote,
                 nav_loc=loc,
             )
 
@@ -1322,15 +1714,15 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         for z in sorted(zips_list, key=lambda x: x["zip"]):
             places_html = "".join(f"<li>✓ {esc(pl)}</li>" for pl in z["placesAndRoads"])
             hub_links_html = "".join(
-                f'<a href="{esc(hl["href"])}" class="rounded-full border border-[#4B39B8]/25 bg-[#F8F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#090A14] hover:border-[#4B39B8] hover:text-[#4B39B8]">{esc(hl["name"])} →</a>'
+                f'<a href="{esc(hl["href"])}" class="rounded-full border border-[#DDD6F3] bg-[#F3F0FA] px-3.5 py-1.5 text-xs font-semibold text-[#4835B5] transition-colors hover:border-[#4835B5] hover:bg-[#4835B5] hover:text-white">{esc(hl["name"])} →</a>'
                 for hl in z["hubLinks"]
             )
             svc_cards_html = "".join(
-                f'<a href="{esc(sc["href"])}" class="z-card-lift rounded-2xl border border-[#0D0F18]/12 bg-white p-6 shadow-sm transition-all hover:border-[#4B39B8]">'
-                f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4B39B8] uppercase">ZIP {esc(z["zip"])} · {esc(z["county"])}</p>'
-                f'<h3 class="mt-2 font-display text-lg font-semibold text-[#090A14]">{esc(sc["name"])}</h3>'
+                f'<a href="{esc(sc["href"])}" class="z-card-lift rounded-2xl border border-[#4835B5]/15 bg-white p-6 shadow-sm transition-all hover:border-[#4835B5]">'
+                f'<p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#285890] uppercase">ZIP {esc(z["zip"])} · {esc(z["county"])}</p>'
+                f'<h3 class="mt-2 font-display text-lg font-semibold text-[#1A1B2E]">{esc(sc["name"])}</h3>'
                 f'<p class="mt-1.5 text-xs leading-relaxed text-[#3B3F54]">{esc(sc["summary"])}</p>'
-                f'<span class="mt-3 inline-block font-mono text-[11px] font-semibold text-[#4B39B8]">View Service →</span></a>'
+                f'<span class="mt-3 inline-block font-mono text-[11px] font-semibold text-[#4835B5]">View Service →</span></a>'
                 for sc in z["serviceCards"]
             )
             paras_html = "".join(f"<p>{esc(p)}</p>" for p in z["localParagraphs"])
@@ -1351,12 +1743,28 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 .replace("{{PLACES_LIST_HTML}}", places_html)
                 .replace("{{HOUSING_HEADING}}", esc(z["housingHeading"]))
                 .replace("{{HOUSING_BODY}}", esc(z["housingBody"]))
-                .replace("{{HUB_LINKS_HTML}}", hub_links_html)
                 .replace("{{SERVICE_CARDS_HTML}}", svc_cards_html)
-                .replace("{{GEO_LAT}}", str(z["geo"]["lat"]))
-                .replace("{{GEO_LNG}}", str(z["geo"]["lng"]))
-                .replace("{{GEO_LNG_ABS}}", str(abs(z["geo"]["lng"])))
                 .replace("{{FAQ_DETAILS_HTML}}", render_faq_details(z["faqs"]))
+            )
+            z_post_quote = (
+                f'<section id="local-coverage-footer" data-surface="light" class="pt-14 pb-6 text-[#1A1B2E] sm:pt-20 sm:pb-8">'
+                f'<div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">'
+                f'<div class="rounded-3xl border border-[#4835B5]/15 bg-white p-6 shadow-md sm:p-9">'
+                f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Coverage Hubs · ZIP {esc(z["zip"])}</p>'
+                f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">Communities &amp; Service Directories for {esc(z["areaLabel"])} ({esc(z["zip"])})</h2>'
+                f'<div class="mt-5 flex flex-wrap gap-2">{hub_links_html}</div>'
+                f'<div class="mt-6 flex flex-wrap gap-4 border-t border-[#E6E2F0] pt-5 text-xs font-semibold">'
+                f'<a href="/counties/{esc(z["countySlug"])}/" class="text-[#4835B5] underline hover:text-[#285890]">{esc(z["county"])} Service Directory →</a>'
+                f'<a href="/zip/" class="text-[#285890] underline hover:text-[#4835B5]">All Mobile &amp; Baldwin ZIP Codes →</a>'
+                f'</div></div></div></section>'
+                + build_clean_city_map_card(
+                    title=f'{z["areaLabel"]} ({z["zip"]}) Service Territory',
+                    subtitle=f'US Census ZCTA {z["zip"]} · {z["geo"]["lat"]}° N, {abs(z["geo"]["lng"])}° W',
+                    eyebrow=f'Live Aerial Satellite View · ZIP {z["zip"]}',
+                    lat=z["geo"]["lat"],
+                    lng=z["geo"]["lng"],
+                    zoom=12,
+                )
             )
             z_city_proxy = {
                 "slug": z.get("primaryHubSlug", ""),
@@ -1383,6 +1791,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 breadcrumbs=z["breadcrumbs"],
                 faqs=z["faqs"],
                 city_obj=z_city_proxy,
+                post_quote_html=z_post_quote,
                 nav_loc=loc_by_slug.get(z.get("primaryHubSlug", "")),
                 zip_code=z["zip"],
             )
