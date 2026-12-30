@@ -514,6 +514,7 @@ export default async function handler(req, res) {
       lastName,
       name: fullName,
       phone,
+      assignedTo: ASSIGNED_USER_ID,
       address1: parsedAddr.address1 || "",
       city: parsedAddr.city || "",
       state: parsedAddr.state,
@@ -604,6 +605,13 @@ export default async function handler(req, res) {
           })
         : Promise.resolve(null);
 
+    const postCompletionComment = ghlRequest(token, "/conversations/messages", "POST", {
+      type: "InternalComment",
+      contactId,
+      message: `STEP 3 QUOTE COMPLETED (${targetStageName})\n${structuredSummary}`,
+      mentions: [ASSIGNED_USER_ID],
+    }).catch(() => null);
+
     // Run ALL downstream CRM & instant SMS/Email actions in parallel for fastest possible delivery (<1.5s)!
     const [oppRes, noteRes, taskRes, outreachRes, alertRes] = await Promise.allSettled([
       oppAction,
@@ -635,6 +643,7 @@ export default async function handler(req, res) {
       }),
       cleanupPartialTag,
       cleanupPartialTask,
+      postCompletionComment,
     ]);
 
     const customerSmsSent = smsConsent && outreachRes.status === "fulfilled";
