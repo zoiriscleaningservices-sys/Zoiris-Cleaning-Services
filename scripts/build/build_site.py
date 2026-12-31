@@ -1024,9 +1024,10 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 f'<div class="z-nav-cat"><p class="z-nav-cat-head">{esc(loc_name)} Coverage</p><div class="z-nav-cat-list">{"".join(col3_rows)}</div></div>'
             )
             zip_foot = " ".join(f'<a href="/zip/{esc(z)}/">ZIP {esc(z)}</a>' for z in loc_zips[:2])
+            root_cta_lbl = "Cleaning Services in Mobile, AL ↗" if nav_loc["countySlug"] == "mobile-county-al" else "Mobile &amp; Baldwin Cleaning Services ↗"
             loc_foot = (
                 f'<span>{zip_foot + " · " if zip_foot else ""}<a href="/locations/">All {len(active_locations)} Locations</a></span>'
-                f'<a href="/" class="z-nav-dd-cta">Main Site ↗</a>'
+                f'<a href="/" class="z-nav-dd-cta">{root_cta_lbl}</a>'
             )
             return cols_html, mob_links, loc_foot
 
@@ -1097,12 +1098,14 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             ft_brand = f"ZOIRIS · {loc_name.upper()}, AL"
             ft_tag = f"Contract-free residential & commercial cleaning serving {loc_name} and {nav_loc['county']}, AL · English & Español."
             ft_exp_head = f"Explore {loc_name}"
+            root_ft_lbl = "Cleaning Services in Mobile, AL" if nav_loc["countySlug"] == "mobile-county-al" else "Mobile &amp; Baldwin Cleaning Services"
             ft_exp_html = (
                 f'<li><a href="{esc(home_href)}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">{esc(loc_name)}, AL Home</a></li>'
                 f'<li><a href="{esc(service_url_for(nav_loc, "house-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">House Cleaning in {esc(loc_name)}</a></li>'
                 f'<li><a href="{esc(service_url_for(nav_loc, "deep-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Deep Cleaning in {esc(loc_name)}</a></li>'
                 f'<li><a href="{esc(service_url_for(nav_loc, "move-out-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Move-Out Cleaning in {esc(loc_name)}</a></li>'
                 f'<li><a href="{esc(service_url_for(nav_loc, "commercial-cleaning"))}" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Commercial Cleaning</a> · <a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Guides</a></li>'
+                f'<li><a href="/" class="inline-flex min-h-[36px] items-center font-semibold text-[#1A1B2E] hover:text-[#4835B5]">{root_ft_lbl}</a></li>'
             )
             ft_mkt_head = f"Nearby {loc_name} Areas"
             ft_pills = [
@@ -1130,11 +1133,12 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             ft_tag = "Contract-free residential & commercial cleaning across Mobile and Baldwin County, Alabama · English & Español."
             ft_exp_head = "Explore"
             ft_exp_html = (
-                f'<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">All {len(services)} Cleaning Services</a></li>'
-                f'<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">{len(zips_list)} ZIP Codes</a></li>'
-                '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cleaning Guides &amp; Checklists</a></li>'
-                '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Visual Showcase</a></li>'
-                '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Contact</a></li>'
+                '<li><a href="/" class="inline-flex min-h-[36px] items-center font-semibold text-[#1A1B2E] hover:text-[#4835B5]">Cleaning Services in Mobile, AL</a></li>'
+                + f'<li><a href="/services/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">All {len(services)} Cleaning Services</a></li>'
+                + f'<li><a href="/locations/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cities &amp; Neighborhoods</a> · <a href="/zip/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">{len(zips_list)} ZIP Codes</a></li>'
+                + '<li><a href="/guides/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Cleaning Guides &amp; Checklists</a></li>'
+                + '<li><a href="/Gallery/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Visual Showcase</a></li>'
+                + '<li><a href="/about/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">About Zoiris</a> · <a href="/contact/" class="inline-flex min-h-[36px] items-center hover:text-[#4835B5]">Contact</a></li>'
             )
             ft_mkt_head = "Primary Markets"
             ft_pills = [
@@ -1271,6 +1275,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
             .replace("{{MOBILE_CTA_BAR_HTML}}", mobile_bar_comp)
         )
 
+        doc = doc.replace(' xmlns="http://www.w3.org/2000/svg"', "")
         writer.write(out_f, re.sub(r'\sid=""', "", dedupe_svg_ids(doc)), fingerprint=fp, meta=page_meta)
 
     # 1. Build Core & County Pages (from /data/pages.json)
@@ -1483,7 +1488,7 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 f'<p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#285890] uppercase">Local Service Territory · {esc(loc["county"])}</p>'
                 f'<h2 class="mt-2 font-display text-2xl font-semibold text-[#1A1B2E] sm:text-3xl">{esc(loc["name"])}, AL Verified Coverage, ZIP Codes &amp; Nearby Communities</h2>'
                 f'<p class="z-aeo-answer mt-4 rounded-2xl border border-[#E4E0EE] bg-[#FAF9FC] p-4 text-sm leading-relaxed text-[#2D3142]">'
-                f'Zoiris Cleaning Services serves {esc(loc["name"])}, Alabama ({esc(loc["county"])}) with {len(services)} contract-free residential and commercial cleaning services, bilingual English &amp; Español support, and personalized estimates at (251) 220-2515.</p>'
+                f'Zoiris Cleaning Services delivers <a href="/" class="font-semibold text-[#4835B5] underline">cleaning services in Mobile, AL</a> and across {esc(loc["name"])}, Alabama ({esc(loc["county"])}) with {len(services)} contract-free residential and commercial disciplines, bilingual English &amp; Español support, and personalized estimates at (251) 220-2515.</p>'
                 + (f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">Verified {esc(loc["name"])} ZIP Codes</p><div class="mt-3 flex flex-wrap gap-2">{zips_pills_clean}</div></div>' if zips_pills_clean else '')
                 + f'<div class="mt-6 border-t border-[#E6E2F0] pt-5"><p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#285890] uppercase">Nearby Verified Communities</p><div class="mt-3 flex flex-wrap gap-2">{near_pills_clean}</div></div>'
                 + child_block
