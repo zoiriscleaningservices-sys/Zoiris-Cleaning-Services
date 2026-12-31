@@ -1,5 +1,5 @@
 # 25-Point Automated SEO Technical Validation Report
-**Last Automated Gate Execution:** `2026-12-31 19:47:22 UTC`
+**Last Automated Gate Execution:** `2026-12-31 20:02:52 UTC`
 **Overall Build Verdict:** **100% PASS (33 / 33 Checks Passed)**
 
 | # | Quality Gate Check | Status | Verified Build Evidence |
@@ -39,16 +39,15 @@
 | 33 | Analytics PII Safety (event payload keys whitelisted; no form values) | **PASS** | payload keys=['city_slug', 'event', 'organic_landing_page', 'page_path', 'page_type', 'referrer_host', 'service_slug'] extras=['cta_location', 'form_id'] |
 
 ## Full Deployment QA Run
-**Run:** `2026-12-31T19:48:26Z` — **Verdict:** **ALL STEPS PASSED**
+**Run:** `2026-12-31T20:03:04Z` — **Verdict:** **ALL STEPS PASSED**
 
 | Step | Result | Seconds | Summary |
 | :--- | :---: | ---: | :--- |
-| XML sitemap validation | **PASS** | 6.6 | XML SITEMAP VALIDATION PASSED 100%. |
-| SEO QA gate (25 core + extended checks) | **PASS** | 33.65 | ALL SEO QUALITY GATE CHECKS PASSED (25 core + 8 extended). |
-| CSS class coverage (templates vs shipped CSS) | **PASS** | 3.32 | CSS class coverage: PASS (0 missing) |
+| XML sitemap validation | **PASS** | 32.09 | XML SITEMAP VALIDATION PASSED 100%. |
+| SEO QA gate (25 core + extended checks) | **PASS** | 29.99 | ALL SEO QUALITY GATE CHECKS PASSED (25 core + 8 extended). |
+| CSS class coverage (templates vs shipped CSS) | **PASS** | 2.82 | CSS class coverage: PASS (0 missing) |
 | Sitemap segmentation (120k URLs; byte-limit split) | **PASS** | 0 | 3 files, max 50000 URLs, max 5200110 bytes; byte-limit split -> 6 files |
-| Worker unit tests | **PASS** | 0.2 | Worker unit tests: 29/29 passed |
-| R2 publisher tests (SigV4, delta, rollback) | **PASS** | 6.23 | R2 publisher tests: 13/13 passed |
-| Staging publish (local R2-compatible bucket) | **PASS** | 2.07 | {"release_id": "20261231T194733Z", "objects_total": 1779, "upload": 1779, "delete": 0, "unchanged": 0, "seconds": 1.9} |
-| Worker + R2 integration over real build | **PASS** | 2.46 | Worker + R2 integration tests: 11/11 passed |
-| Incremental build dependency tests | **PASS** | 49.07 | Incremental build tests: 7/7 passed |
+| Worker unit tests | **PASS** | 0.22 | Worker unit tests: 29/29 passed |
+| R2 publisher tests (SigV4, delta, rollback) | **PASS** | 4.27 | R2 publisher tests: 13/13 passed |
+| Staging publish (local R2-compatible bucket) | **PASS** | 1.36 | {"release_id": "20261231T200300Z", "objects_total": 1779, "upload": 1779, "delete": 0, "unchanged": 0, "seconds": 1.23} |
+| Worker + R2 integration over real build | **PASS** | 2.29 | Worker + R2 integration tests: 11/11 passed |

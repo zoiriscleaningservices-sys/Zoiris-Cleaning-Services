@@ -71,17 +71,23 @@ main div.opacity-0 {
 .z-unified-main section#home a.bg-white\/85 span {
   text-shadow: none !important;
 }
-.z-unified-main section:not(#home):not(#top) h2 {
+.z-unified-main section:not(#home):not(#top) h2:not(.text-white) {
   font-weight: 800;
   letter-spacing: -0.026em;
   color: #111322;
   text-shadow: none;
 }
-.z-unified-main section:not(#home):not(#top) h3,
-.z-unified-main section:not(#home):not(#top) h4 {
+.z-unified-main section:not(#home):not(#top) h3:not(.text-white),
+.z-unified-main section:not(#home):not(#top) h4:not(.text-white) {
   font-weight: 700;
   color: #111322;
   text-shadow: none;
+}
+.z-unified-main section:not(#home):not(#top) h2.text-white,
+.z-unified-main section:not(#home):not(#top) h3.text-white,
+.z-unified-main section:not(#home):not(#top) h4.text-white {
+  font-weight: 800;
+  color: #FFFFFF !important;
 }
 .z-unified-main section:not(#home):not(#top):not(#quote) p,
 .z-unified-main section:not(#home):not(#top):not(#quote) li,
@@ -133,7 +139,7 @@ main div.opacity-0 {
   color: #FFFFFF;
 }
 
-/* Desktop Service Cards: photo fills 100% of card height so Coastal Hospitality & Executive Facilities NEVER show a white strip at the bottom */
+/* Desktop Service Cards: photo fills 100% of card height with rich protective gradient scrim and razor-sharp white headings/copy */
 @media (min-width: 1024px) {
   #services a[data-service-card="true"] {
     background-color: #14182E !important;
@@ -141,13 +147,22 @@ main div.opacity-0 {
   #services a[data-service-card="true"] > div:first-child {
     height: 100%;
   }
-  #services a[data-service-card="true"] h3,
-  #services a[data-service-card="true"] p,
-  #services a[data-service-card="true"] span {
-    color: #FFFFFF;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.50);
+  #services a[data-service-card="true"] > div:first-child > div.pointer-events-none {
+    background: linear-gradient(to top, rgba(9, 10, 20, 0.94) 0%, rgba(9, 10, 20, 0.72) 48%, rgba(9, 10, 20, 0.16) 100%) !important;
   }
-  #services a[data-service-card="true"] .bg-white\/95 {
+  #services a[data-service-card="true"].lg\:col-span-12 > div:first-child > div.pointer-events-none {
+    background: linear-gradient(90deg, rgba(9, 10, 20, 0.94) 0%, rgba(9, 10, 20, 0.74) 46%, rgba(9, 10, 20, 0.18) 100%), linear-gradient(to top, rgba(9, 10, 20, 0.86) 0%, transparent 55%) !important;
+  }
+  .z-unified-main #services a[data-service-card="true"] > div:first-child h3,
+  .z-unified-main #services a[data-service-card="true"] > div:first-child p,
+  .z-unified-main #services a[data-service-card="true"] > div:first-child span {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82), 0 1px 3px rgba(0, 0, 0, 0.72) !important;
+  }
+  .z-unified-main #services a[data-service-card="true"] > div:first-child span.text-\[\#BAE6FD\] {
+    color: #BAE6FD !important;
+  }
+  .z-unified-main #services a[data-service-card="true"] .bg-white\/95 {
     color: #1A1B2E !important;
     text-shadow: none !important;
   }
