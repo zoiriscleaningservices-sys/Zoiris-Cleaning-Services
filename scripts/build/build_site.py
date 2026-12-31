@@ -1293,13 +1293,40 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
         else:
             scat = "pages"
             ptype = "home" if url_p == "/" else "core_page"
+        page_desc = rec["metaDescription"]
+        page_main = rec["mainContentHtml"]
+        if url_p == "/guides/" and guides:
+            g_count = len(guides)
+            page_desc = f"{g_count} practical cleaning guides & checklists for homeowners, renters, hosts & offices — deep cleaning, eco-friendly care, move-out, carpet & detailing."
+            cards_html = []
+            for g in sorted(guides, key=lambda x: x["slug"]):
+                g_h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", g["mainContentHtml"], re.S)
+                g_name = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", g_h1.group(1))).strip()) if g_h1 else g["title"].split("|")[0].strip()
+                g_img = g.get("heroMobile") or g.get("ogImage") or "/images/hero-guides-hub-mobile.webp"
+                g_alt = g.get("ogAlt") or g_name
+                g_read = re.search(r"(\d+\s+min\s+read)", g["mainContentHtml"])
+                g_badge = g_read.group(1) if g_read else "Cleaning Guide"
+                cards_html.append(
+                    f'<a class="z-card-lift group flex flex-col overflow-hidden rounded-2xl border border-[#0D0F18]/12 bg-white shadow-sm transition-all hover:border-[#4835B5]" href="{esc(g["urlPath"])}">'
+                    f'<div class="aspect-[16/10] w-full overflow-hidden bg-[#EAF2FA]"><img src="{esc(g_img)}" alt="{esc(g_alt)}" width="768" height="432" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/></div>'
+                    f'<div class="flex flex-1 flex-col justify-between p-6 text-center sm:text-left"><div>'
+                    f'<span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#4835B5] uppercase">{esc(g_badge)}</span>'
+                    f'<h3 class="mt-2 font-display text-xl font-semibold text-[#090A14] group-hover:text-[#4835B5]">{esc(g_name)}</h3>'
+                    f'<p class="mt-2 text-sm leading-relaxed text-[#4C5166]">{esc(g["metaDescription"])}</p>'
+                    f'</div><span class="mt-5 inline-flex items-center justify-center gap-1 border-t border-[#0D0F18]/10 pt-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#4835B5] uppercase sm:justify-start">Read Guide →</span></div></a>'
+                )
+            page_main = re.sub(r"<span>\d+\s+Evergreen Playbooks</span>", f"<span>{g_count} Evergreen Playbooks</span>", page_main, count=1)
+            grid_marker = '<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">'
+            g_pos = page_main.find(grid_marker)
+            if g_pos != -1:
+                page_main = page_main[:g_pos + len(grid_marker)] + "".join(cards_html) + "</div></div></section>"
         inc_quote = True
         write_page(
             url_path=url_p,
             title=rec["title"],
-            desc=rec["metaDescription"],
+            desc=page_desc,
             robots=rec["robots"],
-            main_html=rec["mainContentHtml"],
+            main_html=page_main,
             page_type=ptype,
             sitemap_cat=scat,
             og_img=rec["ogImage"],
@@ -1557,15 +1584,28 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                 ]
                 scoping_bullets = "".join(f"<li>• {esc(b)}</li>" for b in (sp.get("scopingFactors") or default_scoping))
                 guide_map = {
-                    "house-cleaning": ("/guides/house-cleaning-cost-guide-alabama/", "Read: Alabama Cleaning Estimate Factors Guide →"),
-                    "deep-cleaning": ("/guides/deep-cleaning-vs-regular-cleaning/", "Read: Deep Cleaning vs. Regular Cleaning Guide →"),
+                    "house-cleaning": ("/guides/housekeeping-vs-maid-service-vs-house-cleaning/", "Read: Housekeeping vs. Maid Service & House Cleaning Guide →"),
+                    "deep-cleaning": ("/guides/what-is-deep-cleaning-complete-checklist/", "Read: What Is Deep Cleaning? Complete Room-by-Room Checklist →"),
                     "move-out-cleaning": ("/guides/ultimate-move-out-cleaning-checklist/", "Read: Move-Out Cleaning Checklist →"),
                     "vacation-rental-cleaning": ("/guides/airbnb-turnover-cleaning-checklist/", "Read: Airbnb & Vacation Rental Turnover Checklist →"),
+                    "commercial-cleaning": ("/guides/what-is-commercial-cleaning-scope-and-checklist/", "Read: What Is Commercial Cleaning? Complete Scope & Checklist →"),
+                    "post-construction-cleanup": ("/guides/post-construction-cleaning-checklist-alabama/", "Read: Post-Construction Cleaning Checklist →"),
                     "pressure-washing": ("/guides/soft-washing-vs-pressure-washing-guide/", "Read: Soft Washing vs. Pressure Washing Guide →"),
-                    "apartment-condo-cleaning": ("/guides/condo-and-apartment-cleaning-checklist-alabama/", "Read: Apartment & Coastal Condo Cleaning Checklist →"),
+                    "apartment-condo-cleaning": ("/guides/apartment-move-out-cleaning-checklist-security-deposit/", "Read: Apartment Move-Out & Security Deposit Checklist →"),
                     "spring-seasonal-cleaning": ("/guides/gulf-coast-spring-pollen-cleaning-guide/", "Read: Gulf Coast Spring Pollen Cleaning Guide →"),
                     "real-estate-listing-cleaning": ("/guides/open-house-real-estate-cleaning-checklist-alabama/", "Read: Open-House & MLS Listing Cleaning Checklist →"),
                     "tile-grout-cleaning": ("/guides/tile-and-grout-care-humid-gulf-coast-homes/", "Read: Tile & Grout Care Guide for Humid Gulf Coast Homes →"),
+                    "carpet-cleaning": ("/guides/deep-carpet-and-upholstery-cleaning-guide/", "Read: Deep Carpet & Upholstery Cleaning Guide →"),
+                    "window-cleaning": ("/guides/residential-and-commercial-window-cleaning-guide/", "Read: Residential & Commercial Window Cleaning Guide →"),
+                    "car-detailing": ("/guides/deep-cleaning-car-interior-detailing-checklist/", "Read: Deep Cleaning a Car — Interior & Exterior Detailing Checklist →"),
+                    "floor-stripping-waxing": ("/guides/hardwood-tile-stone-floor-care-gulf-coast/", "Read: Hardwood, LVP, Tile & Stone Floor Care Guide →"),
+                    "janitorial-cleaning-services": ("/guides/commercial-office-cleaning-checklist-mobile-al/", "Read: Commercial Office & Janitorial Cleaning Checklist →"),
+                    "industrial-warehouse-cleaning": ("/guides/what-is-commercial-cleaning-scope-and-checklist/", "Read: Commercial & Industrial Cleaning Scope Guide →"),
+                    "property-management-cleaning": ("/guides/apartment-move-out-cleaning-checklist-security-deposit/", "Read: Apartment & Rental Turnover Cleaning Checklist →"),
+                    "luxury-estate-cleaning": ("/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/", "Read: Eco-Friendly & Surface-Safe Home Care Guide →"),
+                    "medical-dental-facility-cleaning": ("/guides/commercial-office-cleaning-checklist-mobile-al/", "Read: Commercial Facility & Clinic Cleaning Checklist →"),
+                    "gutter-cleaning": ("/guides/soft-washing-vs-pressure-washing-guide/", "Read: Exterior Wash & Drainage Protection Guide →"),
+                    "junk-removal": ("/guides/ultimate-move-out-cleaning-checklist/", "Read: Property Cleanout & Move-Out Prep Checklist →"),
                 }
                 gpair = guide_map.get(sp["serviceSlug"])
                 guide_html = f'<p><a href="{esc(gpair[0])}" class="font-semibold text-[#4835B5] underline hover:text-[#285890]">{esc(gpair[1])}</a></p>' if gpair else ""

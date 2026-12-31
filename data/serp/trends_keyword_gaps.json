@@ -1,0 +1,641 @@
+{
+  "generated_at": "2026-12-31T19:10:37.674224+00:00",
+  "snapshot_files": [
+    "google_trends_snapshot_2026-12-31.json"
+  ],
+  "total_unique_raw_queries": 163,
+  "excluded_noise_queries": 51,
+  "unoffered_adjacent_queries": 15,
+  "eligible_clusters": [
+    {
+      "cluster": "housekeeping_vs_maid",
+      "intent": "commercial",
+      "target_url": "/guides/housekeeping-vs-maid-service-vs-house-cleaning/",
+      "covered": true,
+      "queries": [
+        "best house cleaning service",
+        "best house cleaning service near me",
+        "home cleaners near me",
+        "housekeeping services near me",
+        "professional house cleaning",
+        "professional house cleaning service",
+        "professional house cleaning services",
+        "residential cleaning service near me"
+      ],
+      "has_breakout": true,
+      "max_top_score": 19,
+      "rising_signals": [
+        "US +100% (best house cleaning service)",
+        "US +170% (best house cleaning service near me)",
+        "US Breakout (home cleaners near me)",
+        "US Breakout (housekeeping services near me)",
+        "US +120% (professional house cleaning)",
+        "US +450% (professional house cleaning service)",
+        "US-AL Breakout (professional house cleaning services)",
+        "US Breakout (residential cleaning service near me)"
+      ]
+    },
+    {
+      "cluster": "move_out_cleaning",
+      "intent": "transactional",
+      "target_url": "/mobile-al/move-out-cleaning/",
+      "covered": true,
+      "queries": [
+        "cleaning service for move out",
+        "cleaning services for move out",
+        "move out cleaning cost",
+        "move out cleaning near me",
+        "move out cleaning service",
+        "move out cleaning services",
+        "move out cleaning services near me",
+        "professional move out cleaning"
+      ],
+      "has_breakout": true,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +100% (move out cleaning near me)",
+        "US-AL +110% (move out cleaning services)",
+        "US +300% (move out cleaning services near me)",
+        "US-AL Breakout (move out cleaning services near me)",
+        "US +200% (move out cleaning services near me)"
+      ]
+    },
+    {
+      "cluster": "commercial_cleaning",
+      "intent": "transactional",
+      "target_url": "/mobile-al/commercial-cleaning/",
+      "covered": true,
+      "queries": [
+        "best commercial cleaning services",
+        "business cleaning services",
+        "commercial cleaning business",
+        "commercial cleaning companies",
+        "commercial cleaning company",
+        "commercial cleaning near me",
+        "commercial cleaning service",
+        "commercial cleaning services",
+        "commercial cleaning services near me",
+        "commercial office cleaning",
+        "office cleaning service near me",
+        "office cleaning services"
+      ],
+      "has_breakout": true,
+      "max_top_score": 42,
+      "rising_signals": [
+        "US-AL +200% (commercial cleaning services near me)",
+        "US +60% (commercial cleaning services near me)",
+        "US +250% (office cleaning service near me)",
+        "US Breakout (office cleaning service near me)"
+      ]
+    },
+    {
+      "cluster": "cleaning_services_core",
+      "intent": "transactional",
+      "target_url": "/",
+      "covered": true,
+      "queries": [
+        "cleaning company",
+        "cleaning service",
+        "cleaning service near me",
+        "cleaning services",
+        "cleaning services commercial",
+        "cleaning services near me",
+        "professional cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +100% (cleaning service near me)",
+        "US +60% (cleaning services near me)",
+        "US +200% (cleaning services near me)"
+      ]
+    },
+    {
+      "cluster": "house_cleaning_core",
+      "intent": "transactional",
+      "target_url": "/mobile-al/house-cleaning/",
+      "covered": true,
+      "queries": [
+        "cleaning house services",
+        "cleaning house services near me",
+        "cleaning the house",
+        "home cleaning",
+        "home cleaning services",
+        "home cleaning services near me",
+        "house cleaner",
+        "house cleaners",
+        "house cleaning",
+        "house cleaning companies",
+        "house cleaning company",
+        "house cleaning near me",
+        "house cleaning service near me",
+        "house cleaning services",
+        "house cleaning services near me",
+        "move out house cleaning",
+        "move out house cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 76,
+      "rising_signals": [
+        "US +50% (house cleaning)",
+        "US +100% (house cleaning service near me)"
+      ]
+    },
+    {
+      "cluster": "what_is_commercial",
+      "intent": "informational",
+      "target_url": "/guides/what-is-commercial-cleaning-scope-and-checklist/",
+      "covered": true,
+      "queries": [
+        "commercial cleaning cost",
+        "commercial cleaning products",
+        "commercial floor cleaning",
+        "commercial kitchen cleaning",
+        "commercial property cleaning",
+        "what is commercial cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 18,
+      "rising_signals": [
+        "US +60% (commercial cleaning cost)",
+        "US +40% (commercial property cleaning)"
+      ]
+    },
+    {
+      "cluster": "kitchen_bathroom_deep",
+      "intent": "informational",
+      "target_url": "/guides/kitchen-and-bathroom-deep-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "bathroom deep cleaning",
+        "kitchen deep cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 14,
+      "rising_signals": [
+        "US +50% (bathroom deep cleaning)",
+        "US +40% (kitchen deep cleaning)"
+      ]
+    },
+    {
+      "cluster": "same_day_house_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/same-day-and-priority-house-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "house cleaning list",
+        "same day house cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 9,
+      "rising_signals": [
+        "US +40% (house cleaning list)",
+        "US +180% (same day house cleaning)"
+      ]
+    },
+    {
+      "cluster": "eco_friendly_cleaning",
+      "intent": "informational",
+      "target_url": "/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/",
+      "covered": true,
+      "queries": [
+        "eco friendly cleaning products"
+      ],
+      "has_breakout": false,
+      "max_top_score": 0,
+      "rising_signals": [
+        "US +500% (eco friendly cleaning products)",
+        "US +400% (eco friendly cleaning products)"
+      ]
+    },
+    {
+      "cluster": "deep_cleaning_core",
+      "intent": "transactional",
+      "target_url": "/mobile-al/deep-cleaning/",
+      "covered": true,
+      "queries": [
+        "deep clean",
+        "deep cleaning",
+        "deep cleaning company",
+        "deep cleaning near me",
+        "deep cleaning service",
+        "deep cleaning services",
+        "deep cleaning services near me",
+        "deep house cleaning",
+        "deep house cleaning services",
+        "home deep cleaning",
+        "house deep cleaning",
+        "professional deep cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +70% (professional deep cleaning)"
+      ]
+    },
+    {
+      "cluster": "what_is_deep_cleaning",
+      "intent": "informational",
+      "target_url": "/guides/what-is-deep-cleaning-complete-checklist/",
+      "covered": true,
+      "queries": [
+        "deep cleaning cost",
+        "deep cleaning price",
+        "how much is a deep cleaning",
+        "what is deep cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 54,
+      "rising_signals": [
+        "US +60% (deep cleaning price)"
+      ]
+    },
+    {
+      "cluster": "car_deep_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/deep-cleaning-car-interior-detailing-checklist/",
+      "covered": true,
+      "queries": [
+        "deep cleaning car"
+      ],
+      "has_breakout": false,
+      "max_top_score": 31,
+      "rising_signals": [
+        "US +50% (deep cleaning car)"
+      ]
+    },
+    {
+      "cluster": "house_cleaning_cost",
+      "intent": "commercial",
+      "target_url": "/guides/house-cleaning-cost-guide-alabama/",
+      "covered": true,
+      "queries": [
+        "house cleaning cost",
+        "house cleaning prices"
+      ],
+      "has_breakout": false,
+      "max_top_score": 27,
+      "rising_signals": [
+        "US +70% (house cleaning prices)"
+      ]
+    },
+    {
+      "cluster": "apartment_move_out",
+      "intent": "commercial",
+      "target_url": "/guides/apartment-move-out-cleaning-checklist-security-deposit/",
+      "covered": true,
+      "queries": [
+        "apartment cleaning services",
+        "move out apartment cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 25,
+      "rising_signals": [
+        "US-AL +180% (apartment cleaning services)"
+      ]
+    },
+    {
+      "cluster": "window_cleaning_guide",
+      "intent": "commercial",
+      "target_url": "/guides/residential-and-commercial-window-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "house window cleaning",
+        "window cleaning",
+        "window cleaning commercial",
+        "window cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 15,
+      "rising_signals": [
+        "US +70% (house window cleaning)"
+      ]
+    },
+    {
+      "cluster": "move_in_cleaning",
+      "intent": "transactional",
+      "target_url": "/guides/move-in-cleaning-checklist-mobile-alabama/",
+      "covered": true,
+      "queries": [
+        "move in and move out cleaning",
+        "move in cleaning",
+        "move in cleaning service",
+        "move in move out cleaning",
+        "move in move out cleaning service"
+      ],
+      "has_breakout": false,
+      "max_top_score": 62,
+      "rising_signals": []
+    },
+    {
+      "cluster": "deep_carpet_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/deep-carpet-and-upholstery-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "carpet cleaning",
+        "carpet cleaning commercial",
+        "carpet cleaning services",
+        "deep carpet cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 37,
+      "rising_signals": []
+    }
+  ],
+  "alabama_metro_interest": [
+    {
+      "metro": "Columbus GA",
+      "index": 100
+    },
+    {
+      "metro": "Huntsville-Decatur (Florence) AL",
+      "index": 95
+    },
+    {
+      "metro": "Mobile AL-Pensacola (Ft. Walton Beach) FL",
+      "index": 81
+    },
+    {
+      "metro": "Dothan AL",
+      "index": 73
+    },
+    {
+      "metro": "Birmingham AL",
+      "index": 71
+    },
+    {
+      "metro": "Montgomery (Selma) AL",
+      "index": 70
+    },
+    {
+      "metro": "Meridian MS",
+      "index": 64
+    }
+  ],
+  "unoffered_adjacent_detail": [
+    {
+      "query": "air duct and carpet cleaning services",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "Breakout"
+        }
+      ],
+      "top": []
+    },
+    {
+      "query": "air duct cleaning",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "growth": "+250%"
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "+400%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 34
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "score": 48
+        }
+      ]
+    },
+    {
+      "query": "air duct cleaning near me",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "growth": "+450%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 12
+        }
+      ]
+    },
+    {
+      "query": "air duct cleaning services",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "+400%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 34
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "score": 47
+        }
+      ]
+    },
+    {
+      "query": "air duct cleaning services cost",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "Breakout"
+        }
+      ],
+      "top": []
+    },
+    {
+      "query": "air duct cleaning services near me",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "growth": "+450%"
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "+1,400%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 12
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "score": 17
+        }
+      ]
+    },
+    {
+      "query": "best air duct cleaning services",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "Breakout"
+        }
+      ],
+      "top": []
+    },
+    {
+      "query": "commercial air duct cleaning",
+      "rising": [],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "commercial cleaning",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "query": "commercial duct cleaning",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "commercial cleaning",
+          "growth": "+80%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "commercial cleaning",
+          "score": 16
+        }
+      ]
+    },
+    {
+      "query": "duct cleaning",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "+250%"
+        },
+        {
+          "geo": "US",
+          "seed": "commercial cleaning",
+          "growth": "+100%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 39
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "score": 51
+        },
+        {
+          "geo": "US",
+          "seed": "commercial cleaning",
+          "score": 18
+        }
+      ]
+    },
+    {
+      "query": "duct cleaning near me",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "growth": "+350%"
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "+550%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 13
+        },
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "score": 18
+        }
+      ]
+    },
+    {
+      "query": "duct cleaning services",
+      "rising": [],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 40
+        }
+      ]
+    },
+    {
+      "query": "duct cleaning services near me",
+      "rising": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "growth": "+400%"
+        }
+      ],
+      "top": [
+        {
+          "geo": "US",
+          "seed": "cleaning services",
+          "score": 13
+        }
+      ]
+    },
+    {
+      "query": "fresh air duct cleaning services",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "Breakout"
+        }
+      ],
+      "top": []
+    },
+    {
+      "query": "residential air duct cleaning services",
+      "rising": [
+        {
+          "geo": "US-AL",
+          "seed": "cleaning services",
+          "growth": "Breakout"
+        }
+      ],
+      "top": []
+    }
+  ]
+}
