@@ -21,12 +21,33 @@ import csv
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
 from zoiris_data import REPO, read_csv  # noqa: E402
+
+
+def load_local_env():
+    for fname in (".env.local", ".env"):
+        p = os.path.join(REPO, fname)
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#") or "=" not in s:
+                    continue
+                k, v = s.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and v and not os.environ.get(k):
+                    os.environ[k] = v
+
+
+load_local_env()
 
 OBS = os.path.join(REPO, "data", "serp", "observations.csv")
 COMP = os.path.join(REPO, "data", "serp", "competitors.csv")
@@ -152,6 +173,101 @@ def fetch_dataforseo(keywords, location_name, device="desktop"):
         return json.loads(r.read())
 
 
+def fetch_serpapi(keywords, location_name, city="Mobile", county="Mobile County", state="AL", device="desktop", record=False):
+    """Licensed SerpApi Google Organic + Local Pack adapter. Requires SERPAPI_API_KEY."""
+    api_key = os.environ.get("SERPAPI_API_KEY", "").strip()
+    if not api_key:
+        raise ProviderNotConfigured("SERPAPI_API_KEY not set - refusing to fabricate SERP data")
+    ts = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    existing_ids = {r.get("observation_id") for r in read_csv(OBS)} if os.path.exists(OBS) else set()
+    new_rows = []
+    summaries = []
+    for kw in keywords:
+        params = urllib.parse.urlencode({
+            "engine": "google",
+            "q": kw,
+            "location": location_name,
+            "hl": "en",
+            "gl": "us",
+            "google_domain": "google.com",
+            "device": device,
+            "num": 20,
+            "api_key": api_key,
+        })
+        with urllib.request.urlopen(f"https://serpapi.com/search.json?{params}", timeout=60) as r:
+            payload = json.loads(r.read().decode("utf-8"))
+        org = payload.get("organic_results") or []
+        loc_places = (payload.get("local_results") or {}).get("places") or []
+        z_org = None
+        z_map = None
+        top_org = []
+        top_map = []
+        slug_kw = "".join(ch if ch.isalnum() else "-" for ch in kw.lower()).strip("-")[:32]
+        for p in loc_places[:5]:
+            title = (p.get("title") or "").strip()
+            pos = int(p.get("position") or (len(top_map) + 1))
+            is_z = "zoiris" in title.lower() or "zoiriscleaningservices.com" in (p.get("links") or {}).get("website", "").lower()
+            if is_z and z_map is None:
+                z_map = pos
+            top_map.append({"pos": pos, "title": title, "rating": p.get("rating"), "reviews": p.get("reviews"), "is_zoiris": is_z})
+            oid = f"serpapi-{ts[:10]}-{slug_kw}-lp-{pos}"
+            if oid not in existing_ids:
+                existing_ids.add(oid)
+                new_rows.append({
+                    "observation_id": oid, "keyword": kw, "city": city, "county": county, "state": state,
+                    "device": device, "surface": "local_pack", "observed_at": ts, "position": str(pos),
+                    "ranking_url": (p.get("links") or {}).get("website", ""), "competitor": title,
+                    "is_zoiris": "1" if is_z else "0", "data_provider": "serpapi", "confidence": "high",
+                    "notes": f"rating={p.get('rating')} reviews={p.get('reviews')}",
+                })
+        for o in org[:20]:
+            link = (o.get("link") or "").strip()
+            pos = int(o.get("position") or (len(top_org) + 1))
+            domain = urllib.parse.urlparse(link).netloc.replace("www.", "")
+            is_z = "zoiriscleaningservices.com" in link.lower()
+            if is_z and z_org is None:
+                z_org = (pos, link)
+            if pos <= 10 or is_z:
+                top_org.append({"pos": pos, "domain": domain, "url": link, "title": o.get("title", ""), "is_zoiris": is_z})
+            if pos <= 5 or is_z:
+                oid = f"serpapi-{ts[:10]}-{slug_kw}-org-{pos}"
+                if oid not in existing_ids:
+                    existing_ids.add(oid)
+                    new_rows.append({
+                        "observation_id": oid, "keyword": kw, "city": city, "county": county, "state": state,
+                        "device": device, "surface": "organic", "observed_at": ts, "position": str(pos),
+                        "ranking_url": link, "competitor": "Zoiris Cleaning Services" if is_z else domain,
+                        "is_zoiris": "1" if is_z else "0", "data_provider": "serpapi", "confidence": "high",
+                        "notes": (o.get("title") or "")[:90],
+                    })
+        if z_org is None:
+            oid = f"serpapi-{ts[:10]}-{slug_kw}-org-zmiss"
+            if oid not in existing_ids:
+                existing_ids.add(oid)
+                new_rows.append({
+                    "observation_id": oid, "keyword": kw, "city": city, "county": county, "state": state,
+                    "device": device, "surface": "organic", "observed_at": ts, "position": "",
+                    "ranking_url": "", "competitor": "Zoiris Cleaning Services", "is_zoiris": "1",
+                    "data_provider": "serpapi", "confidence": "high", "notes": "Not in organic top 20",
+                })
+        summaries.append({
+            "keyword": kw,
+            "zoiris_local_pack": z_map,
+            "zoiris_organic": z_org,
+            "local_pack_top3": top_map[:3],
+            "organic_top5": top_org[:5],
+        })
+    if record and new_rows:
+        errs = validate_rows(read_csv(OBS) + new_rows)
+        if errs:
+            raise SystemExit("Rejected SerpApi observations:\n" + "\n".join(errs[:10]))
+        with open(OBS, "a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=REQUIRED)
+            for row in new_rows:
+                w.writerow({k: row.get(k, "") for k in REQUIRED})
+    return summaries
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -159,17 +275,32 @@ if __name__ == "__main__":
     p = sub.add_parser("import")
     p.add_argument("file")
     f = sub.add_parser("fetch")
-    f.add_argument("--provider", choices=["dataforseo"], required=True)
-    f.add_argument("--keywords-file", required=True)
+    f.add_argument("--provider", choices=["dataforseo", "serpapi"], required=True)
+    f.add_argument("--keywords-file")
+    f.add_argument("--keywords", nargs="+")
     f.add_argument("--location", required=True)
+    f.add_argument("--city", default="Mobile")
+    f.add_argument("--county", default="Mobile County")
+    f.add_argument("--state", default="AL")
+    f.add_argument("--record", action="store_true")
     a = ap.parse_args()
     if a.cmd == "snapshot":
         snapshot()
     elif a.cmd == "import":
         import_manual(a.file)
     else:
-        kws = [l.strip() for l in open(a.keywords_file, encoding="utf-8") if l.strip()]
+        kws = list(a.keywords or [])
+        if a.keywords_file:
+            kws.extend(l.strip() for l in open(a.keywords_file, encoding="utf-8") if l.strip())
+        if not kws:
+            raise SystemExit("Provide --keywords or --keywords-file")
         try:
-            print(json.dumps(fetch_dataforseo(kws, a.location))[:2000])
+            if a.provider == "serpapi":
+                res = fetch_serpapi(kws, a.location, city=a.city, county=a.county, state=a.state, record=a.record)
+                print(json.dumps(res, indent=2))
+                if a.record:
+                    snapshot()
+            else:
+                print(json.dumps(fetch_dataforseo(kws, a.location))[:2000])
         except ProviderNotConfigured as e:
             raise SystemExit(f"BLOCKED: {e}")

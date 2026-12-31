@@ -1,0 +1,1188 @@
+{
+  "snapshot_date": "2026-12-31",
+  "source": "SerpApi Google Trends API",
+  "timeframe": "today 12-m",
+  "property": "web_search",
+  "seeds": [
+    {
+      "seed": "maid service",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "best maid service near me",
+          "growth": "+500%"
+        },
+        {
+          "query": "affordable maid service",
+          "growth": "+450%"
+        },
+        {
+          "query": "same day maid service",
+          "growth": "+350%"
+        },
+        {
+          "query": "local maid service",
+          "growth": "+300%"
+        },
+        {
+          "query": "maid service near me reviews",
+          "growth": "+250%"
+        },
+        {
+          "query": "weekly maid service",
+          "growth": "+110%"
+        },
+        {
+          "query": "best maid service",
+          "growth": "+100%"
+        },
+        {
+          "query": "maid service austin",
+          "growth": "+90%"
+        },
+        {
+          "query": "the maid",
+          "growth": "+70%"
+        },
+        {
+          "query": "maid service near me",
+          "growth": "+60%"
+        },
+        {
+          "query": "maid service houston",
+          "growth": "+60%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "cleaning service",
+          "score": 100
+        },
+        {
+          "query": "cleaning maid service",
+          "score": 98
+        },
+        {
+          "query": "maid service near me",
+          "score": 81
+        },
+        {
+          "query": "the maid",
+          "score": 66
+        },
+        {
+          "query": "best maid service",
+          "score": 53
+        },
+        {
+          "query": "house maid service",
+          "score": 32
+        },
+        {
+          "query": "house maid",
+          "score": 32
+        },
+        {
+          "query": "maid service cost",
+          "score": 31
+        },
+        {
+          "query": "maid services",
+          "score": 27
+        },
+        {
+          "query": "house cleaning service",
+          "score": 19
+        },
+        {
+          "query": "house cleaning maid service",
+          "score": 19
+        },
+        {
+          "query": "house cleaning",
+          "score": 19
+        },
+        {
+          "query": "local maid service",
+          "score": 18
+        },
+        {
+          "query": "cleaning service near me",
+          "score": 17
+        },
+        {
+          "query": "maid cleaning service near me",
+          "score": 17
+        },
+        {
+          "query": "best maid service near me",
+          "score": 17
+        },
+        {
+          "query": "cleaning services",
+          "score": 17
+        },
+        {
+          "query": "affordable maid service",
+          "score": 16
+        },
+        {
+          "query": "maid service austin",
+          "score": 16
+        },
+        {
+          "query": "same day maid service",
+          "score": 14
+        },
+        {
+          "query": "molly maid service",
+          "score": 11
+        },
+        {
+          "query": "molly maid",
+          "score": 11
+        },
+        {
+          "query": "weekly maid service",
+          "score": 11
+        },
+        {
+          "query": "maid service for house",
+          "score": 10
+        },
+        {
+          "query": "maid service for home",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "seed": "airbnb cleaning",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "airbnb new cleaning policy rules",
+          "growth": "Breakout"
+        },
+        {
+          "query": "airbnb new reasonable cleaning rules",
+          "growth": "Breakout"
+        },
+        {
+          "query": "cracker barrel holiday menu",
+          "growth": "Breakout"
+        },
+        {
+          "query": "what did the new study find about daily tea drinking and heart health",
+          "growth": "Breakout"
+        },
+        {
+          "query": "bioware games",
+          "growth": "Breakout"
+        },
+        {
+          "query": "dumbo octopus deep sea sighting",
+          "growth": "Breakout"
+        },
+        {
+          "query": "eco friendly cleaning products",
+          "growth": "Breakout"
+        },
+        {
+          "query": "monica long dutton",
+          "growth": "Breakout"
+        },
+        {
+          "query": "airbnb updated guest cleaning rules",
+          "growth": "+4,800%"
+        },
+        {
+          "query": "airbnb new rules",
+          "growth": "+1,950%"
+        },
+        {
+          "query": "new airbnb rules cleaning",
+          "growth": "+1,650%"
+        },
+        {
+          "query": "airbnb cleaning policy",
+          "growth": "+150%"
+        },
+        {
+          "query": "airbnb cleaning service near me",
+          "growth": "+100%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "cleaning for airbnb",
+          "score": 100
+        },
+        {
+          "query": "airbnb cleaning service",
+          "score": 70
+        },
+        {
+          "query": "cleaning fee airbnb",
+          "score": 53
+        },
+        {
+          "query": "airbnb cleaning near me",
+          "score": 27
+        },
+        {
+          "query": "airbnb jobs",
+          "score": 26
+        },
+        {
+          "query": "airbnb cleaning jobs",
+          "score": 26
+        },
+        {
+          "query": "airbnb cleaning company",
+          "score": 23
+        },
+        {
+          "query": "airbnb house cleaning",
+          "score": 21
+        },
+        {
+          "query": "airbnb cleaning policy",
+          "score": 14
+        },
+        {
+          "query": "airbnb cleaning app",
+          "score": 13
+        },
+        {
+          "query": "cleaning services for airbnb",
+          "score": 13
+        },
+        {
+          "query": "airbnb cleaning companies",
+          "score": 11
+        },
+        {
+          "query": "airbnb cleaning service near me",
+          "score": 9
+        },
+        {
+          "query": "new airbnb rules cleaning",
+          "score": 8
+        },
+        {
+          "query": "airbnb cleaning checklist",
+          "score": 7
+        },
+        {
+          "query": "airbnb new rules",
+          "score": 7
+        },
+        {
+          "query": "airbnb cleaner",
+          "score": 7
+        },
+        {
+          "query": "airbnb cleaners",
+          "score": 7
+        },
+        {
+          "query": "average cleaning fee airbnb",
+          "score": 7
+        },
+        {
+          "query": "airbnb service fee",
+          "score": 7
+        },
+        {
+          "query": "airbnb new cleaning policy rules",
+          "score": 4
+        },
+        {
+          "query": "airbnb new reasonable cleaning rules",
+          "score": 1
+        },
+        {
+          "query": "cracker barrel holiday menu",
+          "score": 0
+        },
+        {
+          "query": "what did the new study find about daily tea drinking and heart health",
+          "score": 0
+        },
+        {
+          "query": "bioware games",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "seed": "post construction cleaning",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "post construction cleaning manhattan",
+          "growth": "Breakout"
+        },
+        {
+          "query": "post construction cleaning cost",
+          "growth": "+40%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "construction cleaning services",
+          "score": 100
+        },
+        {
+          "query": "post construction cleaning services",
+          "score": 100
+        },
+        {
+          "query": "post construction cleaning near me",
+          "score": 51
+        },
+        {
+          "query": "post construction cleaning service",
+          "score": 39
+        },
+        {
+          "query": "post construction cleaning cost",
+          "score": 34
+        },
+        {
+          "query": "post construction cleaning jobs",
+          "score": 19
+        },
+        {
+          "query": "post construction cleaning rates",
+          "score": 16
+        },
+        {
+          "query": "post construction cleaning services near me",
+          "score": 14
+        },
+        {
+          "query": "post construction window cleaning",
+          "score": 12
+        },
+        {
+          "query": "chicago post construction cleaning",
+          "score": 9
+        },
+        {
+          "query": "post construction cleaning checklist",
+          "score": 7
+        },
+        {
+          "query": "post construction cleaning miami",
+          "score": 5
+        },
+        {
+          "query": "post construction cleaning manhattan",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "seed": "carpet cleaning",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "air duct and carpet cleaning services",
+          "growth": "+350%"
+        },
+        {
+          "query": "carpet cleaning company near me",
+          "growth": "+300%"
+        },
+        {
+          "query": "carpet steam cleaning near me",
+          "growth": "+250%"
+        },
+        {
+          "query": "carpet cleaning durham nc",
+          "growth": "+180%"
+        },
+        {
+          "query": "carpet cleaning service near me",
+          "growth": "+130%"
+        },
+        {
+          "query": "carpet cleaning company",
+          "growth": "+110%"
+        },
+        {
+          "query": "best carpet cleaning near me",
+          "growth": "+100%"
+        },
+        {
+          "query": "carpet cleaning services near me",
+          "growth": "+90%"
+        },
+        {
+          "query": "cheap carpet cleaning near me",
+          "growth": "+80%"
+        },
+        {
+          "query": "heavens best carpet cleaning",
+          "growth": "+80%"
+        },
+        {
+          "query": "oxifresh carpet cleaning",
+          "growth": "+80%"
+        },
+        {
+          "query": "office carpet cleaning",
+          "growth": "+80%"
+        },
+        {
+          "query": "carpet cleaning powder",
+          "growth": "+70%"
+        },
+        {
+          "query": "carpet deep cleaning",
+          "growth": "+60%"
+        },
+        {
+          "query": "best carpet cleaning company near me",
+          "growth": "+60%"
+        },
+        {
+          "query": "carpet steam cleaning",
+          "growth": "+60%"
+        },
+        {
+          "query": "carpet and upholstery cleaning",
+          "growth": "+50%"
+        },
+        {
+          "query": "carpet cleaning vacuum",
+          "growth": "+50%"
+        },
+        {
+          "query": "carpet cleaning near me",
+          "growth": "+50%"
+        },
+        {
+          "query": "carpet cleaning service",
+          "growth": "+50%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "carpet cleaning near me",
+          "score": 100
+        },
+        {
+          "query": "cleaning services carpet",
+          "score": 48
+        },
+        {
+          "query": "best carpet cleaning",
+          "score": 47
+        },
+        {
+          "query": "carpet cleaning service",
+          "score": 45
+        },
+        {
+          "query": "carpet cleaner",
+          "score": 43
+        },
+        {
+          "query": "carpet steam cleaning",
+          "score": 32
+        },
+        {
+          "query": "carpet cleaning company",
+          "score": 31
+        },
+        {
+          "query": "carpet cleaning machine",
+          "score": 25
+        },
+        {
+          "query": "professional carpet cleaning",
+          "score": 21
+        },
+        {
+          "query": "home carpet cleaning",
+          "score": 20
+        },
+        {
+          "query": "carpet cleaning solution",
+          "score": 17
+        },
+        {
+          "query": "commercial carpet cleaning",
+          "score": 16
+        },
+        {
+          "query": "dry carpet cleaning",
+          "score": 15
+        },
+        {
+          "query": "carpet deep cleaning",
+          "score": 15
+        },
+        {
+          "query": "carpet cleaning cost",
+          "score": 15
+        },
+        {
+          "query": "rug cleaning",
+          "score": 15
+        },
+        {
+          "query": "carpet cleaning services near me",
+          "score": 12
+        },
+        {
+          "query": "carpet cleaning vacuum",
+          "score": 12
+        },
+        {
+          "query": "carpet cleaning rental",
+          "score": 11
+        },
+        {
+          "query": "green carpet cleaning",
+          "score": 11
+        },
+        {
+          "query": "carpet cleaners",
+          "score": 11
+        },
+        {
+          "query": "carpet cleaning service near me",
+          "score": 11
+        },
+        {
+          "query": "carpet cleaning companies",
+          "score": 9
+        },
+        {
+          "query": "carpet cleaning company near me",
+          "score": 9
+        },
+        {
+          "query": "carpet and upholstery cleaning",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "seed": "pressure washing",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "pressure washing los angeles",
+          "growth": "+650%"
+        },
+        {
+          "query": "pressure washing service near me",
+          "growth": "+200%"
+        },
+        {
+          "query": "how to clean washing machine",
+          "growth": "+180%"
+        },
+        {
+          "query": "local pressure washing",
+          "growth": "+110%"
+        },
+        {
+          "query": "pressure washing service",
+          "growth": "+100%"
+        },
+        {
+          "query": "pressure washing prices",
+          "growth": "+100%"
+        },
+        {
+          "query": "pressure washing machine",
+          "growth": "+70%"
+        },
+        {
+          "query": "home pressure washing",
+          "growth": "+70%"
+        },
+        {
+          "query": "pressure washing store",
+          "growth": "+70%"
+        },
+        {
+          "query": "pressure washing insurance",
+          "growth": "+60%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "pressure washing near me",
+          "score": 100
+        },
+        {
+          "query": "pressure washing service",
+          "score": 70
+        },
+        {
+          "query": "pressure washing services",
+          "score": 63
+        },
+        {
+          "query": "pressure washer",
+          "score": 46
+        },
+        {
+          "query": "pressure washing business",
+          "score": 44
+        },
+        {
+          "query": "house pressure washing",
+          "score": 38
+        },
+        {
+          "query": "pressure washing machine",
+          "score": 37
+        },
+        {
+          "query": "pressure washing company",
+          "score": 37
+        },
+        {
+          "query": "commercial pressure washing",
+          "score": 34
+        },
+        {
+          "query": "power washing",
+          "score": 31
+        },
+        {
+          "query": "home pressure washing",
+          "score": 31
+        },
+        {
+          "query": "pressure washing service near me",
+          "score": 21
+        },
+        {
+          "query": "pressure washing companies",
+          "score": 19
+        },
+        {
+          "query": "driveway pressure washing",
+          "score": 17
+        },
+        {
+          "query": "pressure washing hose",
+          "score": 15
+        },
+        {
+          "query": "pressure washing insurance",
+          "score": 13
+        },
+        {
+          "query": "pressure washing store",
+          "score": 13
+        },
+        {
+          "query": "pressure washing los angeles",
+          "score": 12
+        },
+        {
+          "query": "local pressure washing",
+          "score": 11
+        },
+        {
+          "query": "pressure washing equipment",
+          "score": 11
+        },
+        {
+          "query": "roof pressure washing",
+          "score": 10
+        },
+        {
+          "query": "deck pressure washing",
+          "score": 10
+        },
+        {
+          "query": "residential pressure washing",
+          "score": 10
+        },
+        {
+          "query": "exterior pressure washing",
+          "score": 9
+        },
+        {
+          "query": "pressure washing prices",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "seed": "car detailing",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "car detailing brush kit",
+          "growth": "+250%"
+        },
+        {
+          "query": "detailing kit for car",
+          "growth": "+200%"
+        },
+        {
+          "query": "cheap car detailing near me",
+          "growth": "+150%"
+        },
+        {
+          "query": "car detailing price",
+          "growth": "+100%"
+        },
+        {
+          "query": "car detailing shop",
+          "growth": "+100%"
+        },
+        {
+          "query": "best car detailing near me",
+          "growth": "+90%"
+        },
+        {
+          "query": "detailing of car",
+          "growth": "+90%"
+        },
+        {
+          "query": "car detailing kit",
+          "growth": "+90%"
+        },
+        {
+          "query": "car detailing prices",
+          "growth": "+80%"
+        },
+        {
+          "query": "what is detailing a car",
+          "growth": "+60%"
+        },
+        {
+          "query": "car wash and detailing",
+          "growth": "+50%"
+        },
+        {
+          "query": "what is car detailing",
+          "growth": "+50%"
+        },
+        {
+          "query": "car detailing service",
+          "growth": "+40%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "detailing near me",
+          "score": 100
+        },
+        {
+          "query": "detailing car near me",
+          "score": 99
+        },
+        {
+          "query": "mobile detailing",
+          "score": 49
+        },
+        {
+          "query": "car mobile detailing",
+          "score": 49
+        },
+        {
+          "query": "car wash",
+          "score": 43
+        },
+        {
+          "query": "car wash detailing",
+          "score": 43
+        },
+        {
+          "query": "best car detailing",
+          "score": 39
+        },
+        {
+          "query": "detailing of car",
+          "score": 39
+        },
+        {
+          "query": "interior car detailing",
+          "score": 32
+        },
+        {
+          "query": "interior detailing",
+          "score": 29
+        },
+        {
+          "query": "auto car detailing",
+          "score": 28
+        },
+        {
+          "query": "auto detailing",
+          "score": 28
+        },
+        {
+          "query": "car detailing kit",
+          "score": 20
+        },
+        {
+          "query": "what is car detailing",
+          "score": 18
+        },
+        {
+          "query": "car detailing service",
+          "score": 16
+        },
+        {
+          "query": "detail",
+          "score": 15
+        },
+        {
+          "query": "car detail",
+          "score": 15
+        },
+        {
+          "query": "car detailing cost",
+          "score": 15
+        },
+        {
+          "query": "car detailing business",
+          "score": 12
+        },
+        {
+          "query": "car detailing price",
+          "score": 12
+        },
+        {
+          "query": "car wash detailing near me",
+          "score": 12
+        },
+        {
+          "query": "car wash near me",
+          "score": 12
+        },
+        {
+          "query": "mobile car detailing near me",
+          "score": 11
+        },
+        {
+          "query": "car detailing services",
+          "score": 11
+        },
+        {
+          "query": "mobile detailing near me",
+          "score": 11
+        }
+      ]
+    },
+    {
+      "seed": "junk removal",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "windy city junk removal",
+          "growth": "Breakout"
+        },
+        {
+          "query": "popular movies 2025",
+          "growth": "+1,650%"
+        },
+        {
+          "query": "local junk removal near me",
+          "growth": "+170%"
+        },
+        {
+          "query": "best junk removal near me",
+          "growth": "+160%"
+        },
+        {
+          "query": "cheap junk removal near me",
+          "growth": "+160%"
+        },
+        {
+          "query": "same day junk removal near me",
+          "growth": "+150%"
+        },
+        {
+          "query": "same day junk removal",
+          "growth": "+110%"
+        },
+        {
+          "query": "local junk removal",
+          "growth": "+70%"
+        },
+        {
+          "query": "cheap junk removal",
+          "growth": "+50%"
+        },
+        {
+          "query": "affordable junk removal",
+          "growth": "+40%"
+        },
+        {
+          "query": "junk it removal",
+          "growth": "+40%"
+        },
+        {
+          "query": "junk removal pricing",
+          "growth": "+40%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "junk removal near me",
+          "score": 100
+        },
+        {
+          "query": "removal of junk",
+          "score": 65
+        },
+        {
+          "query": "junk removal services",
+          "score": 44
+        },
+        {
+          "query": "junk removal service",
+          "score": 43
+        },
+        {
+          "query": "junk removal cost",
+          "score": 32
+        },
+        {
+          "query": "junk removal business",
+          "score": 32
+        },
+        {
+          "query": "junk removal company",
+          "score": 30
+        },
+        {
+          "query": "junk car removal",
+          "score": 27
+        },
+        {
+          "query": "junk removal free",
+          "score": 20
+        },
+        {
+          "query": "junk it removal",
+          "score": 18
+        },
+        {
+          "query": "junk removal companies",
+          "score": 17
+        },
+        {
+          "query": "home junk removal",
+          "score": 15
+        },
+        {
+          "query": "trash removal",
+          "score": 15
+        },
+        {
+          "query": "commercial junk removal",
+          "score": 14
+        },
+        {
+          "query": "junk truck removal",
+          "score": 12
+        },
+        {
+          "query": "local junk removal",
+          "score": 12
+        },
+        {
+          "query": "furniture removal",
+          "score": 12
+        },
+        {
+          "query": "junk furniture removal",
+          "score": 12
+        },
+        {
+          "query": "junk removal dumpster",
+          "score": 11
+        },
+        {
+          "query": "same day junk removal",
+          "score": 10
+        },
+        {
+          "query": "best junk removal near me",
+          "score": 10
+        },
+        {
+          "query": "got junk removal",
+          "score": 10
+        },
+        {
+          "query": "got junk",
+          "score": 10
+        },
+        {
+          "query": "junk removal pricing",
+          "score": 10
+        },
+        {
+          "query": "junk removal and hauling",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "seed": "office cleaning",
+      "geo": "US",
+      "related_queries_rising": [
+        {
+          "query": "best hiking boots",
+          "growth": "+3,750%"
+        },
+        {
+          "query": "best travel backpack",
+          "growth": "+3,300%"
+        },
+        {
+          "query": "best pizza recipe",
+          "growth": "+3,250%"
+        },
+        {
+          "query": "office cleaning service near me",
+          "growth": "+200%"
+        },
+        {
+          "query": "office window cleaning",
+          "growth": "+70%"
+        },
+        {
+          "query": "dental office",
+          "growth": "+60%"
+        },
+        {
+          "query": "dental office cleaning",
+          "growth": "+50%"
+        },
+        {
+          "query": "office cleaning service",
+          "growth": "+50%"
+        },
+        {
+          "query": "dental cleaning",
+          "growth": "+50%"
+        },
+        {
+          "query": "house cleaning",
+          "growth": "+40%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "office cleaning services",
+          "score": 100
+        },
+        {
+          "query": "cleaning services",
+          "score": 100
+        },
+        {
+          "query": "office cleaning service",
+          "score": 66
+        },
+        {
+          "query": "office cleaning near me",
+          "score": 61
+        },
+        {
+          "query": "office cleaning company",
+          "score": 57
+        },
+        {
+          "query": "medical office cleaning",
+          "score": 44
+        },
+        {
+          "query": "commercial cleaning",
+          "score": 31
+        },
+        {
+          "query": "dental office",
+          "score": 25
+        },
+        {
+          "query": "office cleaning business",
+          "score": 24
+        },
+        {
+          "query": "dental office cleaning",
+          "score": 24
+        },
+        {
+          "query": "dental cleaning",
+          "score": 23
+        },
+        {
+          "query": "cleaning office jobs",
+          "score": 20
+        },
+        {
+          "query": "office cleaning cost",
+          "score": 18
+        },
+        {
+          "query": "cleaning services for office",
+          "score": 18
+        },
+        {
+          "query": "office cleaning service near me",
+          "score": 18
+        },
+        {
+          "query": "house cleaning",
+          "score": 16
+        },
+        {
+          "query": "office cleaning services near me",
+          "score": 13
+        },
+        {
+          "query": "cleaning services near me",
+          "score": 13
+        },
+        {
+          "query": "office cleaning companies",
+          "score": 13
+        },
+        {
+          "query": "office building cleaning",
+          "score": 12
+        },
+        {
+          "query": "small office cleaning",
+          "score": 12
+        },
+        {
+          "query": "office cleaning products",
+          "score": 11
+        },
+        {
+          "query": "professional office cleaning",
+          "score": 10
+        },
+        {
+          "query": "office window cleaning",
+          "score": 10
+        },
+        {
+          "query": "medical office cleaning services",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}

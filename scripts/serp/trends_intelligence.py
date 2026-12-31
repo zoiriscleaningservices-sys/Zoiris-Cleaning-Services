@@ -29,20 +29,43 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
 from zoiris_data import REPO  # noqa: E402
 
+
+def load_local_env():
+    for fname in (".env.local", ".env"):
+        p = os.path.join(REPO, fname)
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#") or "=" not in s:
+                    continue
+                k, v = s.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and v and not os.environ.get(k):
+                    os.environ[k] = v
+
+
+load_local_env()
+
 SERP_DIR = os.path.join(REPO, "data", "serp")
 AUDIT_MD = os.path.join(REPO, "seo", "audit", "TRENDS_KEYWORD_GAPS.md")
 GAPS_JSON = os.path.join(SERP_DIR, "trends_keyword_gaps.json")
 
 # Non-cleaning or unoffered trade terms screened transparently so we never create fake doorway/unoffered pages
 EXCLUDED_NOISE_PATTERNS = [
-    r"\b(teeth|dental|dentist|gum)\b",
+    r"\b(teeth|dentist|gum|dental cleaning|dental deep cleaning)\b",
+    r"^dental office$",
     r"\b(plumbing|plumber|drain|sewer|septic|hydrojet)\b",
     r"\b(water heater|furnace|ac repair|air conditioning|hvac|garage door)\b",
-    r"\b(window tinting|water damage restoration)\b",
+    r"\b(window tinting|water damage restoration|washing machine|junk car removal)\b",
     r"\b(smartphone|roth ira|email marketing|research dossier|cloud computing)\b",
-    r"\b(cardi b|hudson|card zzz|cooking|pasta|hud cleaning)\b",
-    r"\b(jobs|insurance|app)\b",
-    r"\b(birmingham)\b",
+    r"\b(cardi b|hudson|card zzz|cooking|pasta|hud cleaning|cracker barrel|bioware|dumbo octopus|monica long|tea drinking|hiking boots|travel backpack|pizza recipe|popular movies)\b",
+    r"\b(jobs|insurance|app|molly maid|oxifresh|heavens best|got junk|windy city|junk it)\b",
+    r"\b(birmingham|huntsville|austin|houston|los angeles|manhattan|chicago|miami|durham)\b",
+    r"\b(brush kit|detailing kit|steamer for|pressure washer|washing trailer|washing hose|washing equipment|washing store|washing machine|cleaning machine|cleaning rental|cleaning powder|cleaning vacuum|cleaning business|detailing business|removal business|washing business|service fee|the maid)\b",
+    r"^(detail|car detail|car wash|car wash near me|junk removal truck|junk truck removal|junk removal free)$",
 ]
 
 UNOFFERED_CLEANING_ADJACENT = [
@@ -51,22 +74,30 @@ UNOFFERED_CLEANING_ADJACENT = [
 
 # Verified canonical landing routes for Zoiris's offered cleaning clusters
 CLUSTER_RULES = [
+    ("airbnb_cleaning_rules", ["airbnb new", "new airbnb", "airbnb updated", "airbnb cleaning policy", "cleaning fee airbnb", "average cleaning fee airbnb"], "informational", "/guides/airbnb-cleaning-rules-and-guest-checkout-guide/"),
+    ("medical_dental_cleaning", ["medical office cleaning", "dental office cleaning"], "commercial", "/guides/medical-and-dental-office-cleaning-checklist/"),
+    ("junk_removal_guide", ["junk removal", "removal of junk", "furniture removal", "trash removal"], "commercial", "/guides/junk-removal-furniture-hauling-and-cleanout-guide/"),
+    ("commercial_pressure_washing", ["commercial pressure washing", "driveway pressure washing", "roof pressure washing", "deck pressure washing", "pressure washing cost", "pressure washing prices", "pressure washing", "power washing"], "commercial", "/guides/commercial-pressure-washing-and-driveway-cleaning-guide/"),
+    ("what_is_car_detailing", ["what is detailing", "what is car detailing", "car wash detailing", "car wash and detailing", "mobile detailing", "mobile car detailing", "car detailing price", "car detailing prices", "car detailing cost", "car detailing shop", "auto detailing", "auto car detailing", "detailing of car", "detailing car", "detailing near me", "car detailing", "interior detailing"], "commercial", "/guides/what-is-car-detailing-vs-car-wash-guide/"),
+    ("carpet_steam_vs_dry", ["carpet steam cleaning", "dry carpet cleaning", "office carpet cleaning", "rug cleaning", "green carpet cleaning", "carpet cleaning solution"], "informational", "/guides/carpet-steam-cleaning-vs-dry-cleaning-guide/"),
     ("eco_friendly_cleaning", ["eco friendly cleaning", "green cleaning", "non toxic cleaning"], "informational", "/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/"),
     ("what_is_deep_cleaning", ["what is deep cleaning", "deep cleaning price", "deep cleaning cost", "how much is a deep cleaning"], "informational", "/guides/what-is-deep-cleaning-complete-checklist/"),
     ("kitchen_bathroom_deep", ["kitchen deep cleaning", "bathroom deep cleaning"], "informational", "/guides/kitchen-and-bathroom-deep-cleaning-guide/"),
-    ("car_deep_cleaning", ["deep cleaning car", "car detailing"], "commercial", "/guides/deep-cleaning-car-interior-detailing-checklist/"),
+    ("car_deep_cleaning", ["deep cleaning car"], "commercial", "/guides/deep-cleaning-car-interior-detailing-checklist/"),
     ("apartment_move_out", ["move out apartment cleaning", "apartment cleaning"], "commercial", "/guides/apartment-move-out-cleaning-checklist-security-deposit/"),
-    ("what_is_commercial", ["what is commercial cleaning", "commercial property cleaning", "commercial floor cleaning", "commercial kitchen cleaning", "commercial cleaning cost", "commercial cleaning products"], "informational", "/guides/what-is-commercial-cleaning-scope-and-checklist/"),
-    ("housekeeping_vs_maid", ["housekeeping services", "home cleaners near me", "residential cleaning service", "professional house cleaning", "best house cleaning service"], "commercial", "/guides/housekeeping-vs-maid-service-vs-house-cleaning/"),
-    ("same_day_house_cleaning", ["same day house cleaning", "house cleaning list"], "commercial", "/guides/same-day-and-priority-house-cleaning-guide/"),
-    ("deep_carpet_cleaning", ["deep carpet cleaning", "carpet cleaning"], "commercial", "/guides/deep-carpet-and-upholstery-cleaning-guide/"),
-    ("window_cleaning_guide", ["house window cleaning", "window cleaning"], "commercial", "/guides/residential-and-commercial-window-cleaning-guide/"),
+    ("what_is_commercial", ["what is commercial cleaning", "commercial property cleaning", "commercial floor cleaning", "commercial kitchen cleaning", "commercial cleaning cost", "commercial cleaning products", "office cleaning cost", "office cleaning products", "small office cleaning", "office building cleaning"], "informational", "/guides/what-is-commercial-cleaning-scope-and-checklist/"),
+    ("housekeeping_vs_maid", ["housekeeping services", "home cleaners near me", "residential cleaning service", "professional house cleaning", "best house cleaning service", "best maid service", "affordable maid service", "local maid service", "weekly maid service", "maid service cost", "maid service near me"], "commercial", "/guides/housekeeping-vs-maid-service-vs-house-cleaning/"),
+    ("same_day_house_cleaning", ["same day house cleaning", "same day maid service", "house cleaning list"], "commercial", "/guides/same-day-and-priority-house-cleaning-guide/"),
+    ("deep_carpet_cleaning", ["deep carpet cleaning", "carpet deep cleaning", "carpet and upholstery", "carpet cleaning", "carpet cleaner", "cleaning services carpet"], "commercial", "/guides/deep-carpet-and-upholstery-cleaning-guide/"),
+    ("window_cleaning_guide", ["house window cleaning", "office window cleaning", "post construction window cleaning", "window cleaning"], "commercial", "/guides/residential-and-commercial-window-cleaning-guide/"),
+    ("airbnb_turnover", ["airbnb cleaning", "cleaning for airbnb", "cleaning services for airbnb", "airbnb cleaner", "airbnb cleaners", "airbnb house cleaning"], "transactional", "/guides/airbnb-turnover-cleaning-checklist/"),
+    ("post_construction_cleaning", ["post construction cleaning", "construction cleaning"], "transactional", "/guides/post-construction-cleaning-checklist-alabama/"),
     ("house_cleaning_cost", ["house cleaning cost", "house cleaning prices"], "commercial", "/guides/house-cleaning-cost-guide-alabama/"),
     ("move_in_cleaning", ["move in cleaning", "move in move out", "move in and move out"], "transactional", "/guides/move-in-cleaning-checklist-mobile-alabama/"),
     ("move_out_cleaning", ["move out cleaning", "cleaning services for move out", "cleaning service for move out"], "transactional", "/mobile-al/move-out-cleaning/"),
-    ("commercial_cleaning", ["commercial cleaning", "office cleaning", "business cleaning"], "transactional", "/mobile-al/commercial-cleaning/"),
-    ("deep_cleaning_core", ["deep cleaning", "deep clean", "deep house cleaning"], "transactional", "/mobile-al/deep-cleaning/"),
-    ("house_cleaning_core", ["house cleaning", "cleaning house", "cleaning the house", "home cleaning", "house cleaner", "maid service"], "transactional", "/mobile-al/house-cleaning/"),
+    ("commercial_cleaning", ["commercial cleaning", "office cleaning", "cleaning services for office", "business cleaning"], "transactional", "/mobile-al/commercial-cleaning/"),
+    ("deep_cleaning_core", ["deep cleaning", "deep clean", "deep house cleaning", "house deep cleaning"], "transactional", "/mobile-al/deep-cleaning/"),
+    ("house_cleaning_core", ["house cleaning", "cleaning house", "cleaning the house", "home cleaning", "house cleaner", "maid service", "maid services", "house maid"], "transactional", "/mobile-al/house-cleaning/"),
     ("cleaning_services_core", ["cleaning services", "cleaning service", "cleaning company", "cleaning companies"], "transactional", "/"),
 ]
 

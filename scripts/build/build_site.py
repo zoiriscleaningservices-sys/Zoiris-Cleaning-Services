@@ -1603,9 +1603,9 @@ def build_site(dist_dir: str = DIST_DIR, force: bool = False) -> dict:
                     "industrial-warehouse-cleaning": ("/guides/what-is-commercial-cleaning-scope-and-checklist/", "Read: Commercial & Industrial Cleaning Scope Guide →"),
                     "property-management-cleaning": ("/guides/apartment-move-out-cleaning-checklist-security-deposit/", "Read: Apartment & Rental Turnover Cleaning Checklist →"),
                     "luxury-estate-cleaning": ("/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/", "Read: Eco-Friendly & Surface-Safe Home Care Guide →"),
-                    "medical-dental-facility-cleaning": ("/guides/commercial-office-cleaning-checklist-mobile-al/", "Read: Commercial Facility & Clinic Cleaning Checklist →"),
+                    "medical-dental-facility-cleaning": ("/guides/medical-and-dental-office-cleaning-checklist/", "Read: Medical & Dental Office Cleaning Standards & Checklist →"),
                     "gutter-cleaning": ("/guides/soft-washing-vs-pressure-washing-guide/", "Read: Exterior Wash & Drainage Protection Guide →"),
-                    "junk-removal": ("/guides/ultimate-move-out-cleaning-checklist/", "Read: Property Cleanout & Move-Out Prep Checklist →"),
+                    "junk-removal": ("/guides/junk-removal-furniture-hauling-and-cleanout-guide/", "Read: Junk Removal, Furniture Hauling & Cleanout Guide →"),
                 }
                 gpair = guide_map.get(sp["serviceSlug"])
                 guide_html = f'<p><a href="{esc(gpair[0])}" class="font-semibold text-[#4835B5] underline hover:text-[#285890]">{esc(gpair[1])}</a></p>' if gpair else ""

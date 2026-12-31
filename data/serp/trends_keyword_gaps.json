@@ -1,10 +1,12 @@
 {
-  "generated_at": "2026-12-31T19:10:37.674224+00:00",
+  "generated_at": "2026-12-31T19:46:02.955302+00:00",
   "snapshot_files": [
+    "google_trends_serpapi_us-al_2026-12-31.json",
+    "google_trends_serpapi_us_2026-12-31.json",
     "google_trends_snapshot_2026-12-31.json"
   ],
-  "total_unique_raw_queries": 163,
-  "excluded_noise_queries": 51,
+  "total_unique_raw_queries": 395,
+  "excluded_noise_queries": 119,
   "unoffered_adjacent_queries": 15,
   "eligible_clusters": [
     {
@@ -13,26 +15,153 @@
       "target_url": "/guides/housekeeping-vs-maid-service-vs-house-cleaning/",
       "covered": true,
       "queries": [
+        "affordable maid service",
         "best house cleaning service",
         "best house cleaning service near me",
+        "best maid service",
+        "best maid service near me",
         "home cleaners near me",
         "housekeeping services near me",
+        "local maid service",
+        "maid service cost",
+        "maid service near me",
+        "maid service near me reviews",
         "professional house cleaning",
         "professional house cleaning service",
         "professional house cleaning services",
-        "residential cleaning service near me"
+        "residential cleaning service near me",
+        "weekly maid service"
       ],
       "has_breakout": true,
-      "max_top_score": 19,
+      "max_top_score": 81,
       "rising_signals": [
+        "US +450% (affordable maid service)",
         "US +100% (best house cleaning service)",
         "US +170% (best house cleaning service near me)",
+        "US +100% (best maid service)",
+        "US +500% (best maid service near me)",
         "US Breakout (home cleaners near me)",
         "US Breakout (housekeeping services near me)",
+        "US +300% (local maid service)",
+        "US +60% (maid service near me)",
+        "US +250% (maid service near me reviews)",
         "US +120% (professional house cleaning)",
+        "US-AL +300% (professional house cleaning service)",
         "US +450% (professional house cleaning service)",
         "US-AL Breakout (professional house cleaning services)",
-        "US Breakout (residential cleaning service near me)"
+        "US-AL Breakout (professional house cleaning services)",
+        "US Breakout (residential cleaning service near me)",
+        "US +110% (weekly maid service)"
+      ]
+    },
+    {
+      "cluster": "commercial_pressure_washing",
+      "intent": "commercial",
+      "target_url": "/guides/commercial-pressure-washing-and-driveway-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "commercial pressure washing",
+        "commercial pressure washing companies",
+        "deck pressure washing",
+        "driveway pressure washing",
+        "exterior pressure washing",
+        "home pressure washing",
+        "house pressure washing",
+        "house pressure washing near me",
+        "how much does pressure washing cost",
+        "local pressure washing",
+        "power washing",
+        "pressure washing companies",
+        "pressure washing companies near me",
+        "pressure washing company",
+        "pressure washing company near me",
+        "pressure washing near me",
+        "pressure washing prices",
+        "pressure washing service",
+        "pressure washing service near me",
+        "pressure washing services",
+        "pressure washing services near me",
+        "residential pressure washing",
+        "roof pressure washing"
+      ],
+      "has_breakout": true,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US-AL +90% (commercial pressure washing)",
+        "US-AL Breakout (commercial pressure washing companies)",
+        "US +70% (home pressure washing)",
+        "US-AL +110% (house pressure washing near me)",
+        "US-AL +80% (how much does pressure washing cost)",
+        "US +110% (local pressure washing)",
+        "US-AL +100% (pressure washing company near me)",
+        "US +100% (pressure washing prices)",
+        "US-AL +60% (pressure washing service)",
+        "US +100% (pressure washing service)",
+        "US +200% (pressure washing service near me)",
+        "US-AL +200% (pressure washing services near me)"
+      ]
+    },
+    {
+      "cluster": "commercial_cleaning",
+      "intent": "transactional",
+      "target_url": "/mobile-al/commercial-cleaning/",
+      "covered": true,
+      "queries": [
+        "best commercial cleaning services",
+        "business cleaning services",
+        "cleaning services for office",
+        "commercial cleaning",
+        "commercial cleaning companies",
+        "commercial cleaning company",
+        "commercial cleaning near me",
+        "commercial cleaning service",
+        "commercial cleaning services",
+        "commercial cleaning services near me",
+        "commercial office cleaning",
+        "office cleaning companies",
+        "office cleaning company",
+        "office cleaning near me",
+        "office cleaning service",
+        "office cleaning service near me",
+        "office cleaning services",
+        "office cleaning services near me",
+        "professional office cleaning"
+      ],
+      "has_breakout": true,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US-AL +200% (commercial cleaning services near me)",
+        "US +60% (commercial cleaning services near me)",
+        "US +50% (office cleaning service)",
+        "US +200% (office cleaning service near me)",
+        "US +250% (office cleaning service near me)",
+        "US Breakout (office cleaning service near me)"
+      ]
+    },
+    {
+      "cluster": "airbnb_cleaning_rules",
+      "intent": "informational",
+      "target_url": "/guides/airbnb-cleaning-rules-and-guest-checkout-guide/",
+      "covered": true,
+      "queries": [
+        "airbnb cleaning policy",
+        "airbnb new cleaning policy rules",
+        "airbnb new reasonable cleaning rules",
+        "airbnb new rules",
+        "airbnb updated guest cleaning rules",
+        "average cleaning fee airbnb",
+        "cleaning fee airbnb",
+        "new airbnb rules cleaning"
+      ],
+      "has_breakout": true,
+      "max_top_score": 53,
+      "rising_signals": [
+        "US +150% (airbnb cleaning policy)",
+        "US Breakout (airbnb new cleaning policy rules)",
+        "US Breakout (airbnb new reasonable cleaning rules)",
+        "US +1,950% (airbnb new rules)",
+        "US +4,800% (airbnb updated guest cleaning rules)",
+        "US +1,650% (new airbnb rules cleaning)"
       ]
     },
     {
@@ -61,31 +190,202 @@
       ]
     },
     {
-      "cluster": "commercial_cleaning",
-      "intent": "transactional",
-      "target_url": "/mobile-al/commercial-cleaning/",
+      "cluster": "eco_friendly_cleaning",
+      "intent": "informational",
+      "target_url": "/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/",
       "covered": true,
       "queries": [
-        "best commercial cleaning services",
-        "business cleaning services",
-        "commercial cleaning business",
-        "commercial cleaning companies",
-        "commercial cleaning company",
-        "commercial cleaning near me",
-        "commercial cleaning service",
-        "commercial cleaning services",
-        "commercial cleaning services near me",
-        "commercial office cleaning",
-        "office cleaning service near me",
-        "office cleaning services"
+        "eco friendly cleaning products"
       ],
       "has_breakout": true,
-      "max_top_score": 42,
+      "max_top_score": 0,
       "rising_signals": [
-        "US-AL +200% (commercial cleaning services near me)",
-        "US +60% (commercial cleaning services near me)",
-        "US +250% (office cleaning service near me)",
-        "US Breakout (office cleaning service near me)"
+        "US Breakout (eco friendly cleaning products)",
+        "US +500% (eco friendly cleaning products)",
+        "US +400% (eco friendly cleaning products)"
+      ]
+    },
+    {
+      "cluster": "what_is_car_detailing",
+      "intent": "commercial",
+      "target_url": "/guides/what-is-car-detailing-vs-car-wash-guide/",
+      "covered": true,
+      "queries": [
+        "auto car detailing",
+        "auto detailing",
+        "best car detailing",
+        "best car detailing near me",
+        "car detailing cost",
+        "car detailing near me",
+        "car detailing price",
+        "car detailing prices",
+        "car detailing service",
+        "car detailing services",
+        "car detailing shop",
+        "car mobile detailing",
+        "car wash and detailing",
+        "car wash detailing",
+        "car wash detailing near me",
+        "cheap car detailing near me",
+        "detailing car near me",
+        "detailing near me",
+        "detailing of car",
+        "interior car detailing",
+        "interior car detailing near me",
+        "interior detailing",
+        "mobile car detailing",
+        "mobile car detailing near me",
+        "mobile detailing",
+        "mobile detailing near me",
+        "what is car detailing",
+        "what is detailing a car"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +90% (best car detailing near me)",
+        "US +100% (car detailing price)",
+        "US +80% (car detailing prices)",
+        "US +40% (car detailing service)",
+        "US +100% (car detailing shop)",
+        "US +50% (car wash and detailing)",
+        "US +150% (cheap car detailing near me)",
+        "US +90% (detailing of car)",
+        "US-AL +40% (mobile car detailing near me)",
+        "US +50% (what is car detailing)",
+        "US +60% (what is detailing a car)"
+      ]
+    },
+    {
+      "cluster": "deep_carpet_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/deep-carpet-and-upholstery-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "best carpet cleaning",
+        "best carpet cleaning company near me",
+        "best carpet cleaning near me",
+        "carpet and upholstery cleaning",
+        "carpet cleaner",
+        "carpet cleaners",
+        "carpet cleaning",
+        "carpet cleaning commercial",
+        "carpet cleaning companies",
+        "carpet cleaning company",
+        "carpet cleaning company near me",
+        "carpet cleaning cost",
+        "carpet cleaning near me",
+        "carpet cleaning service",
+        "carpet cleaning service near me",
+        "carpet cleaning services",
+        "carpet cleaning services near me",
+        "carpet deep cleaning",
+        "cheap carpet cleaning near me",
+        "cleaning services carpet",
+        "commercial carpet cleaning",
+        "deep carpet cleaning",
+        "home carpet cleaning",
+        "professional carpet cleaning"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +60% (best carpet cleaning company near me)",
+        "US +100% (best carpet cleaning near me)",
+        "US +50% (carpet and upholstery cleaning)",
+        "US +110% (carpet cleaning company)",
+        "US +300% (carpet cleaning company near me)",
+        "US +50% (carpet cleaning near me)",
+        "US +50% (carpet cleaning service)",
+        "US +130% (carpet cleaning service near me)",
+        "US +90% (carpet cleaning services near me)",
+        "US +60% (carpet deep cleaning)",
+        "US +80% (cheap carpet cleaning near me)"
+      ]
+    },
+    {
+      "cluster": "junk_removal_guide",
+      "intent": "commercial",
+      "target_url": "/guides/junk-removal-furniture-hauling-and-cleanout-guide/",
+      "covered": true,
+      "queries": [
+        "affordable junk removal",
+        "best junk removal near me",
+        "cheap junk removal",
+        "cheap junk removal near me",
+        "commercial junk removal",
+        "furniture removal",
+        "home junk removal",
+        "junk furniture removal",
+        "junk removal and hauling",
+        "junk removal companies",
+        "junk removal company",
+        "junk removal cost",
+        "junk removal dumpster",
+        "junk removal near me",
+        "junk removal pricing",
+        "junk removal service",
+        "junk removal services",
+        "local junk removal",
+        "local junk removal near me",
+        "removal of junk",
+        "same day junk removal",
+        "same day junk removal near me",
+        "trash removal"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +40% (affordable junk removal)",
+        "US +160% (best junk removal near me)",
+        "US +50% (cheap junk removal)",
+        "US +160% (cheap junk removal near me)",
+        "US +40% (junk removal pricing)",
+        "US +70% (local junk removal)",
+        "US +170% (local junk removal near me)",
+        "US +110% (same day junk removal)",
+        "US +150% (same day junk removal near me)"
+      ]
+    },
+    {
+      "cluster": "house_cleaning_core",
+      "intent": "transactional",
+      "target_url": "/mobile-al/house-cleaning/",
+      "covered": true,
+      "queries": [
+        "cleaning house services",
+        "cleaning house services near me",
+        "cleaning maid service",
+        "cleaning the house",
+        "home cleaning",
+        "home cleaning services",
+        "home cleaning services near me",
+        "house cleaner",
+        "house cleaners",
+        "house cleaning",
+        "house cleaning companies",
+        "house cleaning company",
+        "house cleaning maid service",
+        "house cleaning near me",
+        "house cleaning service",
+        "house cleaning service near me",
+        "house cleaning services",
+        "house cleaning services near me",
+        "house maid",
+        "house maid service",
+        "maid service for home",
+        "maid service for house",
+        "maid services",
+        "move out house cleaning",
+        "move out house cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 100,
+      "rising_signals": [
+        "US +40% (house cleaning)",
+        "US +50% (house cleaning)",
+        "US-AL +60% (house cleaning service near me)",
+        "US +100% (house cleaning service near me)"
       ]
     },
     {
@@ -100,6 +400,7 @@
         "cleaning services",
         "cleaning services commercial",
         "cleaning services near me",
+        "maid cleaning service near me",
         "professional cleaning services"
       ],
       "has_breakout": false,
@@ -111,34 +412,43 @@
       ]
     },
     {
-      "cluster": "house_cleaning_core",
-      "intent": "transactional",
-      "target_url": "/mobile-al/house-cleaning/",
+      "cluster": "carpet_steam_vs_dry",
+      "intent": "informational",
+      "target_url": "/guides/carpet-steam-cleaning-vs-dry-cleaning-guide/",
       "covered": true,
       "queries": [
-        "cleaning house services",
-        "cleaning house services near me",
-        "cleaning the house",
-        "home cleaning",
-        "home cleaning services",
-        "home cleaning services near me",
-        "house cleaner",
-        "house cleaners",
-        "house cleaning",
-        "house cleaning companies",
-        "house cleaning company",
-        "house cleaning near me",
-        "house cleaning service near me",
-        "house cleaning services",
-        "house cleaning services near me",
-        "move out house cleaning",
-        "move out house cleaning services"
+        "carpet cleaning solution",
+        "carpet steam cleaning",
+        "carpet steam cleaning near me",
+        "dry carpet cleaning",
+        "green carpet cleaning",
+        "office carpet cleaning",
+        "rug cleaning"
       ],
       "has_breakout": false,
-      "max_top_score": 76,
+      "max_top_score": 32,
       "rising_signals": [
-        "US +50% (house cleaning)",
-        "US +100% (house cleaning service near me)"
+        "US +60% (carpet steam cleaning)",
+        "US +250% (carpet steam cleaning near me)",
+        "US +80% (office carpet cleaning)"
+      ]
+    },
+    {
+      "cluster": "same_day_house_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/same-day-and-priority-house-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "house cleaning list",
+        "same day house cleaning",
+        "same day maid service"
+      ],
+      "has_breakout": false,
+      "max_top_score": 14,
+      "rising_signals": [
+        "US +40% (house cleaning list)",
+        "US +180% (same day house cleaning)",
+        "US +350% (same day maid service)"
       ]
     },
     {
@@ -152,6 +462,10 @@
         "commercial floor cleaning",
         "commercial kitchen cleaning",
         "commercial property cleaning",
+        "office building cleaning",
+        "office cleaning cost",
+        "office cleaning products",
+        "small office cleaning",
         "what is commercial cleaning"
       ],
       "has_breakout": false,
@@ -159,6 +473,26 @@
       "rising_signals": [
         "US +60% (commercial cleaning cost)",
         "US +40% (commercial property cleaning)"
+      ]
+    },
+    {
+      "cluster": "window_cleaning_guide",
+      "intent": "commercial",
+      "target_url": "/guides/residential-and-commercial-window-cleaning-guide/",
+      "covered": true,
+      "queries": [
+        "house window cleaning",
+        "office window cleaning",
+        "post construction window cleaning",
+        "window cleaning",
+        "window cleaning commercial",
+        "window cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 15,
+      "rising_signals": [
+        "US +70% (house window cleaning)",
+        "US +70% (office window cleaning)"
       ]
     },
     {
@@ -178,34 +512,48 @@
       ]
     },
     {
-      "cluster": "same_day_house_cleaning",
-      "intent": "commercial",
-      "target_url": "/guides/same-day-and-priority-house-cleaning-guide/",
+      "cluster": "airbnb_turnover",
+      "intent": "transactional",
+      "target_url": "/guides/airbnb-turnover-cleaning-checklist/",
       "covered": true,
       "queries": [
-        "house cleaning list",
-        "same day house cleaning"
+        "airbnb cleaner",
+        "airbnb cleaners",
+        "airbnb cleaning checklist",
+        "airbnb cleaning companies",
+        "airbnb cleaning company",
+        "airbnb cleaning near me",
+        "airbnb cleaning service",
+        "airbnb cleaning service near me",
+        "airbnb house cleaning",
+        "cleaning for airbnb",
+        "cleaning services for airbnb"
       ],
       "has_breakout": false,
-      "max_top_score": 9,
+      "max_top_score": 100,
       "rising_signals": [
-        "US +40% (house cleaning list)",
-        "US +180% (same day house cleaning)"
+        "US +100% (airbnb cleaning service near me)"
       ]
     },
     {
-      "cluster": "eco_friendly_cleaning",
-      "intent": "informational",
-      "target_url": "/guides/eco-friendly-cleaning-products-and-non-toxic-home-care/",
+      "cluster": "post_construction_cleaning",
+      "intent": "transactional",
+      "target_url": "/guides/post-construction-cleaning-checklist-alabama/",
       "covered": true,
       "queries": [
-        "eco friendly cleaning products"
+        "construction cleaning services",
+        "post construction cleaning checklist",
+        "post construction cleaning cost",
+        "post construction cleaning near me",
+        "post construction cleaning rates",
+        "post construction cleaning service",
+        "post construction cleaning services",
+        "post construction cleaning services near me"
       ],
       "has_breakout": false,
-      "max_top_score": 0,
+      "max_top_score": 100,
       "rising_signals": [
-        "US +500% (eco friendly cleaning products)",
-        "US +400% (eco friendly cleaning products)"
+        "US +40% (post construction cleaning cost)"
       ]
     },
     {
@@ -217,6 +565,7 @@
         "deep clean",
         "deep cleaning",
         "deep cleaning company",
+        "deep cleaning dental",
         "deep cleaning near me",
         "deep cleaning service",
         "deep cleaning services",
@@ -225,6 +574,7 @@
         "deep house cleaning services",
         "home deep cleaning",
         "house deep cleaning",
+        "house deep cleaning service",
         "professional deep cleaning"
       ],
       "has_breakout": false,
@@ -248,6 +598,22 @@
       "max_top_score": 54,
       "rising_signals": [
         "US +60% (deep cleaning price)"
+      ]
+    },
+    {
+      "cluster": "medical_dental_cleaning",
+      "intent": "commercial",
+      "target_url": "/guides/medical-and-dental-office-cleaning-checklist/",
+      "covered": true,
+      "queries": [
+        "dental office cleaning",
+        "medical office cleaning",
+        "medical office cleaning services"
+      ],
+      "has_breakout": false,
+      "max_top_score": 44,
+      "rising_signals": [
+        "US +50% (dental office cleaning)"
       ]
     },
     {
@@ -295,23 +661,6 @@
       ]
     },
     {
-      "cluster": "window_cleaning_guide",
-      "intent": "commercial",
-      "target_url": "/guides/residential-and-commercial-window-cleaning-guide/",
-      "covered": true,
-      "queries": [
-        "house window cleaning",
-        "window cleaning",
-        "window cleaning commercial",
-        "window cleaning services"
-      ],
-      "has_breakout": false,
-      "max_top_score": 15,
-      "rising_signals": [
-        "US +70% (house window cleaning)"
-      ]
-    },
-    {
       "cluster": "move_in_cleaning",
       "intent": "transactional",
       "target_url": "/guides/move-in-cleaning-checklist-mobile-alabama/",
@@ -325,21 +674,6 @@
       ],
       "has_breakout": false,
       "max_top_score": 62,
-      "rising_signals": []
-    },
-    {
-      "cluster": "deep_carpet_cleaning",
-      "intent": "commercial",
-      "target_url": "/guides/deep-carpet-and-upholstery-cleaning-guide/",
-      "covered": true,
-      "queries": [
-        "carpet cleaning",
-        "carpet cleaning commercial",
-        "carpet cleaning services",
-        "deep carpet cleaning"
-      ],
-      "has_breakout": false,
-      "max_top_score": 37,
       "rising_signals": []
     }
   ],
@@ -377,6 +711,11 @@
     {
       "query": "air duct and carpet cleaning services",
       "rising": [
+        {
+          "geo": "US",
+          "seed": "carpet cleaning",
+          "growth": "+350%"
+        },
         {
           "geo": "US-AL",
           "seed": "cleaning services",

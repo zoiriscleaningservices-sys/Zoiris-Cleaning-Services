@@ -1,0 +1,295 @@
+{
+  "snapshot_date": "2026-12-31",
+  "source": "SerpApi Google Trends API",
+  "timeframe": "today 12-m",
+  "property": "web_search",
+  "seeds": [
+    {
+      "seed": "house cleaning",
+      "geo": "US-AL",
+      "related_queries_rising": [
+        {
+          "query": "professional house cleaning services",
+          "growth": "Breakout"
+        },
+        {
+          "query": "professional house cleaning service",
+          "growth": "+300%"
+        },
+        {
+          "query": "house cleaning service near me",
+          "growth": "+60%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "house cleaning services",
+          "score": 100
+        },
+        {
+          "query": "house cleaning near me",
+          "score": 74
+        },
+        {
+          "query": "house cleaning service",
+          "score": 62
+        },
+        {
+          "query": "cleaning services near me",
+          "score": 34
+        },
+        {
+          "query": "house cleaning services near me",
+          "score": 32
+        },
+        {
+          "query": "house cleaning service near me",
+          "score": 16
+        },
+        {
+          "query": "professional house cleaning service",
+          "score": 12
+        },
+        {
+          "query": "house deep cleaning service",
+          "score": 4
+        },
+        {
+          "query": "professional house cleaning services",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "seed": "deep cleaning",
+      "geo": "US-AL",
+      "related_queries_rising": [],
+      "related_queries_top": [
+        {
+          "query": "deep cleaning services",
+          "score": 100
+        },
+        {
+          "query": "deep cleaning teeth",
+          "score": 71
+        },
+        {
+          "query": "dental deep cleaning",
+          "score": 44
+        },
+        {
+          "query": "deep cleaning services near me",
+          "score": 25
+        },
+        {
+          "query": "house deep cleaning service",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "seed": "car detailing",
+      "geo": "US-AL",
+      "related_queries_rising": [
+        {
+          "query": "car detailing kit",
+          "growth": "+110%"
+        },
+        {
+          "query": "mobile car detailing near me",
+          "growth": "+40%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "detailing near me",
+          "score": 100
+        },
+        {
+          "query": "car detailing near me",
+          "score": 99
+        },
+        {
+          "query": "mobile car detailing",
+          "score": 64
+        },
+        {
+          "query": "car detailing kit",
+          "score": 27
+        },
+        {
+          "query": "mobile car detailing near me",
+          "score": 15
+        },
+        {
+          "query": "mobile detailing near me",
+          "score": 15
+        },
+        {
+          "query": "car detailing huntsville al",
+          "score": 11
+        },
+        {
+          "query": "car detailing birmingham al",
+          "score": 10
+        },
+        {
+          "query": "car wash near me",
+          "score": 9
+        },
+        {
+          "query": "interior car detailing near me",
+          "score": 5
+        },
+        {
+          "query": "steamer for car detailing",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "seed": "junk removal",
+      "geo": "US-AL",
+      "related_queries_rising": [
+        {
+          "query": "junk removal truck",
+          "growth": "+60%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "junk removal near me",
+          "score": 100
+        },
+        {
+          "query": "junk removal services",
+          "score": 42
+        },
+        {
+          "query": "junk removal birmingham al",
+          "score": 36
+        },
+        {
+          "query": "junk removal service",
+          "score": 31
+        },
+        {
+          "query": "junk removal huntsville",
+          "score": 28
+        },
+        {
+          "query": "junk car removal",
+          "score": 27
+        },
+        {
+          "query": "junk removal truck",
+          "score": 13
+        },
+        {
+          "query": "commercial junk removal",
+          "score": 13
+        }
+      ]
+    },
+    {
+      "seed": "pressure washing",
+      "geo": "US-AL",
+      "related_queries_rising": [
+        {
+          "query": "commercial pressure washing companies",
+          "growth": "Breakout"
+        },
+        {
+          "query": "pressure washing services near me",
+          "growth": "+200%"
+        },
+        {
+          "query": "house pressure washing near me",
+          "growth": "+110%"
+        },
+        {
+          "query": "pressure washing company near me",
+          "growth": "+100%"
+        },
+        {
+          "query": "commercial pressure washing",
+          "growth": "+90%"
+        },
+        {
+          "query": "how much does pressure washing cost",
+          "growth": "+80%"
+        },
+        {
+          "query": "pressure washing service",
+          "growth": "+60%"
+        }
+      ],
+      "related_queries_top": [
+        {
+          "query": "pressure washing near me",
+          "score": 100
+        },
+        {
+          "query": "pressure washing business",
+          "score": 59
+        },
+        {
+          "query": "pressure washing services",
+          "score": 53
+        },
+        {
+          "query": "commercial pressure washing",
+          "score": 38
+        },
+        {
+          "query": "pressure washing service",
+          "score": 31
+        },
+        {
+          "query": "pressure washing trailer",
+          "score": 17
+        },
+        {
+          "query": "pressure washing birmingham al",
+          "score": 16
+        },
+        {
+          "query": "pressure washing services near me",
+          "score": 15
+        },
+        {
+          "query": "pressure washing equipment",
+          "score": 11
+        },
+        {
+          "query": "pressure washing huntsville al",
+          "score": 11
+        },
+        {
+          "query": "pressure washing store",
+          "score": 10
+        },
+        {
+          "query": "house pressure washing near me",
+          "score": 9
+        },
+        {
+          "query": "pressure washing company near me",
+          "score": 6
+        },
+        {
+          "query": "how much does pressure washing cost",
+          "score": 6
+        },
+        {
+          "query": "commercial pressure washing companies",
+          "score": 4
+        },
+        {
+          "query": "pressure washing companies near me",
+          "score": 3
+        }
+      ]
+    }
+  ]
+}
