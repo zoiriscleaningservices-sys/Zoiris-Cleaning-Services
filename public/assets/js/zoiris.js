@@ -436,8 +436,11 @@
       if (elMobCap) elMobCap.textContent = d.cap;
       stdSec.querySelectorAll("[data-std-btn]").forEach(function (btn) {
         var on = Number(btn.getAttribute("data-std-btn")) === idx;
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.setAttribute("aria-selected", on ? "true" : "false");
+        if (btn.getAttribute("role") === "tab") {
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+        } else {
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        }
         btn.setAttribute("data-active", on ? "true" : "false");
       });
     }
