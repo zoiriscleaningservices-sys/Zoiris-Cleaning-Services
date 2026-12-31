@@ -1528,6 +1528,338 @@
           "answer": "Yes. Combining main-floor tile extraction with walk-in shower scrubbing in a single customized appointment is our most popular option."
         }
       ]
+    },
+    {
+      "serviceSlug": "car-detailing",
+      "serviceName": "Car Detailing",
+      "urlPath": "/theodore-al/car-detailing/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Car Detailing in Theodore, AL (36582) | Interior & Exterior",
+      "metaDescription": "Thorough interior & exterior car detailing in Theodore, AL (36582). Beach sand & pet-hair extraction, upholstery care & gentle hand wash. Call (251) 220-2515.",
+      "keywords": "car detailing Theodore AL, auto detailing Theodore Alabama, interior car cleaning Theodore, mobile car detailing Mobile County, SUV truck detailing Theodore 36582",
+      "heroDesktop": "/images/hero-pressure-washing.webp",
+      "heroMobile": "/images/hero-pressure-washing-mobile.webp",
+      "ogImage": "/images/hero-pressure-washing.webp",
+      "ogAlt": "Clean freshly detailed pickup truck and SUV near Dog River waterfront in Theodore, Alabama",
+      "geo": {
+        "lat": 30.5387,
+        "lng": -88.1876
+      },
+      "eyebrow": "Waterfront & Highway 90 Auto Detailing · 36582",
+      "h1Line1": "Interior & Exterior Car Detailing",
+      "h1Line2": "in Theodore, Alabama",
+      "heroLead": "Deep bayou-silt extraction, industrial-dust hand washing, salt-film glass polishing, and durable interior care built for Theodore commuters, maritime workers, and Dog River boaters.",
+      "localHeading": "Protective Detailing for South Mobile Work Trucks & Waterfront SUVs",
+      "localParagraphs": [
+        "Vehicles parked and driven across Theodore face a uniquely tough South Mobile double punch. Along Hamilton Boulevard, Rangeline Road, and US Highway 90, heavy maritime and plant-contractor traffic settles fine industrial dust and diesel road film across clear coat while muddy work boots grind grit into floor mats. Minutes away along Dog River, Fowl River, and Bellingrath Road, weekend boat launches and bayou humidity pack wet marsh silt, fishing-gear salt residue, and summer lovebugs onto towing SUVs and family sedans.",
+        "Zoiris Cleaning Services restores both hardworking commuter trucks and riverfront family vehicles with disciplined hand-finished methods. Inside the cabin, we extract damp marsh grit, sand, and pet hair from floor carpets and seat rails, neutralize musty coastal humidity odors cleanly, and dress dashes and leather seats in a dry, UV-conscious matte finish.",
+        "Outdoors, thick pre-soak foam lifts brackish river mist, highway tar, and industrial particulate safely before soft microfiber mitts wash paint panels, wheel wells, and rims without clear-coat swirls. Call (251) 220-2515 to book straightforward driveway auto care anywhere in 36582 or 36619."
+      ],
+      "localHighlightsLabel": "Theodore Work-Truck & Riverfront Auto Care",
+      "localHighlights": [
+        "Deep extraction of bayou marsh grit, boat-ramp sand, and heavy work-boot mud from carpet fibers, under-seat tracks, and trunk liners",
+        "Odor-refreshing cabin detailing tackling humid Dog River and Fowl River moisture buildup across upholstery, vents, and center consoles",
+        "Gentle foam hand washing stripping Hamilton Boulevard industrial particulate, US-90 road film, and coastal lovebugs cleanly off paint",
+        "Thorough scrubbing of mud-caked running boards, hitch-area rear bumpers, brake-dusted wheels, and satin tire finishing",
+        "Crystal-clear interior and exterior glass polishing clearing sticky coastal salt haze for safer night driving along I-10 and Highway 90"
+      ],
+      "localNeighborhoodsNote": "Detailing crews cover Dog River waterfront homes, Fowl River neighborhoods, Bellingrath Road, Old Pascagoula Road, Rangeline Road, Tillmans Corner South, and Theodore Dawes Road (ZIPs 36582 & 36619).",
+      "scopingHeading": "Evaluating Your Theodore Auto Detailing Quote",
+      "scopingFactors": [
+        "Vehicle footprint spanning commuter cars, boat-towing full-size SUVs, family crossovers, and crew-cab contractor pickups",
+        "Requested care depth: complete cabin-and-exterior detail, deep interior restoration, or protective paint hand wash",
+        "Current cabin condition including damp boat-ramp grit, heavy jobsite dust, pet fur, or fabric beverage stains",
+        "Optional grouping of multiple driveway vehicles or pairing with Theodore waterfront residential housekeeping"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Theodore, AL",
+          "url": "/theodore-al/"
+        },
+        {
+          "name": "Car Detailing",
+          "url": "/theodore-al/car-detailing/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you clean boat-ramp sand, fish-cooler spills, and marsh mud out of SUVs near Dog River and Fowl River?",
+          "answer": "Yes. Weekend boating and fishing vehicles across Theodore are a common request — we extract damp cargo-area grit, clean spill residue cleanly from upholstery, and refresh cabins so lingering coastal smells disappear."
+        },
+        {
+          "question": "Does your exterior hand wash safely remove industrial dust film from trucks parked near Theodore Industrial Canal?",
+          "answer": "Yes. Pre-rinsing thoroughly and soaking panels with lubricating foam allows fine airborne particulate from Hamilton Boulevard and Highway 90 to lift cleanly without grinding scratches into paintwork."
+        },
+        {
+          "question": "Do you service both ZIP 36582 in Theodore and neighboring 36619 near Tillmans Corner South?",
+          "answer": "Yes. Our South Mobile routes serve all residential drives across 36582 and 36619 with clear, contract-free scheduling and zero extra mileage fees."
+        },
+        {
+          "question": "Can we schedule interior detailing for a contractor crew truck and a family sedan together?",
+          "answer": "Yes. Mention both vehicles when submitting your estimate request or calling (251) 220-2515 so our bilingual team can scope them cleanly in one visit."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "junk-removal",
+      "serviceName": "Junk Removal & Cleanouts",
+      "urlPath": "/theodore-al/junk-removal/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Junk Removal & Cleanouts in Theodore, AL (36582) | Zoiris",
+      "metaDescription": "Fast, careful junk removal & property cleanouts in Theodore, AL (36582). Garage, attic, furniture, estate & rental haul-away plus broom-swept cleanup. (251) 220-2515.",
+      "keywords": "junk removal Theodore AL, garage cleanout Theodore Alabama, furniture hauling Theodore 36582, estate cleanout Mobile County, property cleanout Theodore",
+      "heroDesktop": "/images/service-move-out.webp",
+      "heroMobile": "/images/service-move-out-mobile.webp",
+      "ogImage": "/images/service-move-out.webp",
+      "ogAlt": "Cleared raised waterfront ground-level storage bay and swept patio in Theodore, Alabama",
+      "geo": {
+        "lat": 30.5387,
+        "lng": -88.1876
+      },
+      "eyebrow": "Bayou Boathouse & Home Cleanouts · 36582 & 36619",
+      "h1Line1": "Junk Removal & Property Cleanouts",
+      "h1Line2": "in Theodore, Alabama",
+      "heroLead": "Careful haul-away for raised Dog River ground-level storage bays, dock sheds, Bellingrath-area estates, and Highway 90 commercial back rooms across South Mobile County.",
+      "localHeading": "Practical Cleanouts for Theodore Waterfront Homes, Sheds & Ranches",
+      "localParagraphs": [
+        "Properties across Theodore store belongings in spaces few inland cities even have — beneath raised bayou stilt homes along Dog River and Fowl River, inside waterside boathouses and dock sheds stuffed with weathered teak loungers and broken coolers, and inside sprawling brick-ranch carports off Bellingrath Road and Old Pascagoula Road. After Gulf storm seasons or years of accumulated marine and household gear, reclaiming dry storage space becomes a major heavy-lifting chore.",
+        "Zoiris Cleaning Services clears non-hazardous clutter out of Theodore residences, waterfront ground bays, rental homes, and South Mobile commercial suites safely and respectfully. Our crew walks each area with you first to verify keep-versus-remove items, carefully navigating elevated exterior stairs, tight dock walkways, and interior hallways without bruising siding or flooring.",
+        "Once broken patio sets, storm-soaked boxes, retired appliances, and old furniture are loaded away, we broom-sweep concrete pads, ground-level bays, and vacant rooms cleanly. Need the cleared home or waterfront porch deep-cleaned or soft-washed immediately afterward? Our same local Mobile County team handles both steps smoothly."
+      ],
+      "localHighlightsLabel": "Theodore Waterfront & Residential Cleanout Scope",
+      "localHighlights": [
+        "Ground-level under-house bay, boathouse, and dock-shed cleanouts along Dog River and Fowl River clearing weathered deck sets and marine clutter",
+        "Brick-ranch garage, carport, attic, and backyard storage-building emptying off Bellingrath Road, Laurendine Road, and Old Pascagoula Road",
+        "Respectful estate downsizing and inherited-home furniture removal navigating raised waterfront staircases safely without trim scuffs",
+        "Commercial storage-room and Highway 90 office cleanouts lifting surplus desks, metal shelving, and stacked shipping cartons",
+        "Clean broom-swept completion on every pad and interior room, plus optional handoff to Zoiris move-out cleaning or pressure washing"
+      ],
+      "localNeighborhoodsNote": "Cleanout crews serve Dog River waterfront lanes, Fowl River, Bellingrath Road, Old Pascagoula Road, Theodore Dawes Road, Rangeline Road, Tillmans Corner South, and US Highway 90 (ZIPs 36582 & 36619).",
+      "scopingHeading": "Shaping Your Theodore Cleanout Estimate",
+      "scopingFactors": [
+        "Load volume from a single dock-shed or carport purge up to a full raised-home ground bay, estate, or commercial suite",
+        "Carry paths including elevated waterfront staircases, narrow dockside lanes, long Bellingrath drives, or attic hatches",
+        "Item profile confirming non-hazardous furniture, wood/metal clutter, and cleared appliances with zero prohibited waste",
+        "Optional pairing with broom-plus-soft-wash patio clearing or complete vacant move-out cleaning afterward"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Theodore, AL",
+          "url": "/theodore-al/"
+        },
+        {
+          "name": "Junk Removal",
+          "url": "/theodore-al/junk-removal/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can your crew clear out ground-level storage rooms underneath raised Dog River and Fowl River homes?",
+          "answer": "Yes. Under-house concrete bays, dock sheds, and elevated deck cleanouts are everyday jobs for our Theodore team — we load weathered furniture and storm-damaged boxes cleanly and sweep the slab dry."
+        },
+        {
+          "question": "Are old marine fuel tanks, boat batteries, or paint cans accepted during a Theodore cleanout?",
+          "answer": "No. County transfer safety rules prohibit hauling fuel cans, propane tanks, wet paint, automotive or marine batteries, tires, and hazardous chemicals. We happily clear all non-hazardous furniture, wood, coolers, and household goods."
+        },
+        {
+          "question": "Can you clear out a rental home near Tillmans Corner South and clean it for the next tenant?",
+          "answer": "Yes. Our cleanout and make-ready teams work side by side across 36582 and 36619 so abandoned belongings leave first and deep interior cleaning follows immediately."
+        },
+        {
+          "question": "Do you handle office furniture and warehouse-office clutter removal along Highway 90 and Rangeline Road?",
+          "answer": "Yes. Local businesses along US-90, Rangeline, and Hamilton Boulevard call us to haul retired office desks, chairs, file cabinets, and breakroom fixtures without signing contracts."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "industrial-warehouse-cleaning",
+      "serviceName": "Industrial & Warehouse Cleaning",
+      "urlPath": "/theodore-al/industrial-warehouse-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Industrial & Warehouse Cleaning in Theodore, AL | Floor Care",
+      "metaDescription": "Dependable industrial & warehouse cleaning in Theodore, AL (36582). Concrete floor scrubbing, high-bay dusting, loading docks, breakrooms & restrooms. (251) 220-2515.",
+      "keywords": "industrial warehouse cleaning Theodore AL, warehouse concrete floor cleaning Theodore AL, distribution center cleaning Theodore, commercial facility janitorial Mobile County",
+      "heroDesktop": "/images/service-commercial.webp",
+      "heroMobile": "/images/service-commercial-mobile.webp",
+      "ogImage": "/images/service-commercial.webp",
+      "ogAlt": "Clean logistics terminal floor, bright crew breakroom, and dispatch office in Theodore, Alabama",
+      "geo": {
+        "lat": 30.5387,
+        "lng": -88.1876
+      },
+      "eyebrow": "Theodore Industrial Canal & US-90 · 36582",
+      "h1Line1": "Industrial & Warehouse Cleaning",
+      "h1Line2": "in Theodore, Alabama",
+      "heroLead": "Safety-minded bay sweeping, concrete and VCT floor care, shift-restroom disinfection, and dispatch-office upkeep for Theodore Industrial Canal, Hamilton Boulevard, and Highway 90 facilities.",
+      "localHeading": "Front-to-Back Industrial Facility Care Along Theodore's Maritime & Freight Hub",
+      "localParagraphs": [
+        "The Theodore Industrial Canal, Hamilton Boulevard, Rangeline Road, and the US Highway 90 / I-10 interchange anchor one of South Alabama's densest concentrations of maritime logistics terminals, fabrication support warehouses, freight cross-docks, and industrial contractor headquarters. Heavy multi-shift boot traffic, brackish canal humidity, cardboard fiber lint, and tracked yard grit quickly wear down sealed concrete bays, VCT hallway tiles, crew locker rooms, and client-facing dispatch lobbies.",
+        "Zoiris Cleaning Services partners with Theodore site managers to keep working zones and attached offices consistently sharp and inspection-ready. Following a thorough safety and zone walkthrough covering PPE rules, pedestrian lanes, and badge gates, our crew sweeps accessible warehouse walkways and dock aprons, damp-scrubs sealed concrete or epoxy slabs, wipes reachable racking uprights and safety bollards, and replaces break-down trash liners cleanly.",
+        "Just behind the warehouse door, we switch to dedicated office microfiber systems to disinfect shift restrooms, breakroom appliances, driver check-in glass, conference tables, and administrative wings thoroughly — plus optional VCT floor stripping and polymer waxing scheduled cleanly around off-peak intervals. Zero long-term contracts, with direct bilingual English and Español leadership."
+      ],
+      "localHighlightsLabel": "Theodore Industrial Canal & Corridor Care Scope",
+      "localHighlights": [
+        "Dry sweeping and commercial debris pickup maintaining pedestrian corridors, dock staging aprons, and reachable racking faces along Hamilton Blvd",
+        "Damp floor scrubbing for sealed concrete and epoxy bays paired with VCT hallway maintenance and optional high-gloss floor waxing",
+        "Rigorous shift-crew restroom, shower-area, and locker-room disinfection built to withstand high daily maritime and logistics headcounts",
+        "Breakroom counter, microwave, refrigerator exterior, vending touchpoint, and driver check-in window sanitization along US-90 and Rangeline",
+        "Attached administrative suite care polishing reception glass, executive offices, and conference rooms ahead of client or corporate visits"
+      ],
+      "localNeighborhoodsNote": "Industrial teams serve Theodore Industrial Canal facilities, Hamilton Boulevard, Rangeline Road, Industrial Canal Road, US Highway 90, I-10 South Mobile exits, and Tillmans Corner commercial parks (ZIPs 36582 & 36619).",
+      "scopingHeading": "Scoping Your Theodore Industrial or Warehouse Facility",
+      "scopingFactors": [
+        "Total square footage split between warehouse/dock staging space and attached administrative, dispatch, breakroom, and locker wings",
+        "Floor surface mix including sealed concrete slabs, coated epoxy bays, commercial VCT hallways, and carpeted management offices",
+        "Desired maintenance frequency — multi-day weekly upkeep, weekly care, or periodic audit-prep deep cleaning around shift flow",
+        "Security gate check-in, PPE briefing needs, and optional add-ons such as VCT strip-and-wax or exterior office glass washing"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Theodore, AL",
+          "url": "/theodore-al/"
+        },
+        {
+          "name": "Industrial & Warehouse Cleaning",
+          "url": "/theodore-al/industrial-warehouse-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do your commercial crews regularly service warehouses and administrative wings along Theodore Industrial Canal and Hamilton Boulevard?",
+          "answer": "Yes. The Theodore Industrial Canal, Hamilton Boulevard, Rangeline Road, and US Highway 90 industrial corridor is a core commercial route for Zoiris across South Mobile County."
+        },
+        {
+          "question": "Can we bundle nightly or off-peak VCT floor stripping and waxing with our recurring industrial office cleaning?",
+          "answer": "Yes. Many Theodore administrative offices combine recurring restroom, breakroom, and bay-walkway cleaning with periodic VCT stripping and multi-coat polymer waxing scheduled during quiet windows."
+        },
+        {
+          "question": "How do your teams respect safety zones inside active South Mobile shipping terminals?",
+          "answer": "Every account begins with a documented site walkthrough confirming PPE requirements, badge check-in, pedestrian walkways, and strict boundaries keeping crews away from live machinery, forklift operation, and regulated hazmat areas."
+        },
+        {
+          "question": "Can bilingual English and Spanish supervisors coordinate directly with our Theodore site leads?",
+          "answer": "Yes. Our local Mobile County leadership coordinates fluently in both English and Español so shift handoffs, checklist priorities, and inspection feedback stay crystal clear."
+        }
+      ]
+    },
+    {
+      "serviceSlug": "property-management-cleaning",
+      "serviceName": "Property Management Cleaning",
+      "urlPath": "/theodore-al/property-management-cleaning/",
+      "isGeneratedGapSpoke": true,
+      "seoTitle": "Property Management Cleaning in Theodore, AL (36582) | Turns",
+      "metaDescription": "Turnkey property management cleaning in Theodore, AL (36582). Vacant apartment make-readies, rental turns, leasing offices & HOA common areas. Call (251) 220-2515.",
+      "keywords": "property management cleaning Theodore AL, apartment turnover cleaning Theodore Alabama, HOA common area cleaning Mobile County, rental make ready cleaners Theodore",
+      "heroDesktop": "/images/service-house-cleaning.webp",
+      "heroMobile": "/images/service-house-cleaning-mobile.webp",
+      "ogImage": "/images/service-house-cleaning.webp",
+      "ogAlt": "Bright spotless Theodore Alabama rental living room and deck sliders ready for incoming residents",
+      "geo": {
+        "lat": 30.5387,
+        "lng": -88.1876
+      },
+      "eyebrow": "South Mobile Rentals & Waterfront Leases · 36582 & 36619",
+      "h1Line1": "Property Management & Turnover",
+      "h1Line2": "Cleaning in Theodore, Alabama",
+      "heroLead": "Walkthrough-ready single-family make-readies, South Mobile apartment turns, Dog River lease resets, and HOA common-area care for Theodore landlords and property managers.",
+      "localHeading": "Reliable Make-Readies for Theodore Subdivisions, Apartments & Riverfront Leases",
+      "localParagraphs": [
+        "Property managers overseeing South Mobile County portfolios juggle an active mix of single-family brick rentals off Old Pascagoula Road and Bellingrath Road, multi-family garden communities around Rangeline Road and Tillmans Corner South, and scenic waterfront leases lining Dog River and Fowl River. Along the water, bayou humidity accelerates bathroom grout mildew and leaves salty haze across wide deck sliders, while busy suburban turnovers demand crisp kitchens and appliances before keys change hands.",
+        "Zoiris Cleaning Services gives Theodore landlords, investor groups, and HOA boards one accountable team built for smooth move-in inspections. Every vacant make-ready covers inside kitchen cabinets, drawers, ovens, refrigerators, closets, blinds, ceiling fans, tub surrounds, and window tracks while matching neutral cleansers to tile, hardwood, and modern LVP flooring.",
+        "Between unit turns, we maintain apartment leasing offices, tour-ready model units, mailrooms, fitness spaces, and HOA clubhouses on a contract-free recurring schedule. When former tenants leave furniture behind or deck glass needs extra attention, we coordinate junk removal, window detailing, and carpet extraction through one direct call to (251) 220-2515."
+      ],
+      "localHighlightsLabel": "Theodore Rental Portfolio & Turnover Care Scope",
+      "localHighlights": [
+        "Top-to-bottom vacant make-readies across Old Pascagoula Road, Bellingrath Road, and Theodore Dawes single-family rental neighborhoods",
+        "Bayou-climate attention targeting bathroom moisture buildup, shower-glass mineral spotting, and wide riverfront sliding-door tracks",
+        "Complete inside-appliance and storage detailing covering empty ovens, refrigerators, pantry shelves, vanity drawers, and walk-in closets",
+        "Recurring weekly or multi-day upkeep for Tillmans Corner South and Rangeline apartment leasing offices, clubhouses, and shared glass lobbies",
+        "Seamless single-vendor bundling with Zoiris abandoned-item cleanouts, carpet steam extraction, and exterior soft washing"
+      ],
+      "localNeighborhoodsNote": "Supporting multi-family complexes, rental portfolios, and HOA communities along US Highway 90, Bellingrath Road, Old Pascagoula Road, Rangeline Road, Theodore Dawes Road, Dog River, and Fowl River (ZIPs 36582 & 36619).",
+      "scopingHeading": "Scoping Your Theodore Property Management Account",
+      "scopingFactors": [
+        "Portfolio mix across multi-unit apartments near Rangeline, brick subdivision lease homes, raised riverfront rentals, or HOA clubhouses",
+        "Required scope: vacant tenant make-ready detailing, post-renovation dust extraction, or recurring common-area maintenance",
+        "Condition add-ons including heavy oven/fridge degreasing, carpet steam extraction, interior slider glass, or junk cleanout hauling",
+        "Monthly turn volume, lockbox or leasing-office key procedures, and email walkthrough notifications for remote property owners"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Mobile County",
+          "url": "/counties/mobile-county-al/"
+        },
+        {
+          "name": "Theodore, AL",
+          "url": "/theodore-al/"
+        },
+        {
+          "name": "Property Management Cleaning",
+          "url": "/theodore-al/property-management-cleaning/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do you clean both multi-family apartments near Tillmans Corner South and waterfront lease homes along Dog River?",
+          "answer": "Yes. Our Theodore turnover teams cover garden-style apartments around Rangeline and Highway 90 as well as single-family and raised riverfront rentals across ZIPs 36582 and 36619."
+        },
+        {
+          "question": "How do your make-ready teams tackle bayou humidity buildup in vacant Theodore bathrooms and glass sliders?",
+          "answer": "We descale glass shower panels, scrub grout lines thoroughly, sanitize exhaust grilles, and detail interior patio-slider tracks and panes so riverfront and South Mobile rentals feel dry, bright, and move-in fresh."
+        },
+        {
+          "question": "If a departing tenant leaves broken furniture in a Theodore rental, can Zoiris haul it and clean the unit?",
+          "answer": "Yes. Combining our local cleanout crew with our vacant make-ready team lets property managers clear left-behind items and finish deep cleaning without coordinating multiple contractors."
+        },
+        {
+          "question": "Do you require annual vendor contracts for Theodore property management companies or HOA boards?",
+          "answer": "No. Every portfolio and common-area arrangement stays contract-free with clear per-unit or per-building scoping and direct bilingual English and Español local support."
+        }
+      ]
     }
   ],
   "zipCodes": [

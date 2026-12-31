@@ -84,13 +84,6 @@
     "historicalImpressions": 3072
   },
   {
-    "source": "/mobile-al/industrial-warehouse-cleaning/",
-    "destination": "/mobile-al/commercial-cleaning/",
-    "reason": "Warehouse cleaning redirected to local commercial cleaning (/mobile-al/commercial-cleaning/)",
-    "historicalClicks": 3,
-    "historicalImpressions": 1487
-  },
-  {
     "source": "/west-mobile/",
     "destination": "/west-mobile-al/",
     "reason": "Legacy West Mobile URL",
@@ -1195,5 +1188,110 @@
     "reason": "Legacy root window cleaning URL",
     "historicalClicks": 0,
     "historicalImpressions": 0
+  },
+  {
+    "source": "/dog-river-al/",
+    "destination": "/dog-river-mobile-al/",
+    "reason": "Live GSC #2.3 ranking legacy Dog River URL (33.3% CTR, active clicks)",
+    "historicalClicks": 1,
+    "historicalImpressions": 4
+  },
+  {
+    "source": "/dog-river-al/house-cleaning/",
+    "destination": "/dog-river-mobile-al/house-cleaning/",
+    "reason": "Live GSC #4.0 ranking legacy Dog River house cleaning URL (active clicks)",
+    "historicalClicks": 1,
+    "historicalImpressions": 4
+  },
+  {
+    "source": "/dog-river-al/Detailing-Dog-River-AL/",
+    "destination": "/dog-river-mobile-al/deep-cleaning/",
+    "reason": "Live GSC #1.0 legacy Dog River detailing URL",
+    "historicalClicks": 0,
+    "historicalImpressions": 2
+  },
+  {
+    "source": "/dog-river-al/property-maintenance/",
+    "destination": "/dog-river-mobile-al/commercial-cleaning/",
+    "reason": "Live GSC #1.0 legacy Dog River property maintenance URL",
+    "historicalClicks": 0,
+    "historicalImpressions": 2
+  },
+  {
+    "source": "/dog-river-al/church-worship-center-cleaning/",
+    "destination": "/dog-river-mobile-al/commercial-cleaning/",
+    "reason": "Live GSC #6.0 legacy Dog River commercial URL",
+    "historicalClicks": 0,
+    "historicalImpressions": 2
+  },
+  {
+    "source": "/eastern-shore/",
+    "destination": "/counties/baldwin-county-al/",
+    "reason": "High-impression legacy Eastern Shore Baldwin County URL (1,023 imp)",
+    "historicalClicks": 0,
+    "historicalImpressions": 1023
+  },
+  {
+    "source": "/maid-service-mobile-al/airbnb-cleaning/",
+    "destination": "/mobile-al/vacation-rental-cleaning/",
+    "reason": "High-ranking legacy Mobile Airbnb URL (Pos 6.2, 3 clicks, 153 imp)",
+    "historicalClicks": 3,
+    "historicalImpressions": 153
+  },
+  {
+    "source": "/maid-service-mobile-al/vacation-rental-cleaning/",
+    "destination": "/mobile-al/vacation-rental-cleaning/",
+    "reason": "Legacy Mobile vacation rental URL (Pos 9.6, 101 imp)",
+    "historicalClicks": 0,
+    "historicalImpressions": 101
+  },
+  {
+    "source": "/maid-service-mobile-al/house-cleaning/",
+    "destination": "/mobile-al/house-cleaning/",
+    "reason": "Legacy Mobile house cleaning URL (69 imp)",
+    "historicalClicks": 0,
+    "historicalImpressions": 69
+  },
+  {
+    "source": "/maid-service-mobile-al/post-construction-cleanup/",
+    "destination": "/mobile-al/post-construction-cleanup/",
+    "reason": "Legacy Mobile post-construction URL (Pos 4.5, 1 click)",
+    "historicalClicks": 1,
+    "historicalImpressions": 11
+  },
+  {
+    "source": "/Detailing-Mobile-AL/",
+    "destination": "/mobile-al/car-detailing/",
+    "reason": "Legacy Mobile detailing URL (2 clicks, 26 imp) routed to dedicated Mobile Car Detailing page",
+    "historicalClicks": 2,
+    "historicalImpressions": 26
+  },
+  {
+    "source": "/elberta/",
+    "destination": "/elberta-al/",
+    "reason": "Legacy Baldwin Elberta URL without -al suffix (94 imp)",
+    "historicalClicks": 0,
+    "historicalImpressions": 94
+  },
+  {
+    "source": "/elberta/house-cleaning/",
+    "destination": "/elberta-al/house-cleaning/",
+    "reason": "Legacy Elberta house cleaning URL (2 clicks, 37 imp)",
+    "historicalClicks": 2,
+    "historicalImpressions": 37
+  },
+  {
+    "source": "/bay-minette/",
+    "destination": "/bay-minette-al/",
+    "reason": "Legacy Baldwin Bay Minette URL without -al suffix (1 click, 77 imp)",
+    "historicalClicks": 1,
+    "historicalImpressions": 77
+  },
+  {
+    "source": "/summerdale/",
+    "destination": "/summerdale-al/",
+    "reason": "Legacy Baldwin Summerdale URL without -al suffix (70 imp)",
+    "historicalClicks": 0,
+    "historicalImpressions": 70
   }
 ]
