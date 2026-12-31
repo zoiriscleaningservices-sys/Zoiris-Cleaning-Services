@@ -155,14 +155,14 @@ main div.opacity-0 {
   }
   .z-unified-main #services a[data-service-card="true"] > div:first-child h3,
   .z-unified-main #services a[data-service-card="true"] > div:first-child p,
-  .z-unified-main #services a[data-service-card="true"] > div:first-child span {
+  .z-unified-main #services a[data-service-card="true"] > div:first-child span:not(.bg-white\/95) {
     color: #FFFFFF !important;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82), 0 1px 3px rgba(0, 0, 0, 0.72) !important;
   }
   .z-unified-main #services a[data-service-card="true"] > div:first-child span.text-\[\#BAE6FD\] {
     color: #BAE6FD !important;
   }
-  .z-unified-main #services a[data-service-card="true"] .bg-white\/95 {
+  .z-unified-main #services a[data-service-card="true"] > div:first-child span.bg-white\/95 {
     color: #1A1B2E !important;
     text-shadow: none !important;
   }
